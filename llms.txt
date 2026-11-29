@@ -145,7 +145,7 @@ An interactive web app about how hard it has become to tell AI-generated content
 **Status:** Active (2026–)
 **Category:** Global Shapers (Global Shapers Valencia)
 **URL:** https://tailored-gs.vercel.app/en
-Designed and built TAIlored for the Valencia Hub. AI can now write a convincing fake for every age, city and interest, so the game turns that trick around.
+AIwareness showed there is a real need for people to tell AI-generated content from real content. TAIlored is the answer to that need: a tool that helps you train yourself against it. AI can now write a convincing fake for every age, city and interest, so the game turns that trick around. Designed and built for the Valencia Hub.
 
 It mixes real headlines from the last few days with fakes written for your profile, and after each answer shows the manipulation technique, why it was aimed at you and the cues that give it away.
 
