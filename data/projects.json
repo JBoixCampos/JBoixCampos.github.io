@@ -35,6 +35,31 @@
       ]
     },
     {
+      "name": "TAIlored",
+      "tagline": "Fake news written for you, so you learn to spot the seams",
+      "organization": "Global Shapers Valencia",
+      "category": "Global Shapers",
+      "status": "active",
+      "startDate": "2026",
+      "endDate": null,
+      "url": "https://tailored-gs.vercel.app/en",
+      "description": "A game that trains people to spot disinformation. AI can now write a convincing fake for every age, city and interest, so TAIlored turns that trick around: it mixes real headlines from the last days with fakes written for your profile, and after each answer shows the manipulation technique, why it was aimed at you and the cues that give it away.\n\nIt is built on psychological inoculation, or prebunking, and personalises the dose. Players choose an age group, a region and a few interests, with no account, name or email. There is a Daily Edition of five headlines, a Tailored Training mode and a Sudden Death mode, and a guide to the eight techniques. Short, regular play is the point, because inoculation fades without boosters.",
+      "details": "Fakes never put invented words on a real, named person and are stamped FAKE once answered. Free, with no ads or tracking. It grows out of AIwareness. Available in English and Spanish.",
+      "links": [
+        {
+          "label": "Technique guide",
+          "url": "https://tailored-gs.vercel.app/en/guide"
+        }
+      ],
+      "keywords": [
+        "Disinformation",
+        "AI literacy",
+        "Prebunking",
+        "Game",
+        "Global Shapers"
+      ]
+    },
+    {
       "name": "Camí",
       "tagline": "University admission programmes and scholarships for Palestinian students",
       "organization": "Global Shapers Valencia and Ramallah",
