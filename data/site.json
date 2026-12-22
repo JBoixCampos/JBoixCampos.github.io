@@ -30,8 +30,8 @@
     }
   ],
   "hero": {
-    "statement": "Biotechnologist turned ML engineer. I take models from research to production.",
-    "now": "Leading ML projects at Multiverse Computing. Curator of Global Shapers Valencia.",
+    "statement": "I put hard things within reach.",
+    "now": "ML engineer and biotechnologist. I lead ML projects at Multiverse Computing and the Global Shapers hub in Valencia.",
     "actions": [
       {
         "label": "See what I build",
@@ -45,10 +45,10 @@
     "hint": "Tap anywhere to feed the cell."
   },
   "research": {
-    "title": "First, I taught models to read cells",
+    "title": "How does a cell choose its way?",
     "body": [
-      "When a cell meets a junction, it stretches an arm into every branch. The arms compete until one wins, and the cell commits.",
-      "At the Sáez Lab, UKE Hamburg, I spent three years building the deep learning that reads those decisions out of microscopy. It cut manual image analysis time by more than 95%."
+      "It stretches an arm into every branch, and the arms compete until one wins.",
+      "Seeing that takes hours of measuring microscopy images by hand. At the Sáez Lab, UKE Hamburg, I built the deep learning that does it instead, and cut the manual work by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
     "hint": "Tap to release a signal.",
@@ -59,8 +59,8 @@
     }
   },
   "compression": {
-    "title": "Then, I made a model 32 times smaller",
-    "body": "At Multiverse Computing I led the compression of a computer vision model from 258 MB to 8, with quantum-inspired tensorization and quantization. It was delivered a month early.",
+    "title": "How small can a model get?",
+    "body": "This one went from 258 MB to 8. I led its compression at Multiverse Computing, with quantum-inspired tensorization and quantization, and we delivered it a month early.",
     "from": 258,
     "to": 8,
     "unit": "MB",
@@ -85,16 +85,22 @@
     }
   },
   "projects": {
-    "title": "Now, I also build for people",
-    "body": "Tools to take part in a talk, to tell what is real from what is generated, to find a way into university and to keep a group together. Some are my own, others I lead as Curator of Global Shapers Valencia.",
-    "featured": ["Quorum", "TAIlored", "AIwareness", "Camí", "Corrillo"],
+    "title": "What can you do with just a phone?",
+    "body": "Have a say in a talk. Learn to spot a fake. Find a scholarship. Keep a group together. There is nothing to install. Some of these are my own, others I lead as Curator of Global Shapers Valencia.",
+    "featured": [
+      "Quorum",
+      "TAIlored",
+      "AIwareness",
+      "Camí",
+      "Corrillo"
+    ],
     "link": {
       "label": "See all projects",
       "url": "projects.html"
     }
   },
   "contact": {
-    "title": "Have something hard to build?",
+    "title": "What is out of reach for you?",
     "body": "Write to me. I'm based in Spain."
   }
 }
