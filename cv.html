@@ -2,215 +2,47 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Apply the theme before first paint to avoid a flash.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      var dark = t ? t === 'dark'
-        : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-      if (dark) document.documentElement.classList.add('dark');
-    })();
+    // Apply a saved theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) { /* private mode */ }
   </script>
   <title>CV · Javier Boix Campos</title>
-  <meta name="description" content="Full curriculum vitae of Javier Boix Campos, ML Engineer.">
+  <meta name="description" content="Full curriculum vitae of Javier Boix Campos, ML engineer.">
   <meta property="og:title" content="CV · Javier Boix Campos">
-  <meta property="og:description" content="Full curriculum vitae of Javier Boix Campos, ML Engineer.">
+  <meta property="og:description" content="Full curriculum vitae of Javier Boix Campos, ML engineer.">
   <meta property="og:url" content="https://jboixcampos.github.io/cv.html">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Javier Boix Campos, ML Engineer, Researcher, Builder">
+  <meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
   <meta property="og:site_name" content="Javier Boix Campos">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jboixcampos.github.io/cv.html">
   <link rel="llms-txt" href="/llms.txt">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/data/site.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/cv.json" as="fetch" crossorigin>
+  <script src="/site.js" defer></script>
 </head>
-<body>
-
-<nav>
-  <a href="index.html" class="nav-brand"><svg class="monogram" viewBox="2 6 196 94" width="84" height="40" role="img" aria-label="Home"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><circle cx="168" cy="12" r="5" fill="var(--signal)"/><circle cx="182" cy="12" r="4" fill="var(--signal)"/><circle cx="194" cy="12" r="3" fill="var(--signal)"/></svg></a>
-  <ul class="nav-links">
-    <li><a href="projects.html">Projects</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="cv.html" class="active">CV</a></li>
-    <li><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="mailto:javierboixcampos@gmail.com">Contact</a></li>
-  </ul>
-<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-  <span class="theme-icon">◐</span>
-</button>
-</nav>
-
-<main class="page-wrap">
-  <div id="cv-root">
-    <p class="loading">Loading&hellip;</p>
+<body data-page="cv">
+  <!-- site.js draws the page from data/*.json. This text shows without it. -->
+  <div id="app">
+    <main>
+      <h1>Javier Boix Campos</h1>
+      <p>Biotechnologist turned ML engineer. I take models from research to production.</p>
+      <p>Leading ML projects at Multiverse Computing. Curator of Global Shapers Valencia.</p>
+      <p><a href="/projects.html">Projects</a> <a href="/research.html">Research</a>
+        <a href="/cv.html">CV</a> <a href="/llms.txt">Everything as plain text</a></p>
+    </main>
   </div>
-</main>
-
-<footer>
-  <div class="footer-start">
-  <a href="index.html" class="footer-brand"><svg class="monogram" viewBox="2 6 196 94" width="52" height="25" role="img" aria-label="Home"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><circle cx="168" cy="12" r="5" fill="var(--signal)"/><circle cx="182" cy="12" r="4" fill="var(--signal)"/><circle cx="194" cy="12" r="3" fill="var(--signal)"/></svg></a>
-  <div class="footer-links">
-    <a href="mailto:javierboixcampos@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-  </div>
-  </div>
-  <span class="footer-copy">© <span data-year>2026</span> Javier Boix Campos</span>
-</footer>
-
-<script>
-  // ── Update this path if your repo structure differs
-  const CV_URL = './data/cv.json';
-
-  function renderCV(d) {
-    const { basics, work, education, skills, awards, projects } = d;
-    const span = p => p.startDate === p.endDate ? p.startDate
-      : `${p.startDate} &ndash; ${p.endDate}`;
-
-    const html = `
-      <!-- HEADER -->
-      <header class="cv-header">
-        <h1 class="cv-name">${basics.name}</h1>
-        <p class="cv-role">${basics.label.split(' | ').map(part => `<span class="cv-role-line">${part}</span>`).join('')}</p>
-        <div class="row cv-intro">
-          <div class="main">
-            ${basics.summary.split('\n\n').map(para => `<p class="cv-summary">${para}</p>`).join('')}
-          </div>
-          <aside class="margin cv-meta">
-            <dl class="cv-contacts">
-              <dt>Email</dt><dd><a href="mailto:${basics.email}">${basics.email}</a></dd>
-              <dt>Web</dt><dd><a href="${basics.website}" target="_blank" rel="noopener">jboixcampos.github.io</a></dd>
-              <dt>Based in</dt><dd>${basics.location.address}</dd>
-            </dl>
-            <button class="print-btn no-print" type="button" onclick="window.print()">Print or save as PDF</button>
-          </aside>
-        </div>
-      </header>
-
-      <!-- EXPERIENCE -->
-      <section>
-        <p class="section-label">Professional Experience</p>
-        <ul class="cv-items">
-          ${work.map(job => `
-            <li class="cv-item">
-              <div class="cv-dates">${job.startDate} &ndash; ${job.endDate}</div>
-              <div>
-                <p class="cv-institution">${job.company}</p>
-                <p class="cv-position">${job.position}</p>
-                <p class="cv-location">${job.location}</p>
-                <ul class="cv-highlights">
-                  ${job.highlights.map(h => `<li>${h}</li>`).join('')}
-                </ul>
-              </div>
-            </li>
-          `).join('')}
-        </ul>
-      </section>
-
-      <!-- PROJECTS -->
-      <section>
-        <p class="section-label">${d.headings.projects || 'Projects'}</p>
-        <ul class="cv-items">
-          ${projects.map(p => `
-            <li class="cv-item">
-              <div class="cv-dates">${span(p)}</div>
-              <div>
-                <p class="cv-institution">${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>` : p.name}</p>
-                <p class="cv-edu-summary">${p.description}</p>
-                <p class="cv-project-keywords">${p.keywords.join(' &middot; ')}</p>
-              </div>
-            </li>
-          `).join('')}
-        </ul>
-      </section>
-
-      <!-- EDUCATION -->
-      <section>
-        <p class="section-label">Education</p>
-        <ul class="cv-items">
-          ${education.map(e => `
-            <li class="cv-item">
-              <div class="cv-dates">${e.startDate} &ndash; ${e.endDate}</div>
-              <div>
-                <p class="cv-institution">${e.institution}</p>
-                <p class="cv-position">${e.studyType}</p>
-                <p class="cv-location">${e.location}</p>
-                <p class="cv-edu-summary">${e.summary}</p>
-              </div>
-            </li>
-          `).join('')}
-        </ul>
-      </section>
-
-      <!-- SKILLS -->
-      <section>
-        <p class="section-label">Technical Skills</p>
-        <div class="skills-grid">
-          ${skills.map(s => `
-            <div>
-              <p class="skill-group-name">${s.name}</p>
-              <div class="skill-tags">
-                ${s.keywords.filter(k => k).map(k => `<span class="skill-tag">${k}</span>`).join('')}
-              </div>
-            </div>
-          `).join('')}
-        </div>
-      </section>
-
-      <!-- AWARDS -->
-      <section>
-        <p class="section-label">${d.headings.awards || 'Certifications & Awards'}</p>
-        <ul class="awards-list">
-          ${awards.map(a => `
-            <li class="award-item">
-              <div>
-                <p class="award-title">${a.title}</p>
-                <p class="award-awarder">${a.awarder}</p>
-              </div>
-              <span class="award-cat">${a.category}</span>
-            </li>
-          `).join('')}
-        </ul>
-      </section>
-    `;
-
-    document.getElementById('cv-root').innerHTML = html;
-  }
-
-  fetch(CV_URL)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(renderCV)
-    .catch(() => {
-      document.getElementById('cv-root').innerHTML =
-        '<p class="load-error">Unable to load data. Make sure <code>data/cv.json</code> is committed to your repository.</p>';
-    });
-</script>
-
-<script>
-  function toggleTheme() {
-    const dark = document.body.classList.toggle('dark');
-    document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-  }
-  // Keep the copyright year current
-  document.querySelectorAll('[data-year]').forEach(el => {
-    el.textContent = new Date().getFullYear();
-  });
-  // Sync body.dark with the class set by the head script
-  // (localStorage('theme'), else prefers-color-scheme).
-  if (document.documentElement.classList.contains('dark')) {
-    document.body.classList.add('dark');
-  }
-</script>
 </body>
 </html>

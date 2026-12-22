@@ -21,6 +21,8 @@
   "education": [
     {
       "institution": "Polytechnic University of Valencia (UPV)",
+      "track": "study",
+      "short": "MSc Data Analysis, 10.0/10",
       "studyType": "Master's in Data Analysis Engineering, Process Improvement and Decision Making",
       "startDate": "Sep 2023",
       "endDate": "Sep 2024",
@@ -29,6 +31,8 @@
     },
     {
       "institution": "Polytechnic University of Valencia (UPV)",
+      "track": "study",
+      "short": "BSc Biotechnology, 9.8/10",
       "studyType": "Bachelor's in Biotechnology",
       "startDate": "Sep 2018",
       "endDate": "Jun 2022",
@@ -39,6 +43,7 @@
   "work": [
     {
       "company": "Multiverse Computing",
+      "track": "models",
       "position": "ML Engineer",
       "startDate": "Dec 2025",
       "endDate": "Present",
@@ -54,6 +59,8 @@
     },
     {
       "company": "University Medical Center Hamburg-Eppendorf (UKE)",
+      "track": "models",
+      "short": "UKE Hamburg",
       "position": "Bioinformatics Research Scientist (Deep Learning), Sáez Lab",
       "startDate": "Jan 2023",
       "endDate": "Dec 2025",
@@ -68,6 +75,7 @@
     },
     {
       "company": "Innovare Genetics",
+      "track": "models",
       "position": "Tech Lead",
       "startDate": "Oct 2024",
       "endDate": "Dec 2025",
@@ -82,6 +90,8 @@
     },
     {
       "company": "Elite Sports 17 S.L.",
+      "track": "models",
+      "short": "Elite Sports 17",
       "position": "AI Developer",
       "startDate": "Jul 2024",
       "endDate": "Oct 2024",
@@ -94,6 +104,8 @@
     },
     {
       "company": "Prince Felipe Research Center (CIPF)",
+      "track": "bench",
+      "short": "CIPF, lung cancer",
       "position": "Research Intern, Oncogenic Signaling Lab",
       "startDate": "Nov 2021",
       "endDate": "Jul 2022",
@@ -106,6 +118,8 @@
     },
     {
       "company": "Institute for Plant Molecular and Cellular Biology (IBMCP)",
+      "track": "bench",
+      "short": "IBMCP, plant genomics",
       "position": "Research Intern, Genomics Lab",
       "startDate": "Mar 2021",
       "endDate": "Jul 2021",
@@ -118,6 +132,8 @@
     },
     {
       "company": "Polytechnic University of Valencia",
+      "track": "people",
+      "short": "PIAE+ student programme",
       "position": "Operations Coordinator (PIAE+ Program)",
       "startDate": "Sep 2020",
       "endDate": "Jul 2022",
@@ -130,6 +146,8 @@
     },
     {
       "company": "Polytechnic University of Valencia",
+      "track": "people",
+      "short": "Biotechnology committee",
       "position": "Member of Biotechnology Academic Committee",
       "startDate": "Oct 2019",
       "endDate": "Jul 2022",

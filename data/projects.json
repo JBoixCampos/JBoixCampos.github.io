@@ -18,6 +18,8 @@
     },
     {
       "name": "AIwareness",
+      "art": "hands",
+      "color": "sand",
       "tagline": "Real or AI-generated? A quiz and a short training",
       "organization": "Global Shapers",
       "category": "Global Shapers",
@@ -36,6 +38,8 @@
     },
     {
       "name": "TAIlored",
+      "art": "stamp",
+      "color": "sand",
       "tagline": "Fake news written for you, so you learn to spot the seams",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
@@ -61,6 +65,8 @@
     },
     {
       "name": "Camí",
+      "art": "path",
+      "color": "slate",
       "tagline": "University admission programmes and scholarships for Palestinian students",
       "organization": "Global Shapers Valencia and Ramallah",
       "category": "Global Shapers",
@@ -79,6 +85,8 @@
     },
     {
       "name": "Lloguer",
+      "art": "map",
+      "color": "slate",
       "tagline": "An open map of shared rooms and flats across Spain",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
@@ -97,6 +105,7 @@
     },
     {
       "name": "Size of Pain",
+      "art": "none",
       "tagline": "Helps visualise the scale of Auschwitz-Birkenau",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
@@ -129,6 +138,8 @@
     },
     {
       "name": "Quorum",
+      "art": "poll",
+      "color": "slate",
       "tagline": "Presentations the audience takes part in, made with your coding agent",
       "category": "Software",
       "status": "active",
@@ -162,6 +173,8 @@
     },
     {
       "name": "Vivum",
+      "art": "article",
+      "color": "peach",
       "tagline": "Open index for interactive scientific publishing",
       "category": "Software",
       "status": "active",
@@ -178,6 +191,8 @@
     },
     {
       "name": "Corrillo",
+      "art": "circle",
+      "color": "peach",
       "tagline": "Everyone's socials. One circle.",
       "category": "Software",
       "status": "active",
@@ -196,6 +211,8 @@
     },
     {
       "name": "Sentinel",
+      "art": "gauge",
+      "color": "sand",
       "tagline": "A FICO-like health index for companies, built only from their treasury trail",
       "category": "Data & Research",
       "status": "completed",
@@ -242,6 +259,8 @@
     },
     {
       "name": "Valencia Fallas Route Optimization",
+      "art": "route",
+      "color": "peach",
       "tagline": "Metaheuristics for festival route planning, featured in local media",
       "category": "Data & Research",
       "status": "completed",
