@@ -17,7 +17,7 @@
     "location": {
       "address": "Spain"
     },
-    "summary": "ML Engineer and biotechnologist with almost 5 years of experience across industry and biomedical research.\n\nAt Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.\n\nPreviously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC: Basic to Translational Science. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.\n\nI am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news, and Vivum, an open index for interactive scientific publishing.",
+    "summary": "ML Engineer and biotechnologist with almost 5 years of experience across industry and biomedical research.\n\nAt Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.\n\nPreviously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC: Basic to Translational Science. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.\n\nI am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news.",
     "pdfSummary": "ML engineer and biotechnologist with almost 5 years of experience across industry and biomedical research. I lead ML projects end to end, from evaluating proposals to production on AWS, and I have published on how cells move and decide.",
     "label": "ML Engineer & Biotechnologist | Bridging Production AI and the Life Sciences"
   },
@@ -199,8 +199,17 @@
       "keywords": ["Disinformation", "AI Literacy", "Game"]
     },
     {
+      "name": "AIwareness: Real or AI-Generated?",
+      "pdf": "Quiz and short training on telling AI-generated images from real ones: 460 people and 4,666 answers so far, across 22 Global Shapers hubs in 15 countries.",
+      "startDate": "2026",
+      "endDate": "Present",
+      "url": "https://aiwareness.vercel.app",
+      "description": "Designed and built a quiz and short training on telling AI-generated images from real ones, in 9 languages. 460 people have given 4,666 answers so far, across 22 Global Shapers hubs in 15 countries.",
+      "keywords": ["AI Literacy", "Quiz", "Multilingual"]
+    },
+    {
       "name": "Quorum: Interactive Presentations for People and Coding Agents",
-      "pdf": "Open source tool for talks that the audience joins from their phones.",
+      "pdf": "Open source tool for talks the audience joins by phone. Ran my 90-minute talk at Akademia.",
       "startDate": "2026",
       "endDate": "Present",
       "url": "https://jboixcampos.github.io/quorum/",
@@ -209,16 +218,15 @@
     },
     {
       "name": "Vivum: Open Index for Interactive Scientific Publishing",
-      "pdf": "Open registry for web-native scientific articles, with community peer review and citable DOIs.",
       "startDate": "2026",
       "endDate": "Present",
       "url": "https://vivum-pub.org",
-      "description": "Built the infrastructure Chris Olah identified as missing when Distill went on hiatus: an open registry for web-native scientific articles with community peer review by threshold and citable DOIs via Zenodo. Authors self-publish at any URL and retain full ownership.",
+      "description": "Open registry for web-native scientific articles, with community peer review and citable DOIs.",
       "keywords": ["Python", "JavaScript", "Open Source", "Scientific Publishing"]
     },
     {
       "name": "Bankinter Innovation Foundation: Akademia Programme",
-      "pdf": "Student, AI mentor (2023 to 2025), 2026 expert panel member and speaker.",
+      "pdf": "Student, AI mentor (2023 to 2025), 2026 expert panel and speaker.",
       "startDate": "2022",
       "endDate": "Present",
       "url": "https://lnkd.in/p/eWbyDYpR",

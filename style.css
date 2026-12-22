@@ -363,7 +363,7 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-@page { size: A4; margin: 11mm 13mm; }
+@page { size: A4; margin: 9mm 13mm; }
 @media print {
   :root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
   .top, .foot, .btn, .filters { display: none !important; }
@@ -383,7 +383,7 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
   .sheet header p { text-align: right; }
   .sheet section { display: grid; grid-template-columns: 25mm 1fr; gap: 0 4mm; margin-top: 6pt; padding-top: 5pt; border-top: .6pt solid var(--ink); }
   .sheet h2 { font-size: 9.4pt; line-height: 1.2; letter-spacing: -.01em; }
-  .sheet h3 { display: flex; justify-content: space-between; gap: 12pt; font-size: 9pt; font-weight: 500; }
+  .sheet h3 { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.8pt; font-weight: 500; }
   .sheet h3 time { flex: none; font-size: 8.6pt; font-weight: 400; color: var(--soft); }
   .sheet article { break-inside: avoid; }
   .sheet article:has(ul) + article { margin-top: 4pt; }

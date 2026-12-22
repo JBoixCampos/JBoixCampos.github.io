@@ -35,7 +35,7 @@ At Multiverse Computing I lead ML projects end to end, from evaluating proposals
 
 Previously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC: Basic to Translational Science. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.
 
-I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news, and Vivum, an open index for interactive scientific publishing.
+I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news.
 
 ---
 
@@ -154,7 +154,7 @@ It is built on psychological inoculation, or prebunking, and personalises the do
 **Status:** Active (2026–)
 **Category:** Global Shapers (Global Shapers)
 **URL:** https://aiwareness.vercel.app
-An interactive web app about how hard it has become to tell AI-generated content from real content. You go through a series of images and decide which ones are real; then you see which ones you got right and get a short training on the details to look for, in your own language. 4,000+ answers across 21 hubs, 14 countries and 9 languages. A report on how many people can identify AI-generated content, by age and by country, will be published once data collection ends.
+An interactive web app about how hard it has become to tell AI-generated content from real content. You go through a series of images and decide which ones are real; then you see which ones you got right and get a short training on the details to look for, in your own language. 460 people have given 4,666 answers across 22 hubs, 15 countries and 9 languages. A report on how many people can identify AI-generated content, by age and by country, will be published once data collection ends.
 **Keywords:** AI literacy, Quiz, Multilingual, Global Shapers
 
 ### Camí · University admission programmes and scholarships for Palestinian students
