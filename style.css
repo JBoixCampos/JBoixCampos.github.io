@@ -285,6 +285,13 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
 .cv dt { font-weight: 750; }
 .won li { display: grid; padding-bottom: 18px; }
 
+/* Five posters: two wide ones on top, three below. */
+@media (min-width: 861px) {
+  .posters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .poster { grid-column: span 2; }
+  .poster:nth-child(-n + 2) { grid-column: span 3; }
+  .poster:nth-child(-n + 2) .art { width: auto; height: 320px; margin-inline: auto; }
+}
 @media (max-width: 860px) {
   .hero .wrap { grid-template: auto minmax(330px, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, 900px); padding-block: 88px 20px; }
   .hero h1 { font-size: clamp(50px, 15.5vw, 96px); }
