@@ -17,7 +17,7 @@ I studied biotechnology to understand how life works. I became an engineer to do
 
 1. **Understanding.** How does a cell choose its way? It stretches an arm into every branch until one wins. At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images. It cut manual analysis by more than 95%. https://doi.org/10.1126/sciadv.ads2734
 2. **Doing.** At Multiverse Computing, I lead ML projects from proposal to production. In one, a vision model went from 258 MB to 8, a month ahead of schedule. 1.91× the throughput; 49% less energy per inference; 0.97 SSIM, validated on 20,780 samples. Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
-3. **Sharing.** Spot a fake, find a scholarship, take part in a talk. I designed and built these myself, and all you need is a phone. Featured: Quorum, TAIlored, AIwareness, Camí, Corrillo.
+3. **Sharing.** Spot a fake, find a scholarship, take part in a talk. I designed and built these myself, and all you need is a phone. Featured: TAIlored, Quorum, AIwareness, Camí, Corrillo.
 
 ---
 
@@ -33,9 +33,9 @@ I studied biotechnology to understand how life works. I became an engineer to do
 
 At Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.
 
-Previously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.
+Previously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC: Basic to Translational Science. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.
 
-I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of Vivum, an open index for interactive scientific publishing.
+I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news, and Vivum, an open index for interactive scientific publishing.
 
 ---
 
@@ -103,13 +103,15 @@ I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator o
 **Institution:** Polytechnic University of Valencia (UPV)
 **Period:** Sep 2023 – Sep 2024
 **Location:** Valencia, Spain
-Grade: 10.0/10.0, Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence.
+**Grade:** 10/10
+Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence.
 
 ### Bachelor's in Biotechnology
 **Institution:** Polytechnic University of Valencia (UPV)
 **Period:** Sep 2018 – Jun 2022
 **Location:** Valencia, Spain
-Grade: 9.8/10.0, Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center.
+**Grade:** 9.8/10
+Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center.
 
 ---
 
@@ -140,6 +142,8 @@ Joined the Valencia Hub as a Shaper in June 2025; appointed Incoming Curator in 
 **Category:** Global Shapers (Global Shapers Valencia)
 **URL:** https://tailored-gs.vercel.app/en
 AIwareness showed there is a real need for people to tell AI-generated content from real content. TAIlored is the answer to that need: a tool that helps you train yourself against it. AI can now write a convincing fake for every age, city and interest, so the game turns that trick around. Designed and built for the Valencia Hub.
+
+In its first month, players in over 16 countries judged more than 1,000 headlines, and Global Shapers shared it on its official Instagram (77,000+ followers).
 
 It mixes real headlines from the last few days with fakes written for your profile, and after each answer shows the manipulation technique, why it was aimed at you and the cues that give it away.
 
@@ -307,8 +311,9 @@ An interactive web application that parses WhatsApp chat histories to generate i
 
 ---
 
-## Volunteering & Mentoring
+## Leadership & Volunteering
 
+- **Curator**, Global Shapers Valencia, World Economic Forum (Jun 2026 – Present): Lead the Valencia Hub, after joining as a Shaper in June 2025 and being appointed Incoming Curator that December.
 - **Biomedicine expert panel**, Polytechnic University of Valencia (UPV) (2022 – Present): Invited by the Bioprocess Engineering faculty to evaluate the projects of final-year Biotechnology students.
 - **Online mentor**, Generalitat Valenciana (Oct 2023 – Jan 2024): Taught maths to primary and secondary students at risk of social exclusion, in a programme that measured the effect of the extra support.
 - **Trial coordinator**, IDM, UPV (Mar 2021 – Apr 2021): Organised the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols.

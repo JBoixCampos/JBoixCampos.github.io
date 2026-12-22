@@ -4,7 +4,7 @@
  *   data/site.json          navigation, home page text, contact
  *   data/projects.json      projects ("art" and "color" pick the poster)
  *   data/publications.json  papers, conferences and talks
- *   data/cv.json            CV
+ *   data/cv.json            CV ("pdf" picks what the one-page PDF holds)
  *
  * <body data-page="..."> says which page to draw.
  */
@@ -216,36 +216,99 @@
   }
 
   /* ── CV ────────────────────────────────────────────────────────── */
-  function cvPage({ cv }) {
+  const when = (x) => (x.startDate === x.endDate ? esc(x.startDate)
+    : `${esc(x.startDate)} to ${esc(x.endDate === 'Present' ? 'now' : x.endDate)}`);
+  // "Sep 2020" or "2020" as a number of years; an end counts to its month's end.
+  function yearOf(text, end) {
+    if (text === 'Present') return new Date().getFullYear() + (new Date().getMonth() + 1) / 12;
+    const month = 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(text.slice(0, 3)) / 3;
+    return Number(text.slice(-4)) + (month < 0 ? Number(Boolean(end)) : (month + (end ? 1 : 0)) / 12);
+  }
+
+  function cvPage({ cv, publications }) {
     const b = cv.basics;
-    const entry = (dates, title, sub, place, body) => `<article><p class="date">${dates}</p><div>
-      <h3>${title}</h3><p class="sub">${[sub, place].filter(Boolean).join(', ')}</p>${body}</div></article>`;
-    const span = (x) => (x.startDate === x.endDate ? esc(x.startDate)
-      : `${esc(x.startDate)} to ${esc(x.endDate === 'Present' ? 'now' : x.endDate)}`);
     const part = (key, inner) => `<section class="${key}"><h2>${esc(cv.headings[key])}</h2>
       <div>${inner}</div></section>`;
+    const item = (title, sub, dates, text) => `<article><h3>${title}</h3>
+      ${sub ? `<p class="sub">${sub}</p>` : ''}${dates ? `<p class="date">${dates}</p>` : ''}
+      ${text ? `<p>${text}</p>` : ''}</article>`;
+    // Every job's top line is also a time axis: the coloured stretch is when it ran.
+    const from = Math.min(...cv.work.map((j) => yearOf(j.startDate)));
+    const total = yearOf('Present') - from;
+    const at = (y) => `${(((y - from) / total) * 100).toFixed(2)}%`;
+    const axis = [];
+    for (let y = Math.ceil(from); y < from + total - 0.3; y += 1) axis.push(y);
+    const job = (j, i) => {
+      const start = yearOf(j.startDate);
+      return `<details class="job"${i ? '' : ' open'}><summary>
+        <span class="track" aria-hidden="true" style="--from:${at(start)};--long:${at(from + yearOf(j.endDate, 1) - start)}"></span>
+        <span class="what"><strong>${esc(j.position)}</strong><span>${esc(j.company)}</span></span>
+        <span class="date">${when(j)}<span class="place">${esc(j.location)}</span></span><span class="sign" aria-hidden="true"></span></summary>
+        <ul>${each(j.highlights, (h) => `<li>${esc(h)}</li>`)}</ul></details>`;
+    };
+    const papers = publications.publications.filter((p) => p.type === 'journal');
     return `<section class="band head"><div class="wrap"><h1>${esc(b.name)}</h1>
       <p class="role">${lines(b.label.split(' | '), 'span')}</p>
-      <p class="reach"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a>
-        ${link(b.website, esc(host(b.website)))}<span>${esc(b.location.address)}</span></p>
-      <button type="button" class="btn" id="print">Print or save as PDF</button></div></section>
-    <div class="band cv"><div class="wrap"><section><h2>Profile</h2><div class="lead">${paras(b.summary)}</div></section>
-      ${part('work', each(cv.work, (j) => entry(span(j), esc(j.company), esc(j.position), esc(j.location),
-    `<ul>${each(j.highlights, (h) => `<li>${esc(h)}</li>`)}</ul>`)))}
-      ${part('education', each(cv.education, (e) => entry(span(e), esc(e.studyType), esc(e.institution), '',
-    `<p>${esc(e.summary)}</p>`)))}
-      ${part('projects', each(cv.projects, (p) => entry(span(p), p.url ? link(p.url, esc(p.name)) : esc(p.name),
-    '', '', `<p>${esc(p.description)}</p>`)))}
-      ${part('volunteer', each(cv.volunteer, (x) => entry(span(x), esc(x.position), esc(x.organization), '',
-    `<p>${esc(x.summary)}</p>`)))}
-      ${part('skills', `<dl>${each(cv.skills, (s) => `<div><dt>${esc(s.name)}</dt>
-        <dd>${esc(s.keywords.filter(Boolean).join(', '))}</dd></div>`)}</dl>`)}
-      ${part('awards', `<ul class="won">${each(cv.awards, (a) => `<li><strong>${esc(a.title)}</strong>
-        <span>${esc(a.awarder)}</span></li>`)}</ul>`)}
-      ${part('languages', `<dl>${each(cv.languages, (l) => `<div><dt>${esc(l.language)}</dt>
-        <dd>${esc(l.fluency)}</dd></div>`)}</dl>`)}</div></div>`;
+      <p class="reach"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a><span>${esc(b.location.address)}</span></p>
+      <button type="button" class="btn" id="print">Save as one-page PDF</button></div></section>
+    <div class="band cv"><div class="wrap">
+      <section><h2>Profile</h2><div class="lead">${paras(b.summary)}</div></section>
+      ${part('work', `<div class="axis" aria-hidden="true">${each(axis, (y) => `<span style="left:${at(y)}">${y}</span>`)}</div>
+        ${each(cv.work, job)}`)}
+      ${part('education', each(cv.education, (e) => `<article><p class="score">${esc(e.score)}</p><div><h3>${esc(e.studyType)}</h3>
+        <p class="sub">${esc(e.institution)}</p><p class="date">${when(e)}</p><p>${esc(e.summary)}</p></div></article>`))}
+      ${part('publications', `<div class="pair">${each(papers, (p) => item(link(`https://doi.org/${p.doi}`, esc(p.title)),
+    esc(p.journal), esc(p.year)))}</div>${more({ url: '/research.html', label: 'All papers and talks' })}`)}
+      ${part('projects', `<div class="pair">${each(cv.projects, (p) => item(p.url ? link(p.url, esc(p.name)) : esc(p.name),
+    '', when(p), esc(p.pdf || p.description)))}</div>${more({ url: '/projects.html', label: 'All projects' })}`)}
+      ${part('volunteer', `<div class="pair">${each(cv.volunteer, (x) => item(esc(x.position), esc(x.organization), when(x),
+    esc(x.summary)))}</div>`)}
+      ${part('skills', `<div class="pair">${each(cv.skills, (k) => item(esc(k.name), '', '',
+    esc(k.keywords.filter(Boolean).join(', '))))}</div>`)}
+      ${part('awards', `<div class="pair">${each(cv.awards, (w) => item(esc(w.title), esc(w.awarder)))}</div>`)}
+      ${part('languages', `<div class="pair">${each(cv.languages, (l) => item(esc(l.language), '', '', esc(l.fluency)))}</div>`)}
+    </div></div>${sheet(cv, papers)}`;
   }
-  cvPage.start = () => { document.getElementById('print').onclick = () => window.print(); };
+
+  /*
+   * The one-page CV that is printed instead of the page above. It holds the
+   * entries of data/cv.json that have "pdf": a list of highlight numbers for
+   * a job, a short text for a project or degree, or true for the rest.
+   */
+  function sheet(cv, papers) {
+    const b = cv.basics;
+    const chosen = (list) => list.filter((x) => x.pdf);
+    const part = (key, inner) => `<section><h2>${esc(cv.headings[key].split(' & ')[0])}</h2><div>${inner}</div></section>`;
+    const dates = (x) => when(x).replace(/now$/, 'present');
+    const entry = (title, sub, time, body = '') => `<article><h3><span><b>${title}</b>${sub ? `, ${sub}` : ''}</span>
+      <time>${time}</time></h3>${body}</article>`;
+    const brief = (name) => esc(name.split(':')[0]);
+    return `<div class="sheet"><header><h1>${esc(b.name)}</h1><p><b>${esc(b.label.split(' | ')[0])}</b></p>
+      <p><a href="mailto:${esc(b.email)}">${esc(b.email)}</a> · ${link(b.website, esc(host(b.website)))} ·
+        ${esc(b.location.address)}</p></header>
+      <p>${esc(b.pdfSummary)}</p>
+      ${part('work', each(chosen(cv.work), (j) => entry(esc(j.position), esc(j.company), dates(j),
+    `<ul>${each(j.pdf, (n) => `<li>${esc(j.highlights[n - 1])}</li>`)}</ul>`)))}
+      ${part('education', each(chosen(cv.education), (e) => entry(esc(e.studyType), '', dates(e),
+    `<p>${esc(e.institution)}. Grade ${esc(e.score)}. ${esc(e.pdf)}</p>`)))}
+      ${part('publications', each(papers, (p) => `<p>${link(`https://doi.org/${p.doi}`, esc(p.title))}.
+        <i>${esc(p.journal)}</i>, ${esc(p.year)}.</p>`))}
+      ${part('projects', each(chosen(cv.projects), (p) => `<p><b>${p.url ? link(p.url, brief(p.name)) : brief(p.name)}.</b>
+        ${esc(p.pdf)}</p>`))}
+      ${part('volunteer', each(chosen(cv.volunteer), (x) => entry(esc(x.position), esc(x.organization), dates(x))))}
+      ${part('skills', `<p>${each(chosen(cv.skills), (k) => `<b>${esc(k.name)}:</b> ${esc(k.keywords.join(', '))}. `)}</p>`)}
+      ${part('awards', `<p>${chosen(cv.awards).map((w) => `<b>${esc(w.title)}</b>, ${esc(w.awarder)}`).join('. ')}.</p>`)}
+      ${part('languages', `<p>${cv.languages.map((l) => `<b>${esc(l.language)}:</b> ${esc(l.fluency)}`).join('. ')}.</p>`)}
+    </div>`;
+  }
+
+  cvPage.start = ({ cv }) => {
+    document.getElementById('print').onclick = () => window.print();
+    // Browsers name the PDF after the page title.
+    const title = document.title;
+    window.onbeforeprint = () => { document.title = `${cv.basics.name} CV`; };
+    window.onafterprint = () => { document.title = title; };
+  };
 
   function lost() {
     return `<section class="hero lost" id="hero"><div class="wrap"><div class="intro">
@@ -261,7 +324,7 @@
     index: [home, ['projects', 'publications']],
     projects: [projectsPage, ['projects']],
     research: [researchPage, ['publications']],
-    cv: [cvPage, ['cv']],
+    cv: [cvPage, ['cv', 'publications']],
     404: [lost, []],
   };
 
@@ -279,7 +342,7 @@
       const names = ['site', ...needs];
       const files = await Promise.all(names.map(load));
       const data = Object.fromEntries(names.map((n, i) => [n, files[i]]));
-      window.onhashchange = window.onbeforeprint = null;
+      window.onhashchange = window.onbeforeprint = window.onafterprint = null;
       app.innerHTML = `${header(data.site, page)}<main id="main">${view(data)}</main>${footer(data.site)}`;
       app.dataset.page = page;
       document.getElementById('theme').onclick = () => {
