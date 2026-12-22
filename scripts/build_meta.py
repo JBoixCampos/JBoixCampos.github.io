@@ -69,11 +69,11 @@ def highlights_section(site):
         '',
         f"{site['hero']['statement']} {site['hero']['now']}",
         '',
-        f"1. **{research['title']}** {' '.join(research['body'])} "
+        f"1. **{research['title']}.** {' '.join(research['body'])} "
         f"https://doi.org/{research['paperDoi']}",
-        f"2. **{model['title']}** {model['body']} {stats}. "
-        f"{model['link']['url']}",
-        f"3. **{site['projects']['title']}** {site['projects']['body']} "
+        f"2. **{model['title']}.** {model['body']} {stats}. "
+        f"{model.get('also', '')} {model['link']['url']}",
+        f"3. **{site['projects']['title']}.** {site['projects']['body']} "
         f"Featured: {', '.join(site['projects']['featured'])}.",
         '',
     ])

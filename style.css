@@ -126,7 +126,7 @@ canvas, svg { display: block; }
 .hero h1 span:nth-child(2) { animation-delay: .08s; }
 .hero h1 span:nth-child(3) { animation-delay: .16s; }
 @keyframes stretch { from { font-stretch: 75%; font-weight: 400; } }
-.say { max-width: 18em; margin-top: 26px; font-size: clamp(23px, 2.5vw, 33px); font-weight: 650; line-height: 1.2; letter-spacing: -.01em; }
+.say { max-width: 21em; margin-top: 26px; font-size: clamp(20px, 2vw, 27px); font-weight: 650; line-height: 1.28; text-wrap: pretty; letter-spacing: -.01em; }
 .now { max-width: 30em; margin-top: 12px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .stage { grid-area: 1 / 2; }
@@ -150,6 +150,7 @@ canvas, svg { display: block; }
 figcaption { font-size: 14px; }
 
 /* Compression */
+.also { font-size: 15px; color: var(--soft); }
 .shrink .text .more, .built .more { margin-top: 20px; }
 .shrink .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
 .shrink figure { grid-area: 1 / 2 / 3 / 3; }

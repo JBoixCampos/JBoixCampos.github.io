@@ -106,7 +106,7 @@
 
     <section class="band shrink"><div class="wrap">
       <div class="text"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p>
-        ${more(c.link)}</div>
+        ${c.also ? `<p class="also">${esc(c.also)}</p>` : ''}${more(c.link)}</div>
       <figure><div class="read"><p><b id="size">${esc(c.from)}</b> ${esc(c.unit)}</p>
 </div>
         <canvas id="blocks" role="img" aria-label="${esc(`${c.from} hexagons shrink to ${c.to}`)}"></canvas>
