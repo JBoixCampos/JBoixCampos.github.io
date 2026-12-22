@@ -203,12 +203,16 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
 .a-route { animation: ring 5s ease-in-out infinite alternate; }
 .a-ring { transform-box: view-box !important; }
 .a-ring, .a-route { stroke-dasharray: 100 200; }
+.a-grow { transform-origin: 0 50%; animation: grow 3.4s ease-in-out calc(var(--i) * -.8s) infinite alternate; }
+.a-scan { animation: scan 3.6s ease-in-out infinite alternate; }
 .a-needle { transform-box: view-box !important; transform-origin: 160px 190px; animation: needle 5s ease-in-out infinite alternate; }
 .a-flame { transform-origin: 50% 100%; animation: flame .9s ease-in-out infinite alternate; }
 .a-walk, .a-curve { transform-box: view-box !important; transform-origin: 0 0; offset-rotate: 0deg; animation: walk 6s ease-in-out infinite alternate; }
 .a-walk { offset-path: path('M34 262C60 214 150 236 150 204S84 180 128 158 196 150 206 126'); offset-distance: 60%; }
 .a-curve { offset-path: path('M94 142C118 142 120 100 144 104S176 148 226 96'); offset-distance: 60%; }
 @keyframes bar { from { transform: scaleY(.45); } }
+@keyframes grow { from { transform: scaleX(.55); } }
+@keyframes scan { from { transform: translateY(-66px); } to { transform: translateY(66px); } }
 @keyframes bob { from { transform: translateY(6px); } to { transform: translateY(-5px); } }
 @keyframes pop { 0%, 30%, 100% { transform: none; } 12% { transform: scale(1.22); } }
 @keyframes wiggle { from { transform: rotate(-3deg); } to { transform: rotate(9deg); } }

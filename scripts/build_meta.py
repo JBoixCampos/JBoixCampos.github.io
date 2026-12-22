@@ -212,6 +212,25 @@ def awards_section(cv):
     return '\n'.join(out)
 
 
+def volunteer_section(cv):
+    out = [f"## {cv['headings']['volunteer']}", '']
+    for v in cv['volunteer']:
+        out.append(
+            f"- **{v['position']}**, {v['organization']} "
+            f"({v['startDate']} – {v['endDate']}): {v['summary']}"
+        )
+    out.append('')
+    return '\n'.join(out)
+
+
+def languages_section(cv):
+    out = [f"## {cv['headings']['languages']}", '']
+    for lang in cv['languages']:
+        out.append(f"- **{lang['language']}:** {lang['fluency']}")
+    out.append('')
+    return '\n'.join(out)
+
+
 def build_llms(site, cv, projects, pubs):
     header = '\n'.join([
         '# Javier Boix Campos · Portfolio',
@@ -240,7 +259,9 @@ def build_llms(site, cv, projects, pubs):
         projects_section(projects),
         journals_section(pubs),
         conferences_section(pubs),
+        volunteer_section(cv),
         awards_section(cv),
+        languages_section(cv),
         LINKS,
     ]
     text = '\n---\n\n'.join(s.rstrip('\n') + '\n' for s in sections)
