@@ -2,16 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
-    // Apply the theme before first paint to avoid a flash.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
-      var dark = t ? t === 'dark'
-        : window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-      if (dark) document.documentElement.classList.add('dark');
-    })();
+    // Apply a saved theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem('theme');
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) { /* private mode */ }
   </script>
   <title>Projects · Javier Boix Campos</title>
   <meta name="description" content="Projects by Javier Boix Campos: Global Shapers tools, software, data and research, community and freelance work.">
@@ -22,212 +19,33 @@
   <meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Javier Boix Campos, ML Engineer, Researcher, Builder">
+  <meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
   <meta property="og:site_name" content="Javier Boix Campos">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://jboixcampos.github.io/projects.html">
   <link rel="llms-txt" href="/llms.txt">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Outfit:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" href="/data/site.json" as="fetch" crossorigin>
+  <link rel="preload" href="/data/projects.json" as="fetch" crossorigin>
+  <script src="/figures.js" defer></script>
+  <script src="/site.js" defer></script>
 </head>
-<body>
-
-<nav>
-  <a href="index.html" class="nav-brand"><svg class="monogram" viewBox="2 6 196 94" width="84" height="40" role="img" aria-label="Home"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><circle cx="168" cy="12" r="5" fill="var(--signal)"/><circle cx="182" cy="12" r="4" fill="var(--signal)"/><circle cx="194" cy="12" r="3" fill="var(--signal)"/></svg></a>
-  <ul class="nav-links">
-    <li><a href="projects.html" class="active">Projects</a></li>
-    <li><a href="research.html">Research</a></li>
-    <li><a href="cv.html">CV</a></li>
-    <li><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a></li>
-    <li><a href="mailto:javierboixcampos@gmail.com">Contact</a></li>
-  </ul>
-<button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
-  <span class="theme-icon">◐</span>
-</button>
-</nav>
-
-<main class="page-wrap">
-
-  <header class="page-head">
-    <h1 class="page-title">Projects</h1>
-    <p class="page-sub">Global Shapers, software, data and research, community, freelance</p>
-  </header>
-
-  <div id="projects-root">
-    <!-- loaded dynamically from data/projects.json, grouped by category -->
-    <p class="loading">Loading&hellip;</p>
+<body data-page="projects">
+  <!-- site.js draws the page from data/*.json. This text shows without it. -->
+  <div id="app">
+    <main>
+      <h1>Javier Boix Campos</h1>
+      <p>I studied biotechnology to understand how life works. I became an engineer to do
+        something with it.</p>
+      <p>Today I lead ML projects at Multiverse Computing, and I also
+        coordinate the Global Shapers hub in Valencia.</p>
+      <p><a href="/projects.html">Projects</a> <a href="/research.html">Research</a>
+        <a href="/cv.html">CV</a> <a href="/llms.txt">Everything as plain text</a></p>
+    </main>
   </div>
-
-</main>
-
-<footer>
-  <div class="footer-start">
-  <a href="index.html" class="footer-brand"><svg class="monogram" viewBox="2 6 196 94" width="52" height="25" role="img" aria-label="Home"><g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><circle cx="168" cy="12" r="5" fill="var(--signal)"/><circle cx="182" cy="12" r="4" fill="var(--signal)"/><circle cx="194" cy="12" r="3" fill="var(--signal)"/></svg></a>
-  <div class="footer-links">
-    <a href="mailto:javierboixcampos@gmail.com">Email</a>
-    <a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a>
-  </div>
-  </div>
-  <span class="footer-copy">© <span data-year>2026</span> Javier Boix Campos</span>
-</footer>
-
-<script>
-  const PROJ_URL = './data/projects.json';
-
-  function formatDates(p) {
-    if (!p.startDate) return '';
-    if (!p.endDate) return p.startDate + ' – Present';
-    if (p.startDate === p.endDate) return p.startDate;
-    return `${p.startDate} – ${p.endDate}`;
-  }
-
-  // Groups in display order; unknown categories go last.
-  const GROUPS = ['Global Shapers', 'Software', 'Data & Research', 'Community', 'Freelance'];
-
-  const slug = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-  function row(p) {
-    const isActive = p.status === 'active';
-    const dates = formatDates(p);
-
-    const notes = [];
-    if (p.url) {
-      notes.push(`<p class="proj-visit"><a href="${p.url}" target="_blank" rel="noopener">Visit ${p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} &#8599;</a></p>`);
-    }
-    if (p.details) notes.push(`<p class="proj-detail">${p.details}</p>`);
-    if (p.organization) notes.push(`<p class="proj-note"><span>With</span> ${p.organization}</p>`);
-    if (p.press && p.press.length) {
-      notes.push(`<p class="proj-note"><span>Press</span> ${p.press.map(m =>
-        `<a href="${m.url}" target="_blank" rel="noopener">${m.outlet}</a>`).join(', ')}</p>`);
-    }
-    if (p.links && p.links.length) {
-      notes.push(`<p class="proj-note"><span>See</span> ${p.links.map(l =>
-        `<a href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`).join(', ')}</p>`);
-    }
-    notes.push(`<p class="proj-keywords">${p.keywords.join(' &middot; ')}</p>`);
-
-    return `
-      <details class="proj" id="${slug(p.name)}">
-        <summary>
-          <span class="proj-meta">
-            <span class="proj-dot ${isActive ? 'active' : ''}" title="${isActive ? 'Active' : 'Completed'}"></span>
-            <span class="proj-dates">${dates || (isActive ? 'Active' : 'Completed')}</span>
-          </span>
-          <span class="proj-head">
-            <span class="proj-title">${p.name}</span>
-            <span class="proj-tagline">${p.tagline}</span>
-          </span>
-          <span class="proj-toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="proj-body">
-          <div class="proj-text">${p.description.split('\n\n').map(para => `<p class="proj-desc">${para}</p>`).join('')}</div>
-          <div class="proj-notes">${notes.join('')}</div>
-        </div>
-      </details>`;
-  }
-
-  function render(data) {
-    const order = c => {
-      const i = GROUPS.indexOf(c);
-      return i === -1 ? GROUPS.length : i;
-    };
-    const categories = [...new Set(data.projects.map(p => p.category))]
-      .sort((a, b) => order(a) - order(b));
-    const groups = categories.map(cat => ({
-      cat,
-      id: slug(cat),
-      // Active first, otherwise keep the order of the JSON file.
-      items: data.projects
-        .filter(p => p.category === cat)
-        .sort((a, b) => (b.status === 'active') - (a.status === 'active')),
-    }));
-
-    const filterBtn = (id, label, n) =>
-      `<button type="button" class="proj-filter" data-filter="${id}" aria-pressed="false">${label}<span class="group-count">${n}</span></button>`;
-
-    document.getElementById('projects-root').innerHTML = `
-      <div class="proj-filters" role="group" aria-label="Filter projects by area">
-        ${filterBtn('all', 'All', data.projects.length)}
-        ${groups.map(g => filterBtn(g.id, g.cat, g.items.length)).join('')}
-        <button type="button" class="proj-expand" aria-pressed="false">Open all</button>
-      </div>
-      ${groups.map(g => `
-        <section class="project-group" data-group="${g.id}" aria-labelledby="group-${g.id}">
-          <h2 class="section-label" id="group-${g.id}">${g.cat} <span class="group-count">${g.items.length}</span></h2>
-          ${g.items.map(row).join('')}
-        </section>`).join('')}`;
-
-    const ids = groups.map(g => g.id);
-    function apply(id) {
-      if (!ids.includes(id)) id = 'all';
-      document.querySelectorAll('.proj-filter').forEach(b =>
-        b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
-      document.querySelectorAll('.project-group').forEach(s => {
-        s.hidden = id !== 'all' && s.dataset.group !== id;
-      });
-    }
-    document.querySelectorAll('.proj-filter').forEach(b => b.addEventListener('click', () => {
-      const id = b.dataset.filter;
-      history.replaceState(null, '', id === 'all' ? location.pathname : '#' + id);
-      apply(id);
-    }));
-
-    // A hash can name a group (#software) or a single project (#vivum).
-    const hash = decodeURIComponent(location.hash.slice(1));
-    const target = hash && document.getElementById(hash);
-    if (target && target.classList.contains('proj')) {
-      apply('all');
-      target.open = true;
-      // Wait for the web fonts so the layout above does not shift.
-      document.fonts.ready.then(() => target.scrollIntoView());
-    } else {
-      apply(hash);
-    }
-
-    const expand = document.querySelector('.proj-expand');
-    expand.addEventListener('click', () => {
-      const open = expand.getAttribute('aria-pressed') !== 'true';
-      document.querySelectorAll('details.proj').forEach(d => { d.open = open; });
-      expand.setAttribute('aria-pressed', String(open));
-      expand.textContent = open ? 'Close all' : 'Open all';
-    });
-
-    // Print every project in full.
-    window.addEventListener('beforeprint', () =>
-      document.querySelectorAll('details.proj').forEach(d => { d.open = true; }));
-  }
-
-  fetch(PROJ_URL)
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
-    .catch(() => {
-      document.getElementById('projects-root').innerHTML =
-        '<p class="load-error">Unable to load data. Make sure <code>data/projects.json</code> is committed to your repository.</p>';
-    });
-</script>
-
-<script>
-  function toggleTheme() {
-    const dark = document.body.classList.toggle('dark');
-    document.documentElement.classList.toggle('dark', dark);
-    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
-  }
-  // Keep the copyright year current
-  document.querySelectorAll('[data-year]').forEach(el => {
-    el.textContent = new Date().getFullYear();
-  });
-  // Sync body.dark with the class set by the head script
-  // (localStorage('theme'), else prefers-color-scheme).
-  if (document.documentElement.classList.contains('dark')) {
-    document.body.classList.add('dark');
-  }
-</script>
-
 </body>
 </html>

@@ -1,0 +1,120 @@
+{
+  "name": "Javier Boix Campos",
+  "email": "javierboixcampos@gmail.com",
+  "nav": [
+    {
+      "label": "Projects",
+      "url": "projects.html"
+    },
+    {
+      "label": "Research",
+      "url": "research.html"
+    },
+    {
+      "label": "CV",
+      "url": "cv.html"
+    }
+  ],
+  "social": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/javier-boix-campos"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JBoixCampos"
+    },
+    {
+      "label": "Bluesky",
+      "url": "https://bsky.app/profile/jboixcampos.bsky.social"
+    }
+  ],
+  "hero": {
+    "statement": [
+      "I studied biotechnology to understand how life works.",
+      "I became an engineer to do something with it."
+    ],
+    "now": [
+      "Today I lead ML projects at Multiverse Computing,",
+      "and I also coordinate the Global Shapers hub in Valencia."
+    ],
+    "actions": [
+      {
+        "label": "See what I build",
+        "url": "projects.html"
+      },
+      {
+        "label": "Read my CV",
+        "url": "cv.html"
+      }
+    ],
+    "hint": "Tap anywhere to feed the cell."
+  },
+  "research": {
+    "title": "Understanding",
+    "body": [
+      "How does a cell choose its way? It stretches an arm into every branch until one wins.",
+      "At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.",
+      "It cut manual analysis by more than 95%."
+    ],
+    "paperDoi": "10.1126/sciadv.ads2734",
+    "hint": "Tap to release a signal.",
+    "caption": "Illustration, not experimental data.",
+    "link": {
+      "label": "All papers and talks",
+      "url": "research.html"
+    }
+  },
+  "compression": {
+    "title": "Doing",
+    "body": [
+      "At Multiverse Computing, I lead ML projects from proposal to production.",
+      "In one, a vision model went from 258 MB to 8, a month ahead of schedule."
+    ],
+    "also": "Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.",
+    "from": 258,
+    "to": 8,
+    "unit": "MB",
+    "caption": "One hexagon is one megabyte. Drag to compress it yourself.",
+    "stats": [
+      {
+        "value": "1.91×",
+        "label": "the throughput"
+      },
+      {
+        "value": "49%",
+        "label": "less energy per inference"
+      },
+      {
+        "value": "0.97",
+        "label": "SSIM, validated on 20,780 samples"
+      }
+    ],
+    "link": {
+      "label": "Read the paper",
+      "url": "https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question"
+    }
+  },
+  "projects": {
+    "title": "Sharing",
+    "body": [
+      "Spot a fake, find a scholarship, take part in a talk.",
+      "I designed and built these myself, and all you need is a phone."
+    ],
+    "featured": [
+      "Quorum",
+      "TAIlored",
+      "AIwareness",
+      "Camí",
+      "Corrillo"
+    ],
+    "link": {
+      "label": "See all projects",
+      "url": "projects.html"
+    }
+  },
+  "contact": {
+    "title": "What should I build next?",
+    "body": "Write to me. I'm based in Spain."
+  }
+}
