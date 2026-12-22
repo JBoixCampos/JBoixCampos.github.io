@@ -31,7 +31,7 @@ uniform float grow[${ARMS}];
 uniform vec3 mito[${MITO}];
 uniform vec3 drop[${DROPS}];
 uniform vec3 meal; uniform float gulp;
-uniform vec3 cBase, cDeep, cLight, cNuc, cGlow, cMito, cShade, cFood;
+uniform vec3 cEdge, cRim, cWet, cBase, cDeep, cLight, cNuc, cGlow, cMito, cShade, cFood;
 uniform float shade;
 
 vec2 hash2(vec2 p) {
@@ -109,7 +109,7 @@ void main() {
       vec3 n = normalize(vec3(g * (1. - h) * 1.5, .55 + h));
       vec3 sun = normalize(vec3(-.5, -.65, .75));
 
-      vec3 c = mix(cLight, cBase, smoothstep(.1, .8, h));
+      vec3 c = mix(cEdge, cBase, smoothstep(.1, .8, h));
       c = mix(c, cDeep, core * .5);
 
       // Actin: fine fibres combed along each arm.
@@ -182,8 +182,8 @@ void main() {
       float diff = dot(n, sun);
       c *= .9 + .2 * diff;
       float wet = pow(max(dot(n, normalize(sun + vec3(0., 0., 1.))), 0.), 46.);
-      c = mix(c, vec3(1.), wet * .3 * smoothstep(0., .3, h) * (1. - h));
-      c = mix(c, cLight, smoothstep(.011, .002, abs(d + .005)) * .7);
+      c = mix(c, cWet, wet * .3 * smoothstep(0., .3, h) * (1. - h));
+      c = mix(c, cRim, smoothstep(.011, .002, abs(d + .005)) * .7);
       c += cLight * gulp * .22 * smoothstep(.05, .0, abs(far - (1. - gulp) * .42));
 
       float a = smoothstep(aa, -aa, d) * mix(.86, 1., smoothstep(.1, .6, h));
@@ -199,10 +199,12 @@ void main() {
     light: {
       cBase: '#f0764b', cDeep: '#bb3a18', cLight: '#ffe6da', cNuc: '#27365a',
       cGlow: '#7f95c4', cMito: '#ffc3a6', cShade: '#8a4a30', cFood: '#111827', shade: 0.24,
+      cEdge: '#ffe6da', cRim: '#ffe6da', cWet: '#ffffff',
     },
     dark: {
       cBase: '#e07b50', cDeep: '#8c3216', cLight: '#ffd6c3', cNuc: '#223052',
       cGlow: '#8199cb', cMito: '#ffbf9f', cShade: '#000000', cFood: '#e8e7e3', shade: 0.55,
+      cEdge: '#6e2c18', cRim: '#c4633e', cWet: '#ffb08c',
     },
   };
 
