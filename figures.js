@@ -565,6 +565,53 @@
       <text x="50" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="${V}">0</text>
       <text x="270" y="228" text-anchor="middle" font-size="20" font-weight="700"
         fill="${V}">100</text>`,
+    hub: () => `${dot(160, 130, 88, W)}
+      <g fill="none" stroke="${L}" stroke-width="4"><circle cx="160" cy="130" r="88"/>
+      <ellipse cx="160" cy="130" rx="38" ry="88"/><path d="M160 42V218M72 130H248M84 86H236M84 174H236"/></g>
+      <g stroke="${V}" stroke-width="5" stroke-linecap="round">${[[92, 84], [226, 72], [252, 150], [198, 206], [86, 184]]
+    .map(([x, y]) => `<path d="M148 122L${x} ${y}"/>`).join('')}</g>
+      ${[[92, 84], [226, 72], [252, 150], [198, 206], [86, 184]].map(([x, y], i) =>
+    dot(x, y, 14, i % 2 ? V : P, `stroke="${V}" stroke-width="4" class="a-pop" style="--i:${i}"`)).join('')}
+      ${dot(148, 122, 23, O, `stroke="${W}" stroke-width="6"`)}`,
+    // Quiet on purpose: no motion and no accent colour.
+    scale: () => `${rect(0, 0, 320, 260, 0, V)}
+      ${many(11, (r) => many(17, (c) => rect(16 + c * 17.2, 20 + r * 18.6, 12.5, 5.5, 0, L,
+    `opacity="${(0.34 + 0.05 * r).toFixed(2)}"`)))}
+      <path d="M16 230H304" stroke="${W}" stroke-width="1.5"/>
+      ${dot(160, 238.4, 1.7, W)}<path d="M160 240.4v5" stroke="${W}" stroke-width="2.4" stroke-linecap="round"/>`,
+    site: () => `${rect(34, 32, 252, 196, 12, W)}<path d="M34 62V44q0-12 12-12h228q12 0 12 12v18z" fill="${V}"/>
+      ${[52, 68, 84].map((x, i) => dot(x, 47, 5, [O, P, L][i])).join('')}
+      ${rect(52, 78, 104, 14, 7, V)}${rect(52, 100, 84, 7, 3.5, L)}${rect(52, 113, 66, 7, 3.5, L)}
+      ${rect(52, 130, 50, 18, 9, O, 'class="a-bob"')}
+      ${dot(224, 114, 34, P)}<path d="M190 114H258M224 80V148" stroke="${W}" stroke-width="4"/>
+      <ellipse cx="224" cy="114" rx="15" ry="34" fill="none" stroke="${W}" stroke-width="4"/>
+      ${[52, 130, 208].map((x, i) => rect(x, 166, 60, 44, 7, [L, V, P][i], `class="a-pop" style="--i:${i}"`)).join('')}`,
+    stage: () => `${rect(40, 24, 240, 122, 8, V)}
+      ${[92, 62, 118, 44].map((w, i) => rect(60, 44 + i * 21, w, 12, 6, i === 2 ? O : L,
+    `class="a-grow" style="--i:${i}"`)).join('')}
+      ${dot(226, 92, 17, P)}<path d="M194 172v-26q0-30 32-30t32 30v26z" fill="${O}"/>
+      <path d="M200 146h52l-7 46h-38z" fill="${W}"/>${rect(0, 190, 320, 70, 0, L)}
+      ${many(6, (i) => `<g class="a-bob" style="--i:${i}">${dot(30 + i * 52, 214, 17, V)}
+        <path d="M${2 + i * 52} 272q0-36 28-36t28 36z" fill="${V}"/></g>`)}`,
+    laptop: () => `${rect(58, 40, 204, 142, 12, V)}${rect(70, 52, 180, 118, 5, W)}
+      <path d="M34 186h252l-14 22q-3 4-9 4H57q-6 0-9-4z" fill="${L}"/>
+      <g stroke="${L}" stroke-width="3">${[78, 111, 144].map((y) => [94, 128].map((z) =>
+    `<path d="M100 ${y}L160 ${z}"/>`).join('')).join('')}<path d="M160 94L220 111M160 128L220 111"/></g>
+      ${[78, 111, 144].map((y, i) => dot(100, y, 10, P, `class="a-pop" style="--i:${i}"`)).join('')}
+      ${[94, 128].map((y, i) => dot(160, y, 10, V, `class="a-pop" style="--i:${i + 3}"`)).join('')}
+      ${dot(220, 111, 13, O, 'class="a-pop" style="--i:5"')}`,
+    meal: () => `${dot(160, 126, 82, W)}${dot(160, 126, 60, 'none', `stroke="${L}" stroke-width="3"`)}
+      <path d="M160 126V74a52 52 0 0 1 50 38z" fill="${O}"/>
+      <path d="M156 132L110 154a52 52 0 0 1 40-79z" fill="${P}"/>
+      <path d="M163 133l48-14a52 52 0 0 1-94 42z" fill="${V}"/>
+      <g fill="none" stroke="${V}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M52 62V34H80M240 34H268V62M268 190V218H240M80 218H52V190"/></g>
+      ${rect(66, 122, 188, 5, 2.5, O, 'class="a-scan"')}`,
+    chat: () => `<path d="M40 38h150q16 0 16 16v44q0 16-16 16H78l-26 22v-22H40q-14 0-14-16V54q0-16 14-16z" fill="${W}"/>
+      ${rect(46, 58, 118, 10, 5, L)}${rect(46, 80, 80, 10, 5, L)}
+      <path d="M280 104H124q-16 0-16 16v88q0 16 16 16h118l26 22v-22h12q14 0 14-16v-88q0-16-14-16z" fill="${V}"/>
+      ${[38, 66, 26, 82, 54, 44].map((h, i) => rect(128 + i * 25, 210 - h, 16, h, 3, i === 3 ? O : P,
+    `class="a-bar" style="--i:${i}"`)).join('')}`,
     route: () => {
       const pts = [[36, 214], [82, 150], [58, 84], [128, 52], [168, 112], [146, 190],
         [218, 218], [276, 164], [240, 92]];
@@ -579,7 +626,10 @@
     },
   };
 
-  /* Projects without a picture get a cluster of cells, always the same one. */
+  /*
+   * New projects need no picture: without "art" in projects.json they get
+   * this cluster of cells, drawn from the name, so each one keeps its own.
+   */
   function cluster(seed) {
     let s = 7;
     for (const ch of seed) s = (s * 31 + ch.charCodeAt(0)) % 99991;

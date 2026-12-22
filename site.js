@@ -236,10 +236,14 @@
     `<p>${esc(e.summary)}</p>`)))}
       ${part('projects', each(cv.projects, (p) => entry(span(p), p.url ? link(p.url, esc(p.name)) : esc(p.name),
     '', '', `<p>${esc(p.description)}</p>`)))}
+      ${part('volunteer', each(cv.volunteer, (x) => entry(span(x), esc(x.position), esc(x.organization), '',
+    `<p>${esc(x.summary)}</p>`)))}
       ${part('skills', `<dl>${each(cv.skills, (s) => `<div><dt>${esc(s.name)}</dt>
         <dd>${esc(s.keywords.filter(Boolean).join(', '))}</dd></div>`)}</dl>`)}
       ${part('awards', `<ul class="won">${each(cv.awards, (a) => `<li><strong>${esc(a.title)}</strong>
-        <span>${esc(a.awarder)}</span></li>`)}</ul>`)}</div></div>`;
+        <span>${esc(a.awarder)}</span></li>`)}</ul>`)}
+      ${part('languages', `<dl>${each(cv.languages, (l) => `<div><dt>${esc(l.language)}</dt>
+        <dd>${esc(l.fluency)}</dd></div>`)}</dl>`)}</div></div>`;
   }
   cvPage.start = () => { document.getElementById('print').onclick = () => window.print(); };
 

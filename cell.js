@@ -13,147 +13,196 @@
 (function () {
   'use strict';
 
-  const MAX_ARMS = 6;
-  const MITO = 12;
+  const ARMS = 5;
+  const MITO = 10;
   const DROPS = 5;
 
   const VERT = `#version 300 es
 in vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }`;
 
+  // Colours are premultiplied throughout, so soft edges never turn grey.
   const FRAG = `#version 300 es
 precision highp float;
 out vec4 frag;
 uniform vec2 res; uniform vec2 org; uniform float unit; uniform float t;
-uniform int arms;
 uniform vec2 body; uniform vec2 nuc;
-uniform vec2 mid[${MAX_ARMS}]; uniform vec2 tip[${MAX_ARMS}];
-uniform float grow[${MAX_ARMS}];
+uniform vec2 mid[${ARMS}]; uniform vec2 tip[${ARMS}];
+uniform float grow[${ARMS}];
 uniform vec3 mito[${MITO}];
 uniform vec3 drop[${DROPS}];
-uniform vec3 cBase, cDeep, cLight, cNuc, cMito, cShade, cFood;
+uniform vec3 meal; uniform float gulp;
+uniform vec3 cBase, cDeep, cLight, cNuc, cGlow, cMito, cShade, cFood;
+uniform float shade;
 
-float hash(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
+vec2 hash2(vec2 p) {
+  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+  return fract(sin(p) * 43758.5453);
 }
+// Gradient noise, about -.7 to .7. Rounder than value noise.
 float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
-  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x),
-             mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+  vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6. - 15.) + 10.);
+  vec2 e = vec2(1., 0.);
+  return mix(mix(dot(hash2(i) * 2. - 1., f), dot(hash2(i + e) * 2. - 1., f - e), u.x),
+             mix(dot(hash2(i + e.yx) * 2. - 1., f - e.yx),
+                 dot(hash2(i + e.xx) * 2. - 1., f - e.xx), u.x), u.y);
 }
 float smin(float a, float b, float k) {
   float h = max(k - abs(a - b), 0.) / k;
-  return min(a, b) - h * h * k * .25;
+  return min(a, b) - h * h * h * k / 6.;
 }
 float taper(vec2 p, vec2 a, vec2 b, float ra, float rb) {
   vec2 pa = p - a, ba = b - a;
   float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0., 1.);
-  return length(pa - ba * h) - mix(ra, rb, h);
+  return length(pa - ba * h) - mix(ra, rb, h * h * (3. - 2. * h));
 }
 float shape(vec2 p) {
-  float d = length(p - body) - .155;
-  for (int i = 0; i < ${MAX_ARMS}; i++) {
-    if (i >= arms) break;
-    float g = grow[i];
-    float a = taper(p, body, mid[i], .095, .044);
-    a = min(a, taper(p, mid[i], tip[i], .044, .022));
-    // A leading arm ends in a flat, ruffled fan.
+  float d = length(p - body) - .135;
+  for (int i = 0; i < ${ARMS}; i++) {
+    float g = grow[i], w = .85 + .3 * fract(float(i) * .618);
+    float a = smin(taper(p, body, mid[i], .1 * w, .036 * w),
+                   taper(p, mid[i], tip[i], .036 * w, .013 + .012 * g), .05);
+    // A leading arm opens into a thin ruffled fan; a trailing one stays fine.
     vec2 dir = normalize(tip[i] - mid[i] + 1e-5);
     vec2 q = p - tip[i];
     q = vec2(dot(q, dir), dot(q, vec2(-dir.y, dir.x)));
-    float r = .028 + .05 * g;
-    float fan = (length(q * vec2(1.5, .82)) - r) * .8;
-    fan += .007 * g * sin(atan(q.y, q.x) * 9. + t * 2.);
-    a = smin(a, fan, .05);
-    d = smin(d, a, .11);
+    float th = atan(q.y, q.x);
+    float r = .016 + .064 * g + g * (.006 * sin(th * 5. + t * 1.3) + .004 * sin(th * 8. - t * 1.9));
+    a = smin(a, (length(q * vec2(1.55, .86)) - r) * .8, .085);
+    d = smin(d, a, .17);
   }
-  return d + (noise(p * 9. + t * .35) - .5) * .014;
+  return d + noise(p * 6. + t * .22) * .012;
 }
+vec4 over(vec4 under, vec3 c, float a) { return vec4(c * a, a) + under * (1. - a); }
+
 void main() {
-  vec2 px = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y);
-  vec2 p = (px - org) / unit;
+  vec2 p = (vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) - org) / unit;
+  float aa = 1.1 / unit;
   vec4 col = vec4(0.);
 
-  // Food: a solid dot with rings that spread from it.
+  // Food: a dot with rings that spread from it.
   for (int i = 0; i < ${DROPS}; i++) {
     if (drop[i].z < 0.) continue;
     float r = length(p - drop[i].xy), age = drop[i].z;
-    float dotA = smoothstep(.004, -.004, r - .024 * min(1., age * 5.));
-    float ring = 0.;
     for (int k = 0; k < 2; k++) {
-      float w = fract(age * .45 + float(k) * .5);
-      ring += smoothstep(.007, 0., abs(r - .03 - w * .2)) * (1. - w) * .55;
+      float w = fract(age * .4 + float(k) * .5);
+      float on = step(float(k) * .5, age * .4);
+      col = over(col, cFood, on * smoothstep(aa * 2., 0., abs(r - .03 - w * .19)) * (1. - w) * (1. - w) * .5);
     }
-    float al = max(dotA, ring);
-    col = mix(col, vec4(cFood, 1.), al);
+    col = over(col, cFood, smoothstep(aa, -aa, r - .02 * min(1., age * 5.)));
   }
 
   float far = length(p - body);
-  if (far < 1.25) {
-    float sh = shape(p - vec2(.03, .055));
-    float s = smoothstep(.07, -.07, sh) * .26;
-    col = vec4(mix(cShade, col.rgb, col.a * (1. - s)), max(col.a, s));
-
+  if (far < 1.2) {
     float d = shape(p);
-    float aa = 1.4 / unit;
-    float inside = smoothstep(aa, -aa, d);
-    if (d < .02) {
-      float h = clamp(-d / .13, 0., 1.);
-      h = sqrt(1. - (1. - h) * (1. - h));
-      vec2 e = vec2(.006, 0.);
+    // The shadow only needs working out where the cell does not cover it.
+    if (d > -aa * 2.) {
+      float s = smoothstep(.1, -.09, shape(p - vec2(.022, .06)));
+      col = over(col, cShade, s * s * shade);
+    }
+
+    if (d < aa * 2.) {
+      // Thickness: thin at the rim, full in the middle, with no crease.
+      float h = 1. - exp(min(d, 0.) / .027);
+      float core = exp(-far * far / .06);
+      vec2 e = vec2(.005, 0.);
       vec2 g = vec2(shape(p + e.xy) - d, shape(p + e.yx) - d) / e.x;
-      float light = dot(g, normalize(vec2(-.6, -.8))) * (1. - h);
+      vec3 n = normalize(vec3(g * (1. - h) * 1.5, .55 + h));
+      vec3 sun = normalize(vec3(-.5, -.65, .75));
 
-      vec3 c = mix(cLight, cBase, smoothstep(0., .55, h));
-      c = mix(c, cDeep, smoothstep(.45, 1., h) * .55);
+      vec3 c = mix(cLight, cBase, smoothstep(.1, .8, h));
+      c = mix(c, cDeep, core * .5);
 
-      // Actin: fine fibres that run out along the arms.
-      vec2 rel = p - body;
-      float ang = atan(rel.y, rel.x);
-      float fib = noise(vec2(ang * 26., far * 5. - t * .16));
-      fib = smoothstep(.56, .8, fib) * smoothstep(.12, .24, far);
-      c = mix(c, cLight, fib * .5);
-      // Vesicles drifting in the cytoplasm.
-      float ves = noise(p * 46. - vec2(t * .22, t * .13));
-      c = mix(c, cLight, smoothstep(.79, .87, ves) * .55 * h);
-
-      for (int i = 0; i < ${MITO}; i++) {
-        vec2 u = vec2(cos(mito[i].z), sin(mito[i].z)) * .021;
-        vec2 bend = vec2(-u.y, u.x) * .35 * sin(t + float(i));
-        float m = min(taper(p, mito[i].xy - u, mito[i].xy + bend, .0095, .0105),
-                      taper(p, mito[i].xy + bend, mito[i].xy + u, .0105, .0095));
-        c = mix(c, cMito, smoothstep(.002, -.002, m));
-        c = mix(c, cBase, smoothstep(.0015, -.0015, abs(m + .0055) - .0008) * .6);
+      // Actin: fine fibres combed along each arm.
+      for (int i = 0; i < ${ARMS}; i++) {
+        vec2 ax = tip[i] - body;
+        float len = length(ax); ax /= max(len, 1e-4);
+        vec2 q = p - body;
+        float u = dot(q, ax);
+        float v = dot(q, vec2(-ax.y, ax.x));
+        vec2 m = mid[i] - body;
+        v -= dot(m, vec2(-ax.y, ax.x)) * sin(3.1416 * clamp(u / max(len, .01), 0., 1.));
+        float band = exp(-v * v / .0028) * smoothstep(.07, .2, u) * smoothstep(len + .03, len - .1, u);
+        float f = noise(vec2(v * 85. + float(i) * 9., u * 3.2 - t * .06));
+        c = mix(c, cLight, smoothstep(.06, .42, f) * band * .34);
+        c = mix(c, cDeep, smoothstep(.08, .45, -f) * band * .22);
       }
 
-      vec2 n = (p - nuc) * mat2(.92, -.39, .39, .92);
-      float nd = length(n * vec2(1., 1.28)) - .083
-        + (noise(p * 14. + t * .1) - .5) * .008;
-      float na = smoothstep(.003, -.003, nd);
-      vec3 nc = mix(cNuc, cDeep, smoothstep(-.02, .003, nd) * .4);
-      nc = mix(nc, vec3(.05, .07, .13), smoothstep(.52, .75, noise(n * 34. + 7.)) * .4);
-      nc = mix(nc, vec3(1.), .8 * smoothstep(.05, -.02, length(n + vec2(.03, .033)) - .012) * .38);
-      nc = mix(nc, cDeep, smoothstep(.003, -.003, length(n - vec2(.018, .012)) - .019) * .9);
+      // Everything inside travels with the body.
+      vec2 in_ = p - body;
+      vec2 nq = (p - nuc) * mat2(.92, -.39, .39, .92);
+      float nd = length(nq * vec2(1., 1.22)) - .078 + noise(in_ * 9. + 3.) * .006;
+
+      // Folded membranes around the nucleus.
+      float er = sin(nd * 330. + noise(in_ * 13.) * 7.);
+      float gap = smoothstep(-.12, .2, noise(in_ * 17. + 11.));
+      c = mix(c, cLight, smoothstep(.35, 1., er) * smoothstep(.012, .022, nd) * smoothstep(.066, .03, nd) * gap * .34);
+
+      // Vesicles: round, each drifting around its own place.
+      vec2 gp = in_ * 21.;
+      vec2 id = floor(gp), rnd = hash2(id);
+      vec2 at = .5 + .2 * sin(t * (.4 + rnd * .5) + rnd.yx * 6.28);
+      float vr = .07 + .12 * rnd.x * rnd.x;
+      float vd = length(fract(gp) - at) - vr;
+      float von = step(.5, rnd.y) * smoothstep(.45, .8, h) * smoothstep(.0, .02, nd);
+      c = mix(c, cLight, smoothstep(.05, -.05, vd) * von * .5);
+
+      for (int i = 0; i < ${MITO}; i++) {
+        vec2 w = p - mito[i].xy;
+        float ca = cos(mito[i].z), sa = sin(mito[i].z);
+        w = vec2(ca * w.x + sa * w.y, -sa * w.x + ca * w.y);
+        w.y += (w.x * w.x * 11. - .0025) * sin(t * .7 + float(i) * 2.);
+        float m = length(vec2(max(abs(w.x) - .017, 0.), w.y)) - .0092;
+        float on = smoothstep(aa, -aa, m) * smoothstep(.0, .012, nd);
+        float folds = .5 + .5 * sin(w.x * 720. + sin(w.y * 300.));
+        vec3 mc = mix(cMito, cDeep, smoothstep(-.0055, .0005, m) * .5 + folds * .16);
+        mc = mix(mc, cLight, smoothstep(.004, -.001, length(w + vec2(.004, .0035)) - .003) * .35);
+        c = mix(c, mc, on * .92);
+      }
+
+      // Swallowed food sinks towards the nucleus.
+      if (meal.z >= 0.)
+        c = mix(c, cFood, smoothstep(aa, -aa, length(p - meal.xy) - .02 * (1. - meal.z)) * (1. - meal.z));
+
+      c = mix(c, cDeep, smoothstep(.035, -.01, nd - .004) * .4);
+      float na = smoothstep(aa, -aa, nd);
+      float dome = sqrt(clamp(-nd / .078, 0., 1.));
+      vec3 nn = normalize(vec3(nq * vec2(1., 1.22) / .078 * (1. - dome * .35), .35 + dome));
+      vec2 sn = (sun.xy) * mat2(.92, -.39, .39, .92);
+      float lit = max(dot(nn, normalize(vec3(sn, sun.z))), 0.);
+      vec3 nc = mix(cNuc * .62, cGlow, lit * lit * .75);
+      float chrom = noise(nq * 34.) + .5 * noise(nq * 70. + 5.);
+      nc = mix(nc, cNuc * .55, smoothstep(.0, .5, chrom) * .5);
+      float nuo = length(nq - vec2(.018, .012)) - .017;
+      nc = mix(nc, cNuc * .38, smoothstep(.006, -.006, nuo) * .85);
+      nc = mix(nc, cGlow, smoothstep(.006, .0, abs(nd + .004)) * .45);
+      nc += pow(lit, 26.) * .3;
       c = mix(c, nc, na);
 
-      c += light * .3 * (1. - na * .6);
-      c = mix(c, cLight, smoothstep(.013, .003, abs(d + .008)) * .75);
-      col = mix(col, vec4(c, 1.), inside);
+      // Soft light over the whole gel, then a wet highlight and a clear rim.
+      float diff = dot(n, sun);
+      c *= .9 + .2 * diff;
+      float wet = pow(max(dot(n, normalize(sun + vec3(0., 0., 1.))), 0.), 46.);
+      c = mix(c, vec3(1.), wet * .3 * smoothstep(0., .3, h) * (1. - h));
+      c = mix(c, cLight, smoothstep(.011, .002, abs(d + .005)) * .7);
+      c += cLight * gulp * .22 * smoothstep(.05, .0, abs(far - (1. - gulp) * .42));
+
+      float a = smoothstep(aa, -aa, d) * mix(.86, 1., smoothstep(.1, .6, h));
+      col = over(col, clamp(c, 0., 1.), a);
     }
   }
-  frag = vec4(col.rgb * col.a, col.a);
+  frag = col;
 }`;
 
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
   const PALETTE = {
     light: {
-      cBase: '#ee7a52', cDeep: '#b93a17', cLight: '#ffe3d6',
-      cNuc: '#2c3a58', cMito: '#fff4ee', cShade: '#6b5a4c', cFood: '#111827',
+      cBase: '#f0764b', cDeep: '#bb3a18', cLight: '#ffe6da', cNuc: '#27365a',
+      cGlow: '#7f95c4', cMito: '#ffc3a6', cShade: '#8a4a30', cFood: '#111827', shade: 0.24,
     },
     dark: {
-      cBase: '#dd7f56', cDeep: '#7c2f16', cLight: '#ffd9c8',
-      cNuc: '#26324d', cMito: '#ffeee6', cShade: '#000000', cFood: '#e8e7e3',
+      cBase: '#e07b50', cDeep: '#8c3216', cLight: '#ffd6c3', cNuc: '#223052',
+      cGlow: '#8199cb', cMito: '#ffbf9f', cShade: '#000000', cFood: '#e8e7e3', shade: 0.55,
     },
   };
 
@@ -198,25 +247,26 @@ void main() {
     let org = [0, 0];         // centre of the stage, px
     let half = [1, 1];        // half size of the stage, units
     let scale = 1;
-    const n = 4;              // arms, up to MAX_ARMS
+    let gulp = 0;             // 1 just after eating, then fades
+    let meal = null;          // the food being swallowed
     let time = 0;
     let idle = 1.2;           // seconds until the next self-made drop
 
     const body = { x: 0, y: 0, vx: 0, vy: 0 };
     const nuc = { x: 0, y: 0 };
-    const arms = Array.from({ length: MAX_ARMS }, (_, i) => ({
+    const arms = Array.from({ length: ARMS }, (_, i) => ({
       a: i, len: 0.3, g: 0, tx: 0, ty: 0, seed: i * 1.7,
     }));
     const drops = [];
     let look = null;          // where the mouse is, if it is on the stage
     const mito = Array.from({ length: MITO }, (_, i) => ({
-      arm: i % MAX_ARMS, f: 0.25 + ((i * 0.37) % 0.6), side: i % 2 ? 1 : -1,
+      arm: i % ARMS, f: i < ARMS ? 0.42 : 0.95, side: (i + (i < ARMS ? 0 : 1)) % 2 ? 1 : -1,
     }));
 
     const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
     function spread() {
-      for (let i = 0; i < n; i++) arms[i].a = -0.5 + (i / n) * Math.PI * 2;
+      for (let i = 0; i < ARMS; i++) arms[i].a = -0.6 + ((i + 0.22 * Math.sin(i * 2.4)) / ARMS) * Math.PI * 2;
     }
 
     function step(dt) {
@@ -234,23 +284,26 @@ void main() {
       const dy = goal ? goal.y - body.y : 0;
       const dist = Math.hypot(dx, dy);
       const toGoal = Math.atan2(dy, dx);
+      // Only the arm that faces the goal best steers towards it.
+      const lead = arms.reduce((a, m) => (
+        Math.cos(toGoal - m.a) > Math.cos(toGoal - a.a) ? m : a));
       let px = 0;
       let py = 0;
-      for (let i = 0; i < n; i++) {
+      for (let i = 0; i < ARMS; i++) {
         const m = arms[i];
         // Arms repel each other, so they stay spread around the body.
         let turn = 0;
-        for (let j = 0; j < n; j++) {
+        for (let j = 0; j < ARMS; j++) {
           if (j === i) continue;
           const diff = Math.atan2(Math.sin(m.a - arms[j].a), Math.cos(m.a - arms[j].a));
-          turn += Math.sign(diff || 1) * Math.exp(-Math.abs(diff) * n * 0.32);
+          turn += Math.sign(diff || 1) * Math.exp(-Math.abs(diff) * 1.3);
         }
         const face = goal ? Math.cos(toGoal - m.a) : 0;
-        if (face > 0.6) turn += Math.sin(toGoal - m.a) * 1.4;
+        if (goal && m === lead) turn += Math.sin(toGoal - m.a) * 1.4;
         m.a += (turn * 0.9 + Math.sin(time * 0.7 + m.seed * 3) * 0.12) * dt;
         const seesaw = 0.5 + 0.5 * Math.sin(time * 1.9 + i * Math.PI + m.seed * 0.3);
         const drive = Math.max(0, face) ** 2;
-        const want = 0.3 + 0.17 * seesaw + 0.33 * drive;
+        const want = 0.27 + 0.07 * Math.sin(m.seed * 5) + 0.15 * seesaw + 0.33 * drive;
         m.len += (want - m.len) * Math.min(1, dt * 2.2);
         m.g += (Math.min(1, drive * 0.85 + seesaw * 0.35) - m.g) * Math.min(1, dt * 2.5);
         const wx = clamp(body.x + Math.cos(m.a) * m.len, half[0]);
@@ -263,7 +316,7 @@ void main() {
         px += Math.cos(m.a) * pull;
         py += Math.sin(m.a) * pull;
       }
-      const speed = goal ? (0.62 - 0.075 * n) * (drops[0] ? Math.min(1, dist * 3 + 0.2) : Math.min(0.6, dist)) : 0;
+      const speed = goal ? 0.32 * (drops[0] ? Math.min(1, dist * 3 + 0.2) : Math.min(0.6, dist)) : 0;
       const mag = Math.hypot(px, py) || 1;
       const k = Math.min(1, dt * 2.4);
       body.vx += ((px / mag) * speed - body.vx) * k;
@@ -272,7 +325,16 @@ void main() {
       body.y = clamp(body.y + body.vy * dt, Math.max(0.02, half[1] - 0.2));
       nuc.x += (body.x - body.vx * 0.18 - nuc.x) * Math.min(1, dt * 5);
       nuc.y += (body.y - body.vy * 0.18 - nuc.y) * Math.min(1, dt * 5);
-      if (drops[0] && (dist < 0.17 || goal.age > 14)) drops.shift();
+      gulp = Math.max(0, gulp - dt / 1.3);
+      if (meal) {
+        meal.age += dt / 1.1;
+        if (meal.age >= 1) meal = null;
+      }
+      if (drops[0] && dist < 0.15) {
+        meal = { dx: -dx, dy: -dy, age: 0 };
+        gulp = 1;
+        drops.shift();
+      } else if (drops[0] && goal.age > 14) drops.shift();
     }
 
     function feed(x, y) {
@@ -286,7 +348,8 @@ void main() {
 
     function colours() {
       const set = PALETTE[window.isDark() ? 'dark' : 'light'];
-      Object.keys(set).forEach((k) => gl.uniform3fv(u(k), rgb(set[k])));
+      Object.entries(set).forEach(([k, v]) => (
+        typeof v === 'number' ? gl.uniform1f(u(k), v) : gl.uniform3fv(u(k), rgb(v))));
     }
 
     function draw() {
@@ -294,7 +357,10 @@ void main() {
       gl.uniform2f(u('org'), org[0] * scale, org[1] * scale);
       gl.uniform1f(u('unit'), unit * scale);
       gl.uniform1f(u('t'), time);
-      gl.uniform1i(u('arms'), n);
+      gl.uniform1f(u('gulp'), gulp);
+      const left = meal ? 1 - meal.age ** 2 * 0.6 : 0;
+      gl.uniform3f(u('meal'), meal ? body.x - meal.dx * left : 0,
+        meal ? body.y - meal.dy * left : 0, meal ? meal.age : -1);
       gl.uniform2f(u('body'), body.x, body.y);
       gl.uniform2f(u('nuc'), nuc.x, nuc.y);
       const tips = [];
@@ -313,15 +379,15 @@ void main() {
       gl.uniform1fv(u('grow'), arms.map((m) => m.g));
       const mt = [];
       mito.forEach((o, i) => {
-        const m = arms[o.arm % n];
+        const m = arms[o.arm];
         const f = o.f + 0.08 * Math.sin(time * 0.5 + i);
         const ex = m.mx - body.x;
         const ey = m.my - body.y;
         const el = Math.hypot(ex, ey) || 1;
-        const off = o.side * 0.034 * (1.1 - f);
-        const r = 0.09 / el + f * (1 - 0.09 / el);
+        const off = o.side * (o.f < 0.5 ? 0.03 : 0.012);
+        const r = (0.075 + f * 0.1) / el;
         mt.push(body.x + ex * r - (ey / el) * off, body.y + ey * r + (ex / el) * off,
-          Math.atan2(ey, ex) + 0.4 * Math.sin(i * 2.3));
+          Math.atan2(ey, ex) + 0.3 * Math.sin(i * 2.3));
       });
       gl.uniform3fv(u('mito'), mt);
       const dr = [];
@@ -338,7 +404,7 @@ void main() {
       const s = stage.getBoundingClientRect();
       if (!h.width || !s.width) return;
       // Cap the pixels shaded per frame to keep phones cool.
-      scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.3e6 / (h.width * h.height)));
+      scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.2e6 / (h.width * h.height)));
       canvas.width = Math.round(h.width * scale);
       canvas.height = Math.round(h.height * scale);
       gl.viewport(0, 0, canvas.width, canvas.height);

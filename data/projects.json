@@ -2,6 +2,8 @@
   "projects": [
     {
       "name": "Global Shapers Valencia",
+      "art": "hub",
+      "color": "peach",
       "tagline": "World Economic Forum community hub, Curator",
       "category": "Global Shapers",
       "status": "active",
@@ -105,7 +107,8 @@
     },
     {
       "name": "Size of Pain",
-      "art": "none",
+      "art": "scale",
+      "color": "slate",
       "tagline": "Helps visualise the scale of Auschwitz-Birkenau",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
@@ -123,6 +126,8 @@
     },
     {
       "name": "Global Shapers Valencia website",
+      "art": "site",
+      "color": "sand",
       "tagline": "The online home of the Valencia Hub",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
@@ -232,6 +237,8 @@
     },
     {
       "name": "Bankinter Innovation Foundation",
+      "art": "stage",
+      "color": "peach",
       "tagline": "From Akademia student to AI speaker",
       "category": "Community",
       "status": "active",
@@ -303,6 +310,8 @@
     },
     {
       "name": "Freelance AI/ML Consulting",
+      "art": "laptop",
+      "color": "sand",
       "tagline": "Independent machine learning and data projects",
       "category": "Freelance",
       "status": "active",
@@ -319,6 +328,8 @@
     },
     {
       "name": "Pain & Nutrition Tracker SaaS",
+      "art": "meal",
+      "color": "slate",
       "tagline": "AI-powered health monitoring platform with meal recognition",
       "category": "Freelance",
       "status": "completed",
@@ -336,6 +347,8 @@
     },
     {
       "name": "WhatsApp Chat Analyzer",
+      "art": "chat",
+      "color": "sand",
       "tagline": "Statistics-driven visualizations of chat patterns",
       "category": "Data & Research",
       "status": "completed",

@@ -307,11 +307,31 @@ An interactive web application that parses WhatsApp chat histories to generate i
 
 ---
 
-## Key Certifications
+## Volunteering & Mentoring
+
+- **Biomedicine expert panel**, Polytechnic University of Valencia (UPV) (2022 – Present): Invited by the Bioprocess Engineering faculty to evaluate the projects of final-year Biotechnology students.
+- **Online mentor**, Generalitat Valenciana (Oct 2023 – Jan 2024): Taught maths to primary and secondary students at risk of social exclusion, in a programme that measured the effect of the extra support.
+- **Trial coordinator**, IDM, UPV (Mar 2021 – Apr 2021): Organised the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols.
+- **Volunteer**, UPV social volunteering group (Nov 2018 – Present): Helped organise TEDxUPV 2019 and 2020, the 2020 Blood Donor Day and a conference on the climate crisis.
+
+---
+
+## Awards & Certifications
 
 - **Best Student Award, Master's Degree (Valedictorian)**: ValgrAI & Polytechnic University of Valencia (Academic Excellence)
+- **First Prize, European Green Capital 2024 Hackathon**: Valencia (Hackathon)
+- **Applicability of AI and Quantum Computing**: Bankinter Innovation Foundation (AI & Quantum Computing)
+- **Power BI for Business**: Polytechnic University of Valencia (Data & BI)
 - **Scientific Manuscript Reviewing Certification**: American Chemical Society (Research & Academia)
 - **Bioethics: Law, Medicine, and Ethics of Genetics and Reproductive Technologies**: Harvard University (Healthcare & Ethics)
+
+---
+
+## Languages
+
+- **Spanish:** Native
+- **Valencian:** Native
+- **English:** Full professional, TOEFL iBT 105/120 (2022)
 
 ---
 

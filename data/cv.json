@@ -2,7 +2,9 @@
   "selectedTemplate": 1,
   "headings": {
     "education": "Education",
-    "awards": "Key Certifications",
+    "awards": "Awards & Certifications",
+    "volunteer": "Volunteering & Mentoring",
+    "languages": "Languages",
     "work": "Professional Experience",
     "projects": "Projects",
     "skills": "Technical Skills"
@@ -205,11 +207,61 @@
       "keywords": ["Python", "Optimisation", "VBA", "Metaheuristics"]
     }
   ],
+  "volunteer": [
+    {
+      "organization": "Polytechnic University of Valencia (UPV)",
+      "position": "Biomedicine expert panel",
+      "startDate": "2022",
+      "endDate": "Present",
+      "summary": "Invited by the Bioprocess Engineering faculty to evaluate the projects of final-year Biotechnology students."
+    },
+    {
+      "organization": "Generalitat Valenciana",
+      "position": "Online mentor",
+      "startDate": "Oct 2023",
+      "endDate": "Jan 2024",
+      "summary": "Taught maths to primary and secondary students at risk of social exclusion, in a programme that measured the effect of the extra support."
+    },
+    {
+      "organization": "IDM, UPV",
+      "position": "Trial coordinator",
+      "startDate": "Mar 2021",
+      "endDate": "Apr 2021",
+      "summary": "Organised the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols."
+    },
+    {
+      "organization": "UPV social volunteering group",
+      "position": "Volunteer",
+      "startDate": "Nov 2018",
+      "endDate": "Present",
+      "summary": "Helped organise TEDxUPV 2019 and 2020, the 2020 Blood Donor Day and a conference on the climate crisis."
+    }
+  ],
+  "languages": [
+    { "language": "Spanish", "fluency": "Native" },
+    { "language": "Valencian", "fluency": "Native" },
+    { "language": "English", "fluency": "Full professional, TOEFL iBT 105/120 (2022)" }
+  ],
   "awards": [
     {
       "title": "Best Student Award, Master's Degree (Valedictorian)",
       "awarder": "ValgrAI & Polytechnic University of Valencia",
       "category": "Academic Excellence"
+    },
+    {
+      "title": "First Prize, European Green Capital 2024 Hackathon",
+      "awarder": "Valencia",
+      "category": "Hackathon"
+    },
+    {
+      "title": "Applicability of AI and Quantum Computing",
+      "awarder": "Bankinter Innovation Foundation",
+      "category": "AI & Quantum Computing"
+    },
+    {
+      "title": "Power BI for Business",
+      "awarder": "Polytechnic University of Valencia",
+      "category": "Data & BI"
     },
     {
       "title": "Scientific Manuscript Reviewing Certification",
@@ -229,6 +281,8 @@
     "work",
     "skills",
     "projects",
-    "awards"
+    "volunteer",
+    "awards",
+    "languages"
   ]
 }
