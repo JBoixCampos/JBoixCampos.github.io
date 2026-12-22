@@ -17,7 +17,7 @@
     "location": {
       "address": "Spain"
     },
-    "summary": "ML Engineer and biotechnologist with almost 5 years of experience across industry and biomedical research.\n\nAt Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.\n\nPreviously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.\n\nI am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of Vivum, an open index for interactive scientific publishing.",
+    "summary": "ML Engineer and biotechnologist with almost 5 years of experience across industry and biomedical research.\n\nAt Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.\n\nPreviously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC: Basic to Translational Science. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.\n\nI am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of TAIlored, a game that trains people to spot AI fake news, and Vivum, an open index for interactive scientific publishing.",
     "pdfSummary": "ML engineer and biotechnologist with almost 5 years of experience across industry and biomedical research. I lead ML projects end to end, from evaluating proposals to production on AWS, and I have published on how cells move and decide.",
     "label": "ML Engineer & Biotechnologist | Bridging Production AI and the Life Sciences"
   },
@@ -190,6 +190,15 @@
   ],
   "projects": [
     {
+      "name": "TAIlored: Learn to Spot AI Fake News",
+      "pdf": "Game that trains people to spot AI fake news. In its first month: 1,000+ headlines judged by players in over 16 countries, and shared on Global Shapers' official Instagram (77,000+ followers).",
+      "startDate": "2026",
+      "endDate": "Present",
+      "url": "https://tailored-gs.vercel.app/en",
+      "description": "Designed and built a game for the Global Shapers Valencia Hub that mixes real headlines with fakes written for the player's profile, then shows the manipulation technique behind each one. In its first month, players in over 16 countries judged more than 1,000 headlines, and Global Shapers shared it on its official Instagram (77,000+ followers).",
+      "keywords": ["Disinformation", "AI Literacy", "Game"]
+    },
+    {
       "name": "Quorum: Interactive Presentations for People and Coding Agents",
       "pdf": "Open source tool for talks that the audience joins from their phones.",
       "startDate": "2026",
@@ -209,7 +218,7 @@
     },
     {
       "name": "Bankinter Innovation Foundation: Akademia Programme",
-      "pdf": "Student, then mentor of AI teams (2023 to 2025), 2026 expert panel member and invited speaker.",
+      "pdf": "Student, AI mentor (2023 to 2025), 2026 expert panel member and speaker.",
       "startDate": "2022",
       "endDate": "Present",
       "url": "https://lnkd.in/p/eWbyDYpR",
