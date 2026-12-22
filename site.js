@@ -23,6 +23,8 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const each = (list, f) => (list || []).map(f).join('');
   const paras = (text) => each(text.split('\n\n'), (p) => `<p>${esc(p)}</p>`);
+  // Text in site.json may be one string or a list with one idea per line.
+  const lines = (text, tag) => each([].concat(text), (l) => `<${tag}>${esc(l)}</${tag}> `);
   const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const link = (url, label, cls = '') => {
@@ -88,7 +90,8 @@
     return `
     <section class="hero" id="hero"><div class="wrap">
       <div class="intro"><h1>${each(site.name.split(' '), (w) => `<span>${esc(w)}</span> `)}</h1>
-        <p class="say">${esc(hero.statement)}</p><p class="now">${esc(hero.now)}</p>
+        <p class="say">${lines(hero.statement, 'span')}</p>
+        <p class="now">${lines(hero.now, 'span')}</p>
         <div class="acts">${each(hero.actions, (a, i) => link(a.url, esc(a.label), 'btn'))}</div>
       </div>
       <div class="stage" id="stage"></div>
@@ -97,7 +100,7 @@
     </div></section>
 
     <section class="band lattice"><div class="wrap"><div class="text">
-      <h2>${esc(r.title)}</h2>${each(r.body, (p) => `<p>${esc(p)}</p>`)}
+      <h2>${esc(r.title)}</h2>${lines(r.body, 'p')}
       ${paper ? `<article class="paper"><h3>${link(`https://doi.org/${paper.doi}`, esc(paper.title))}</h3>
         <p>${authors(paper.authors, true)}</p><p>${venue(paper)}, ${esc(paper.year)}</p></article>` : ''}
       ${more(r.link)}</div>
@@ -105,7 +108,7 @@
         <figcaption><strong>${esc(r.hint)}</strong> ${esc(r.caption)}</figcaption></figure></div></section>
 
     <section class="band shrink"><div class="wrap">
-      <div class="text"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p>
+      <div class="text"><h2>${esc(c.title)}</h2>${lines(c.body, 'p')}
         ${c.also ? `<p class="also">${esc(c.also)}</p>` : ''}${more(c.link)}</div>
       <figure><div class="read"><p><b id="size">${esc(c.from)}</b> ${esc(c.unit)}</p>
 </div>
@@ -116,7 +119,7 @@
     </div></section>
 
     <section class="band built"><div class="wrap text"><h2>${esc(pr.title)}</h2>
-      <p>${esc(pr.body)}</p></div>
+      ${lines(pr.body, 'p')}</div>
       <div class="posters" tabindex="0" role="group" aria-label="${esc(pr.title)}">${each(featured, poster)}</div>
       <div class="wrap">${more(pr.link)}</div></section>`;
   }
@@ -222,7 +225,7 @@
     const part = (key, inner) => `<section class="${key}"><h2>${esc(cv.headings[key])}</h2>
       <div>${inner}</div></section>`;
     return `<section class="band head"><div class="wrap"><h1>${esc(b.name)}</h1>
-      <p>${esc(b.label.replace(' | ', '. '))}</p>
+      <p class="role">${lines(b.label.split(' | '), 'span')}</p>
       <p class="reach"><a href="mailto:${esc(b.email)}">${esc(b.email)}</a>
         ${link(b.website, esc(host(b.website)))}<span>${esc(b.location.address)}</span></p>
       <button type="button" class="btn" id="print">Print or save as PDF</button></div></section>

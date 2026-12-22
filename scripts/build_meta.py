@@ -60,21 +60,27 @@ def status(project):
     return f'Completed ({end or start})' if (end or start) else 'Completed'
 
 
+def flat(text):
+    """Join text that may be one string or a list of lines."""
+    return text if isinstance(text, str) else ' '.join(text)
+
+
 def highlights_section(site):
     """Summarise the home page from the text it shows."""
+    hero, projects = site['hero'], site['projects']
     research, model = site['research'], site['compression']
     stats = '; '.join(f"{s['value']} {s['label']}" for s in model['stats'])
     return '\n'.join([
         '## Home page highlights (in order)',
         '',
-        f"{site['hero']['statement']} {site['hero']['now']}",
+        f"{flat(hero['statement'])} {flat(hero['now'])}",
         '',
-        f"1. **{research['title']}.** {' '.join(research['body'])} "
+        f"1. **{research['title']}.** {flat(research['body'])} "
         f"https://doi.org/{research['paperDoi']}",
-        f"2. **{model['title']}.** {model['body']} {stats}. "
+        f"2. **{model['title']}.** {flat(model['body'])} {stats}. "
         f"{model.get('also', '')} {model['link']['url']}",
-        f"3. **{site['projects']['title']}.** {site['projects']['body']} "
-        f"Featured: {', '.join(site['projects']['featured'])}.",
+        f"3. **{projects['title']}.** {flat(projects['body'])} "
+        f"Featured: {', '.join(projects['featured'])}.",
         '',
     ])
 

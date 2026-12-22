@@ -15,7 +15,7 @@
 
 I studied biotechnology to understand how life works. I became an engineer to do something with it. Today I lead ML projects at Multiverse Computing, and the Global Shapers hub in Valencia.
 
-1. **Understanding.** How does a cell choose its way? It stretches an arm into every branch until one wins. At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images, and cut manual analysis by more than 95%. https://doi.org/10.1126/sciadv.ads2734
+1. **Understanding.** How does a cell choose its way? It stretches an arm into every branch until one wins. At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images. It cut manual analysis by more than 95%. https://doi.org/10.1126/sciadv.ads2734
 2. **Doing.** At Multiverse Computing, I lead ML projects from proposal to production. In one, a vision model went from 258 MB to 8, a month ahead of schedule. 1.91× the throughput; 49% less energy per inference; 0.97 SSIM, validated on 20,780 samples. Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
 3. **Sharing.** Spot a fake, find a scholarship, take part in a talk. I designed and built these myself, and all you need is a phone. Featured: Quorum, TAIlored, AIwareness, Camí, Corrillo.
 

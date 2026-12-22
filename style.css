@@ -127,7 +127,9 @@ canvas, svg { display: block; }
 .hero h1 span:nth-child(3) { animation-delay: .16s; }
 @keyframes stretch { from { font-stretch: 75%; font-weight: 400; } }
 .say { max-width: 21em; margin-top: 26px; font-size: clamp(20px, 2vw, 27px); font-weight: 650; line-height: 1.28; text-wrap: pretty; letter-spacing: -.01em; }
-.now { max-width: 30em; margin-top: 12px; }
+.say span, .now span, .role span { display: block; text-wrap: balance; }
+.say span + span { margin-top: .45em; }
+.now { max-width: 30em; margin-top: 22px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .stage { grid-area: 1 / 2; }
 .stage.no-webgl {
@@ -298,6 +300,8 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
   .hero h1 { font-size: clamp(50px, 15.5vw, 96px); }
   .hero::before { background-position: 50% 84%; background-size: 118vw 118vw; }
   .say { margin-top: 18px; }
+  .now { margin-top: 16px; text-wrap: balance; }
+  .now span { display: inline; }
   .acts { margin-top: 20px; }
   .stage { grid-area: 2 / 1; margin-inline: -8px; }
   .lab { grid-area: 3 / 1; }

@@ -30,8 +30,14 @@
     }
   ],
   "hero": {
-    "statement": "I studied biotechnology to understand how life works. I became an engineer to do something with it.",
-    "now": "Today I lead ML projects at Multiverse Computing, and the Global Shapers hub in Valencia.",
+    "statement": [
+      "I studied biotechnology to understand how life works.",
+      "I became an engineer to do something with it."
+    ],
+    "now": [
+      "Today I lead ML projects at Multiverse Computing,",
+      "and the Global Shapers hub in Valencia."
+    ],
     "actions": [
       {
         "label": "See what I build",
@@ -48,7 +54,8 @@
     "title": "Understanding",
     "body": [
       "How does a cell choose its way? It stretches an arm into every branch until one wins.",
-      "At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images, and cut manual analysis by more than 95%."
+      "At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.",
+      "It cut manual analysis by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
     "hint": "Tap to release a signal.",
@@ -60,7 +67,10 @@
   },
   "compression": {
     "title": "Doing",
-    "body": "At Multiverse Computing, I lead ML projects from proposal to production. In one, a vision model went from 258 MB to 8, a month ahead of schedule.",
+    "body": [
+      "At Multiverse Computing, I lead ML projects from proposal to production.",
+      "In one, a vision model went from 258 MB to 8, a month ahead of schedule."
+    ],
     "also": "Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.",
     "from": 258,
     "to": 8,
@@ -87,7 +97,10 @@
   },
   "projects": {
     "title": "Sharing",
-    "body": "Spot a fake, find a scholarship, take part in a talk. I designed and built these myself, and all you need is a phone.",
+    "body": [
+      "Spot a fake, find a scholarship, take part in a talk.",
+      "I designed and built these myself, and all you need is a phone."
+    ],
     "featured": [
       "Quorum",
       "TAIlored",
