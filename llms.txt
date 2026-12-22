@@ -331,7 +331,7 @@ An interactive web application that parses WhatsApp chat histories to generate i
 
 - **Spanish:** Native
 - **Valencian:** Native
-- **English:** Full professional, TOEFL iBT 105/120 (2022)
+- **English:** Full professional, TOEFL iBT 105/120
 
 ---
 
