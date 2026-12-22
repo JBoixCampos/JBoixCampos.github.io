@@ -103,13 +103,15 @@ I am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator o
 **Institution:** Polytechnic University of Valencia (UPV)
 **Period:** Sep 2023 – Sep 2024
 **Location:** Valencia, Spain
-Grade: 10.0/10.0, Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence.
+**Grade:** 10/10
+Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence.
 
 ### Bachelor's in Biotechnology
 **Institution:** Polytechnic University of Valencia (UPV)
 **Period:** Sep 2018 – Jun 2022
 **Location:** Valencia, Spain
-Grade: 9.8/10.0, Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center.
+**Grade:** 9.8/10
+Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center.
 
 ---
 
@@ -307,8 +309,9 @@ An interactive web application that parses WhatsApp chat histories to generate i
 
 ---
 
-## Volunteering & Mentoring
+## Leadership & Volunteering
 
+- **Curator**, Global Shapers Valencia, World Economic Forum (Jun 2026 – Present): Lead the Valencia Hub, after joining as a Shaper in June 2025 and being appointed Incoming Curator that December.
 - **Biomedicine expert panel**, Polytechnic University of Valencia (UPV) (2022 – Present): Invited by the Bioprocess Engineering faculty to evaluate the projects of final-year Biotechnology students.
 - **Online mentor**, Generalitat Valenciana (Oct 2023 – Jan 2024): Taught maths to primary and secondary students at risk of social exclusion, in a programme that measured the effect of the extra support.
 - **Trial coordinator**, IDM, UPV (Mar 2021 – Apr 2021): Organised the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols.

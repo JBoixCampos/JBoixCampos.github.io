@@ -122,6 +122,7 @@ def education_section(cv):
             f"**Institution:** {edu['institution']}",
             f"**Period:** {edu['startDate']} – {edu['endDate']}",
             f"**Location:** {edu['location']}",
+            f"**Grade:** {edu['score']}",
             edu['summary'],
             '',
         ]

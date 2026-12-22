@@ -277,20 +277,37 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
 
 .reach { display: flex; flex-wrap: wrap; gap: 4px 28px; }
 .head .btn { margin-top: 24px; }
-.cv .wrap { display: grid; gap: 72px; }
+.cv .wrap { display: grid; gap: clamp(56px, 7vw, 88px); }
 .cv .wrap > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 40px; }
-.cv h2 { font-size: 26px; line-height: 1.15; }
+.cv h2 { position: sticky; top: 28px; align-self: start; font-size: clamp(26px, 2.5vw, 32px); line-height: 1.1; }
+.cv h3 { text-wrap: balance; }
+.cv .sub { font-weight: 600; }
+.cv article > p:not(.sub, .date, .score), .cv article div > p:last-child { margin-top: 8px; }
+.cv .more { margin-top: 20px; }
 .lead p + p { margin-top: 14px; }
-.lead p:first-child { font-size: 22px; font-weight: 600; line-height: 1.35; }
-.cv article { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 4px 24px; padding-bottom: 32px; }
-.cv .sub { font-weight: 600; color: var(--soft); }
-.cv article ul { margin-top: 10px; padding-left: 1.1em; list-style: disc; }
-.cv article li + li { margin-top: 6px; }
-.cv li::marker { color: var(--accent); }
-.cv article div > p:not(.sub) { margin-top: 8px; }
-.cv dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px 40px; }
-.cv dt { font-weight: 750; }
-.won li { display: grid; padding-bottom: 18px; }
+.lead p:first-child { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
+.axis { position: relative; height: 30px; font-size: 14px; color: var(--soft); }
+.axis span { position: absolute; }
+.axis span::after { content: ''; position: absolute; left: 0; top: 24px; width: 1px; height: 6px; background: var(--soft); }
+.job { position: relative; border-top: 1px solid var(--line); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.track { position: absolute; top: -3px; left: var(--from); width: var(--long); min-width: 6px; height: 5px; border-radius: 3px; background: var(--ink); transition: background .3s; }
+.job[open] .track, .job summary:hover .track { background: var(--accent); }
+.job summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 24px; padding-block: 20px; cursor: pointer; list-style: none; }
+.job summary::-webkit-details-marker { display: none; }
+.job strong { font-size: clamp(20px, 1.9vw, 24px); font-weight: 750; font-stretch: 108%; line-height: 1.15; letter-spacing: -.015em; }
+.job .date { text-align: right; font-size: 15px; line-height: 1.45; }
+.place { display: block; }
+.job[open] .sign::after { rotate: 0deg; }
+.job ul { max-width: 44em; padding: 0 0 28px 1.1em; list-style: disc; }
+.job li + li { margin-top: 8px; }
+.job li::marker { color: var(--accent); }
+.education article { display: grid; grid-template-columns: 136px minmax(0, 1fr); gap: 8px 24px; }
+.education article + article { margin-top: 32px; }
+.score { font-size: 32px; font-weight: 800; font-stretch: 110%; line-height: 1; letter-spacing: -.03em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.languages .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sheet { display: none; }
 
 /* Five posters: two wide ones on top, three below. */
 @media (min-width: 861px) {
@@ -321,10 +338,19 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
   .poster { flex: none; width: min(78vw, 340px); scroll-snap-align: start; }
   .body { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
   .papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
-  .cv article { grid-template-columns: minmax(0, 1fr); }
+  .cv h2 { position: static; }
   .talks h3 { margin-bottom: 18px; }
 }
 @media (max-width: 600px) {
+  .pair, .education article { grid-template-columns: minmax(0, 1fr); }
+  .pair { gap: 24px; }
+  .axis span:nth-child(even) { display: none; }
+  .job summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 4px 14px; padding-block: 18px; }
+  .job .date { grid-area: 2 / 1; text-align: left; }
+  .place { display: inline; }
+  .place::before { content: ' · '; }
+  .languages .pair { grid-template-columns: minmax(0, 1fr); }
+  .job .sign { grid-area: 1 / 2 / 3 / 3; }
   .top nav a { font-size: 15px; }
   .mark { width: 62px; }
   .proj summary { grid-template-columns: 84px minmax(0, 1fr) 24px; gap: 4px 14px; }
@@ -337,17 +363,30 @@ input[type='range']::-moz-range-thumb { width: 30px; height: 30px; border: 5px s
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+@page { size: A4; margin: 11mm 13mm; }
 @media print {
-  :root { color-scheme: light; --bg: #fff; --soft: #444; }
+  :root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
   .top, .foot, .btn, .filters { display: none !important; }
   body { font-size: 10pt; line-height: 1.4; }
   .wrap { width: 100%; }
   .band, .head { padding-block: 0 14pt; }
   .head h1 { font-size: 26pt; }
   .head p { font-size: 11pt; margin-top: 4pt; }
-  .cv .wrap { gap: 14pt; }
-  .cv .wrap > section { grid-template-columns: minmax(0, 1fr); gap: 6pt; }
-  .cv article { grid-template-columns: 9em minmax(0, 1fr); padding-bottom: 9pt; break-inside: avoid; }
-  .cv h2 { font-size: 14pt; break-after: avoid; }
-  h3, .lead p:first-child { font-size: 11pt; }
+  h3 { font-size: 11pt; }
+
+  /* The CV prints its own page, made to fit one sheet of A4. */
+  [data-page='cv'] main > :not(.sheet) { display: none; }
+  .sheet { display: block; font-size: 8.6pt; line-height: 1.36; }
+  .sheet a { text-decoration: none; }
+  .sheet header { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: 6pt; }
+  .sheet header h1 { grid-row: 1 / 3; font-size: 22pt; }
+  .sheet header p { text-align: right; }
+  .sheet section { display: grid; grid-template-columns: 25mm 1fr; gap: 0 4mm; margin-top: 6pt; padding-top: 5pt; border-top: .6pt solid var(--ink); }
+  .sheet h2 { font-size: 9.4pt; line-height: 1.2; letter-spacing: -.01em; }
+  .sheet h3 { display: flex; justify-content: space-between; gap: 12pt; font-size: 9pt; font-weight: 500; }
+  .sheet h3 time { flex: none; font-size: 8.6pt; font-weight: 400; color: var(--soft); }
+  .sheet article { break-inside: avoid; }
+  .sheet article:has(ul) + article { margin-top: 4pt; }
+  .sheet li { position: relative; padding-left: 9pt; }
+  .sheet li::before { content: '•'; position: absolute; left: 0; color: #c23c1a; font-family: Arial, sans-serif; }
 }

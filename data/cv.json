@@ -3,7 +3,8 @@
   "headings": {
     "education": "Education",
     "awards": "Awards & Certifications",
-    "volunteer": "Volunteering & Mentoring",
+    "volunteer": "Leadership & Volunteering",
+    "publications": "Publications",
     "languages": "Languages",
     "work": "Professional Experience",
     "projects": "Projects",
@@ -17,6 +18,7 @@
       "address": "Spain"
     },
     "summary": "ML Engineer and biotechnologist with almost 5 years of experience across industry and biomedical research.\n\nAt Multiverse Computing I lead ML projects end to end, from evaluating proposals to production on AWS: model compression (a vision model from 258 MB to 8 MB with quantum-inspired tensorization), 3D Gaussian Splatting optimization, anomaly detection, RAG systems and harnesses for coding agents.\n\nPreviously a Bioinformatics Research Scientist at UKE Hamburg, with publications in Science Advances and JACC. I graduated as Valedictorian of my Master’s in Data Analysis and top of my class in Biotechnology.\n\nI am also the Curator of the WEF Valencia Hub (Global Shapers) and the creator of Vivum, an open index for interactive scientific publishing.",
+    "pdfSummary": "ML engineer and biotechnologist with almost 5 years of experience across industry and biomedical research. I lead ML projects end to end, from evaluating proposals to production on AWS, and I have published on how cells move and decide.",
     "label": "ML Engineer & Biotechnologist | Bridging Production AI and the Life Sciences"
   },
   "education": [
@@ -26,7 +28,9 @@
       "startDate": "Sep 2023",
       "endDate": "Sep 2024",
       "location": "Valencia, Spain",
-      "summary": "Grade: 10.0/10.0, Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence."
+      "score": "10/10",
+      "pdf": "Valedictorian. Best Student Award from ValgrAI.",
+      "summary": "Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence."
     },
     {
       "institution": "Polytechnic University of Valencia (UPV)",
@@ -34,12 +38,15 @@
       "startDate": "Sep 2018",
       "endDate": "Jun 2022",
       "location": "Valencia, Spain",
-      "summary": "Grade: 9.8/10.0, Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center."
+      "score": "9.8/10",
+      "pdf": "Top of class. Thesis on lung cancer metastasis.",
+      "summary": "Top of Class. Comprehensive education encompassing molecular biology, genetics, bioprocessing, and bioengineering. Thesis on lung cancer metastatic mechanisms conducted at Prince Felipe Research Center."
     }
   ],
   "work": [
     {
       "company": "Multiverse Computing",
+      "pdf": [1, 2, 3, 4, 5],
       "position": "ML Engineer",
       "startDate": "Dec 2025",
       "endDate": "Present",
@@ -55,6 +62,7 @@
     },
     {
       "company": "University Medical Center Hamburg-Eppendorf (UKE)",
+      "pdf": [2, 4],
       "position": "Bioinformatics Research Scientist (Deep Learning), Sáez Lab",
       "startDate": "Jan 2023",
       "endDate": "Dec 2025",
@@ -69,6 +77,7 @@
     },
     {
       "company": "Innovare Genetics",
+      "pdf": [1, 3],
       "position": "Tech Lead",
       "startDate": "Oct 2024",
       "endDate": "Dec 2025",
@@ -83,6 +92,7 @@
     },
     {
       "company": "Elite Sports 17 S.L.",
+      "pdf": [1],
       "position": "AI Developer",
       "startDate": "Jul 2024",
       "endDate": "Oct 2024",
@@ -144,16 +154,19 @@
   "skills": [
     {
       "name": "Programming Languages",
+      "pdf": true,
       "level": "",
       "keywords": ["Python", "R", "SQL", "JavaScript", "VBA", "HTML/CSS"]
     },
     {
       "name": "AI & Machine Learning",
+      "pdf": true,
       "level": "",
       "keywords": ["Deep Learning", "CNNs", "Computer Vision", "Model Compression", "Statistical Modelling", "LLMs", "RAG", "AI Agents", "Anomaly Detection", "3D Gaussian Splatting", "Tensor Networks", "Quantization"]
     },
     {
       "name": "ML Frameworks & Libraries",
+      "pdf": true,
       "level": "",
       "keywords": ["TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy", "OpenCV"]
     },
@@ -164,11 +177,13 @@
     },
     {
       "name": "Cloud & DevOps",
+      "pdf": true,
       "level": "",
       "keywords": ["AWS", "Docker", "MLflow", "Git/GitHub", "Linux"]
     },
     {
       "name": "Biotech & Research",
+      "pdf": true,
       "level": "",
       "keywords": ["Bioinformatics", "Genomic Analysis", "Microscopy Image Analysis", "Cell Biology"]
     }
@@ -176,6 +191,7 @@
   "projects": [
     {
       "name": "Quorum: Interactive Presentations for People and Coding Agents",
+      "pdf": "Open source tool for talks that the audience joins from their phones.",
       "startDate": "2026",
       "endDate": "Present",
       "url": "https://jboixcampos.github.io/quorum/",
@@ -184,6 +200,7 @@
     },
     {
       "name": "Vivum: Open Index for Interactive Scientific Publishing",
+      "pdf": "Open registry for web-native scientific articles, with community peer review and citable DOIs.",
       "startDate": "2026",
       "endDate": "Present",
       "url": "https://vivum-pub.org",
@@ -192,6 +209,7 @@
     },
     {
       "name": "Bankinter Innovation Foundation: Akademia Programme",
+      "pdf": "Student, then mentor of AI teams (2023 to 2025), 2026 expert panel member and invited speaker.",
       "startDate": "2022",
       "endDate": "Present",
       "url": "https://lnkd.in/p/eWbyDYpR",
@@ -209,8 +227,17 @@
   ],
   "volunteer": [
     {
+      "organization": "Global Shapers Valencia, World Economic Forum",
+      "position": "Curator",
+      "startDate": "Jun 2026",
+      "endDate": "Present",
+      "pdf": true,
+      "summary": "Lead the Valencia Hub, after joining as a Shaper in June 2025 and being appointed Incoming Curator that December."
+    },
+    {
       "organization": "Polytechnic University of Valencia (UPV)",
       "position": "Biomedicine expert panel",
+      "pdf": true,
       "startDate": "2022",
       "endDate": "Present",
       "summary": "Invited by the Bioprocess Engineering faculty to evaluate the projects of final-year Biotechnology students."
@@ -250,6 +277,7 @@
     },
     {
       "title": "First Prize, European Green Capital 2024 Hackathon",
+      "pdf": true,
       "awarder": "Valencia",
       "category": "Hackathon"
     },
