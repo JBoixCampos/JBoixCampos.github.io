@@ -31,7 +31,7 @@
   ],
   "hero": {
     "statement": "I put hard things within reach.",
-    "now": "ML engineer and biotechnologist. I lead ML projects at Multiverse Computing and the Global Shapers hub in Valencia.",
+    "now": "Biotechnologist and ML engineer. I lead ML projects at Multiverse Computing and the Global Shapers hub in Valencia.",
     "actions": [
       {
         "label": "See what I build",
@@ -48,7 +48,7 @@
     "title": "How does a cell choose its way?",
     "body": [
       "It stretches an arm into every branch, and the arms compete until one wins.",
-      "Seeing that takes hours of measuring microscopy images by hand. At the Sáez Lab, UKE Hamburg, I built the deep learning that does it instead, and cut the manual work by more than 95%."
+      "I trained in the biology and I build the models, so at the Sáez Lab, UKE Hamburg, I could work on both sides of that question. The deep learning I built there reads microscopy images and cut the manual analysis by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
     "hint": "Tap to release a signal.",
@@ -60,7 +60,7 @@
   },
   "compression": {
     "title": "How small can a model get?",
-    "body": "This one went from 258 MB to 8. I led its compression at Multiverse Computing, with quantum-inspired tensorization and quantization, and we delivered it a month early.",
+    "body": "This one went from 258 MB to 8, a month ahead of schedule. I led its compression at Multiverse Computing, with quantum-inspired tensorization and quantization, and it became a commercial selling point.",
     "from": 258,
     "to": 8,
     "unit": "MB",
@@ -85,8 +85,8 @@
     }
   },
   "projects": {
-    "title": "What can you do with just a phone?",
-    "body": "Have a say in a talk. Learn to spot a fake. Find a scholarship. Keep a group together. There is nothing to install. Some of these are my own, others I lead as Curator of Global Shapers Valencia.",
+    "title": "And who is it all for?",
+    "body": "Anyone with a phone. Have a say in a talk, learn to spot a fake, find a scholarship, keep a group together. There is nothing to install. Some of these are my own, others I lead as Curator of Global Shapers Valencia.",
     "featured": [
       "Quorum",
       "TAIlored",
