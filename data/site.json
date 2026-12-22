@@ -2,100 +2,100 @@
   "name": "Javier Boix Campos",
   "email": "javierboixcampos@gmail.com",
   "nav": [
-    { "label": "Projects", "url": "projects.html" },
-    { "label": "Research", "url": "research.html" },
-    { "label": "CV", "url": "cv.html" }
+    {
+      "label": "Projects",
+      "url": "projects.html"
+    },
+    {
+      "label": "Research",
+      "url": "research.html"
+    },
+    {
+      "label": "CV",
+      "url": "cv.html"
+    }
   ],
   "social": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/javier-boix-campos" },
-    { "label": "GitHub", "url": "https://github.com/JBoixCampos" },
-    { "label": "Bluesky", "url": "https://bsky.app/profile/jboixcampos.bsky.social" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/javier-boix-campos"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/JBoixCampos"
+    },
+    {
+      "label": "Bluesky",
+      "url": "https://bsky.app/profile/jboixcampos.bsky.social"
+    }
   ],
   "hero": {
     "statement": "Biotechnologist turned ML engineer. I take models from research to production.",
     "now": "Leading ML projects at Multiverse Computing. Curator of Global Shapers Valencia.",
     "actions": [
-      { "label": "See what I build", "url": "projects.html" },
-      { "label": "Read my CV", "url": "cv.html" }
+      {
+        "label": "See what I build",
+        "url": "projects.html"
+      },
+      {
+        "label": "Read my CV",
+        "url": "cv.html"
+      }
     ],
-    "hint": "Tap anywhere to feed the cell. More arms sense better, but travel less far."
+    "hint": "Tap anywhere to feed the cell."
   },
   "research": {
-    "title": "How does a cell decide where to go?",
+    "title": "First, I taught models to read cells",
     "body": [
-      "At each junction it stretches an arm into every branch. The arms compete in a seesaw until one wins, and the cell commits.",
-      "For three years I built the deep learning that reads those decisions out of microscopy at the Sáez Lab, UKE Hamburg. The networks locate every tip and junction, and cut manual image analysis time by more than 95%."
+      "When a cell meets a junction, it stretches an arm into every branch. The arms compete until one wins, and the cell commits.",
+      "At the Sáez Lab, UKE Hamburg, I spent three years building the deep learning that reads those decisions out of microscopy. It cut manual image analysis time by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
-    "hint": "Tap the pattern to release a signal and watch the cells find a way to it.",
+    "hint": "Tap to release a signal.",
     "caption": "Illustration, not experimental data.",
-    "link": { "label": "All papers and talks", "url": "research.html" }
+    "link": {
+      "label": "All papers and talks",
+      "url": "research.html"
+    }
   },
   "compression": {
-    "title": "A vision model, 258 MB down to 8",
-    "body": "At Multiverse Computing I led the compression of a proprietary computer vision model with quantum-inspired tensorization and quantization. It was delivered a month early and became a selling point.",
+    "title": "Then, I made a model 32 times smaller",
+    "body": "At Multiverse Computing I led the compression of a computer vision model from 258 MB to 8, with quantum-inspired tensorization and quantization. It was delivered a month early.",
     "from": 258,
     "to": 8,
     "unit": "MB",
-    "caption": "One square is one megabyte. Drag to compress it yourself.",
+    "caption": "One hexagon is one megabyte. Drag to compress it yourself.",
     "stats": [
-      { "value": "1.91×", "label": "the throughput" },
-      { "value": "49%", "label": "less energy per inference" },
-      { "value": "0.97", "label": "SSIM, validated on 20,780 samples" }
+      {
+        "value": "1.91×",
+        "label": "the throughput"
+      },
+      {
+        "value": "49%",
+        "label": "less energy per inference"
+      },
+      {
+        "value": "0.97",
+        "label": "SSIM, validated on 20,780 samples"
+      }
     ],
     "link": {
       "label": "Read the paper",
       "url": "https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question"
-    },
-    "also": "Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents, from proposal to production on AWS."
+    }
   },
   "projects": {
-    "title": "Things I build for people to use",
-    "featured": ["Quorum", "AIwareness", "Vivum", "TAIlored", "Camí", "Corrillo"],
-    "link": { "label": "All projects", "url": "projects.html" }
-  },
-  "route": {
-    "title": "Can you beat the algorithm?",
-    "body": [
-      "Every March, Valencia fills with monuments that burn a few days later. With classmates from my Master's, I computed the fastest way to see all the top ones on foot, by bike and by public transport. El País and five other outlets covered it.",
-      "Here is a small invented city. Tap the fallas in the order you would visit them, starting anywhere."
+    "title": "Now, I also build for people",
+    "body": "Tools to take part in a talk, to tell what is real from what is generated, and to publish science in the open. Some are my own, others I lead as Curator of Global Shapers Valencia.",
+    "featured": [
+      "Quorum",
+      "AIwareness",
+      "Vivum"
     ],
-    "stops": 9,
-    "link": { "label": "About the real route", "url": "projects.html#valencia-fallas-route-optimization" }
-  },
-  "people": {
-    "title": "From the audience to the stage",
-    "body": "I joined the Bankinter Innovation Foundation's Akademia as a student. Four years later I was the one giving the talk: 90 minutes on modern AI, with the whole room answering from their phones on a tool I built for it.",
-    "steps": [
-      { "when": "2022", "what": "Student" },
-      { "when": "2023 to 2025", "what": "Mentor" },
-      { "when": "2026", "what": "Expert panel" },
-      { "when": "Nov 2026", "what": "Invited speaker" }
-    ],
-    "link": { "label": "Talk recap", "url": "https://lnkd.in/p/eWbyDYpR" }
-  },
-  "path": {
-    "title": "I started at the bench and moved to models",
-    "tracks": [
-      { "id": "study", "label": "Studying" },
-      { "id": "bench", "label": "At the bench" },
-      { "id": "models", "label": "Building models" },
-      { "id": "people", "label": "Working with people" }
-    ],
-    "extra": [
-      {
-        "short": "Global Shapers Valencia",
-        "company": "World Economic Forum community",
-        "position": "Shaper, then Curator of the Valencia Hub",
-        "summary": "Joined as a Shaper in June 2025 and took on the Curator role, the Hub's top leadership position, in June 2026.",
-        "track": "people",
-        "startDate": "Jun 2025",
-        "endDate": "Present"
-      }
-    ],
-    "hint": "Tap a bar to see what I did there.",
-    "note": "Top of my class in Biotechnology, then Valedictorian of my Master's and Best Student at ValgrAI.",
-    "link": { "label": "Full CV", "url": "cv.html" }
+    "link": {
+      "label": "See all projects",
+      "url": "projects.html"
+    }
   },
   "contact": {
     "title": "Have something hard to build?",

@@ -64,22 +64,17 @@ def highlights_section(site):
     """Summarise the home page from the text it shows."""
     research, model = site['research'], site['compression']
     stats = '; '.join(f"{s['value']} {s['label']}" for s in model['stats'])
-    steps = '; '.join(
-        f"{s['what']} ({s['when']})" for s in site['people']['steps']
-    )
     return '\n'.join([
         '## Home page highlights (in order)',
         '',
         f"{site['hero']['statement']} {site['hero']['now']}",
         '',
-        f"1. **{research['title']}** {' '.join(research['body'])} "
+        f"1. **{research['title']}.** {' '.join(research['body'])} "
         f"https://doi.org/{research['paperDoi']}",
         f"2. **{model['title']}.** {model['body']} {stats}. "
-        f"{model['also']} {model['link']['url']}",
-        f"3. **{site['projects']['title']}:** "
-        f"{', '.join(site['projects']['featured'])}.",
-        f"4. **{site['people']['title']}.** {site['people']['body']} "
-        f'{steps}.',
+        f"{model['link']['url']}",
+        f"3. **{site['projects']['title']}.** {site['projects']['body']} "
+        f"Featured: {', '.join(site['projects']['featured'])}.",
         '',
     ])
 

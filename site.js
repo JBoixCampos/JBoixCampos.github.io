@@ -4,7 +4,7 @@
  *   data/site.json          navigation, home page text, contact
  *   data/projects.json      projects ("art" and "color" pick the poster)
  *   data/publications.json  papers, conferences and talks
- *   data/cv.json            CV ("track" and "short" feed the home timeline)
+ *   data/cv.json            CV
  *
  * <body data-page="..."> says which page to draw.
  */
@@ -80,42 +80,8 @@
       <span class="label"><strong>${esc(p.name)}</strong><span>${esc(p.tagline)}</span></span></a>`;
   }
 
-  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  function when(text, isEnd) {
-    const now = new Date();
-    if (text === 'Present') return now.getFullYear() + (now.getMonth() + 1) / 12;
-    const [m, y] = text.split(' ');
-    return Number(y) + (MONTHS.indexOf(m) + (isEnd ? 1 : 0)) / 12;
-  }
-
-  function timeline(path, cv) {
-    const all = [...cv.work, ...cv.education, ...path.extra].filter((x) => x.track)
-      .map((x) => ({
-        ...x, name: x.short || x.company, a: when(x.startDate), b: when(x.endDate, true),
-      }));
-    const min = Math.floor(Math.min(...all.map((x) => x.a)));
-    const max = Math.ceil(Math.max(...all.map((x) => x.b)));
-    const pc = (v) => `${(((v - min) / (max - min)) * 100).toFixed(2)}%`;
-    const ticks = Array.from({ length: max - min }, (_, i) => min + i);
-    return `<div class="time" style="--n:${max - min}">
-      <div class="years" aria-hidden="true">${each(ticks, (y) => `<span>${y}</span>`)}</div>
-      ${each(path.tracks, (t) => `<section class="t-${esc(t.id)}"><h3>${esc(t.label)}</h3>
-        <ul>${each(all.filter((x) => x.track === t.id).sort((x, y) => x.a - y.a), (x) => {
-    const late = (x.a + x.b) / 2 > (min + max) / 2;
-    const pos = late ? `right:calc(100% - ${pc(x.b)})` : `left:${pc(x.a)}`;
-    const text = x.highlights ? x.highlights[0] : x.summary;
-    return `<li><button type="button" aria-expanded="false"><span class="who" style="${pos}">
-          ${esc(x.name)}</span>
-          <i style="left:${pc(x.a)};width:calc(${pc(x.b)} - ${pc(x.a)})"></i></button>
-          <div class="card" hidden><strong>${esc(x.position || x.studyType)}</strong>
-          <span>${esc(x.company || x.institution)}, ${esc(x.startDate)} to
-          ${esc(x.endDate === 'Present' ? 'now' : x.endDate)}</span>
-          <p>${esc(text)}</p></div></li>`;
-  })}</ul></section>`)}</div>`;
-  }
-
-  function home({ site, projects, publications, cv }) {
-    const { hero, research: r, compression: c, projects: pr, people, path, route } = site;
+  function home({ site, projects, publications }) {
+    const { hero, research: r, compression: c, projects: pr } = site;
     const paper = publications.publications.find((p) => p.doi === r.paperDoi);
     const featured = pr.featured.map((n) => projects.projects.find((p) => p.name === n))
       .filter(Boolean);
@@ -127,10 +93,7 @@
       </div>
       <div class="stage" id="stage"></div>
       <div class="lab"><p>${esc(hero.hint)}</p>
-        <div class="step" role="group" aria-label="Number of arms">
-          <button type="button" id="fewer" aria-label="Fewer arms">−</button>
-          <output id="arms" aria-live="polite">4 arms</output>
-          <button type="button" id="extra" aria-label="More arms">+</button></div></div>
+      </div>
     </div></section>
 
     <section class="band lattice"><div class="wrap"><div class="text">
@@ -142,50 +105,25 @@
         <figcaption><strong>${esc(r.hint)}</strong> ${esc(r.caption)}</figcaption></figure></div></section>
 
     <section class="band shrink"><div class="wrap">
-      <div class="text"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p></div>
+      <div class="text"><h2>${esc(c.title)}</h2><p>${esc(c.body)}</p>
+        ${more(c.link)}</div>
       <figure><div class="read"><p><b id="size">${esc(c.from)}</b> ${esc(c.unit)}</p>
 </div>
-        <canvas id="blocks" role="img" aria-label="${esc(`${c.from} squares shrink to ${c.to}`)}"></canvas>
+        <canvas id="blocks" role="img" aria-label="${esc(`${c.from} hexagons shrink to ${c.to}`)}"></canvas>
         <input type="range" id="press" min="0" max="100" value="0" aria-label="Compression">
         <figcaption>${esc(c.caption)}</figcaption></figure>
       <dl>${each(c.stats, (s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`)}</dl>
-      <div class="also"><p>${esc(c.also)}</p>${more(c.link)}</div></div></section>
+    </div></section>
 
-    <section class="band built"><div class="wrap"><div class="row"><h2>${esc(pr.title)}</h2>
-      ${more(pr.link)}</div></div>
+    <section class="band built"><div class="wrap text"><h2>${esc(pr.title)}</h2>
+      <p>${esc(pr.body)}</p></div>
       <div class="posters" tabindex="0" role="group" aria-label="${esc(pr.title)}">${each(featured, poster)}</div>
-      </section>
-
-    <section class="band game"><div class="wrap"><div class="text"><h2>${esc(route.title)}</h2>
-      ${each(route.body, (p) => `<p>${esc(p)}</p>`)}${more(route.link)}</div>
-      <div class="board"><svg id="route" role="group" aria-label="${esc(route.title)}"></svg>
-        <div class="score"><p id="score" aria-live="polite"></p><div>
-          <button type="button" id="undo">Undo</button>
-          <button type="button" id="fresh">New city</button></div></div></div></div></section>
-
-    <section class="band people"><div class="wrap"><div class="text"><h2>${esc(people.title)}</h2>
-      <p>${esc(people.body)}</p>${more(people.link)}</div>
-      <ol>${each(people.steps, (s, i) => `<li style="--i:${i}"><strong>${esc(s.what)}</strong>
-        <span>${esc(s.when)}</span></li>`)}</ol></div></section>
-
-    <section class="band path"><div class="wrap"><h2>${esc(path.title)}</h2>
-      <p class="tip">${esc(path.hint)}</p>
-      ${timeline(path, cv)}<div class="row"><p>${esc(path.note)}</p>${more(path.link)}</div></div></section>`;
+      <div class="wrap">${more(pr.link)}</div></section>`;
   }
 
   home.start = ({ site }) => {
     const $ = (id) => document.getElementById(id);
-    const cell = window.startCell($('hero'), $('stage'));
-    let n = 4;
-    const set = (d) => {
-      n = Math.max(2, Math.min(6, n + d));
-      $('arms').textContent = `${n} arms`;
-      $('fewer').disabled = n === 2;
-      $('extra').disabled = n === 6;
-      cell.setArms(n);
-    };
-    $('fewer').onclick = () => set(-1);
-    $('extra').onclick = () => set(1);
+    window.startCell($('hero'), $('stage'));
     window.startLattice($('lattice'));
     const blocks = window.startBlocks($('blocks'), {
       from: site.compression.from,
@@ -197,33 +135,6 @@
       },
     });
     $('press').oninput = (e) => blocks.set(e.target.value / 100);
-
-    const game = window.startRoute($('route'), {
-      stops: site.route.stops,
-      onChange({ count, stops, over }) {
-        const pct = Math.round(over * 100);
-        $('undo').textContent = over === null ? 'Undo' : 'Try again';
-        $('undo').disabled = count === 0;
-        $('undo').onclick = over === null ? game.undo : game.retry;
-        if (over === null) $('score').textContent = count ? `${count} of ${stops} visited` : 'Pick your first falla';
-        else if (over < 0.0005) $('score').textContent = 'A tie! You found the shortest route.';
-        else $('score').textContent = `Yours is ${pct < 1 ? 'under 1' : pct}% longer than the shortest route, in grey.`;
-      },
-    });
-    $('fresh').onclick = game.fresh;
-
-    const bars = [...document.querySelectorAll('.time li button')];
-    bars.forEach((b) => {
-      b.onclick = () => {
-        const open = b.getAttribute('aria-expanded') === 'true';
-        bars.forEach((x) => {
-          x.setAttribute('aria-expanded', 'false');
-          x.nextElementSibling.hidden = true;
-        });
-        b.setAttribute('aria-expanded', String(!open));
-        b.nextElementSibling.hidden = open;
-      };
-    });
   };
 
   /* ── Projects ──────────────────────────────────────────────────── */
@@ -340,7 +251,7 @@
 
   /* ── Start ─────────────────────────────────────────────────────── */
   const PAGES = {
-    index: [home, ['projects', 'publications', 'cv']],
+    index: [home, ['projects', 'publications']],
     projects: [projectsPage, ['projects']],
     research: [researchPage, ['publications']],
     cv: [cvPage, ['cv']],

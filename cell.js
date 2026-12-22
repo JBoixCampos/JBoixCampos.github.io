@@ -6,7 +6,7 @@
  * the body follows.
  * A WebGL2 fragment shader draws the result as one soft membrane.
  *
- * startCell(hero, stage) returns { setArms }. The canvas fills `hero`; the
+ * Use: startCell(hero, stage). The canvas fills `hero`; the
  * cell stays inside `stage`. Without WebGL2 the hero shows a plain drawing
  * made in CSS. With reduced motion one still frame is drawn.
  */
@@ -181,7 +181,7 @@ void main() {
     const prog = gl && compile(gl);
     if (!prog) {
       stage.classList.add('no-webgl');
-      return { setArms() {} };
+      return;
     }
     hero.prepend(canvas);
     gl.useProgram(prog);
@@ -198,7 +198,7 @@ void main() {
     let org = [0, 0];         // centre of the stage, px
     let half = [1, 1];        // half size of the stage, units
     let scale = 1;
-    let n = 4;
+    const n = 4;              // arms, up to MAX_ARMS
     let time = 0;
     let idle = 1.2;           // seconds until the next self-made drop
 
@@ -402,19 +402,5 @@ void main() {
       feed((e.clientX - h.left - org[0]) / unit, (e.clientY - h.top - org[1]) / unit);
       if (still.matches) draw();
     });
-
-    return {
-      setArms(count) {
-        for (let i = n; i < count; i++) {
-          Object.assign(arms[i], { len: 0.05, g: 0, tx: body.x, ty: body.y });
-        }
-        n = count;
-        spread();
-        if (still.matches) {
-          for (let i = 0; i < 90; i++) step(1 / 60);
-          draw();
-        }
-      },
-    };
   };
 })();

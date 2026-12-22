@@ -15,10 +15,9 @@
 
 Biotechnologist turned ML engineer. I take models from research to production. Leading ML projects at Multiverse Computing. Curator of Global Shapers Valencia.
 
-1. **How does a cell decide where to go?** At each junction it stretches an arm into every branch. The arms compete in a seesaw until one wins, and the cell commits. For three years I built the deep learning that reads those decisions out of microscopy at the Sáez Lab, UKE Hamburg. The networks locate every tip and junction, and cut manual image analysis time by more than 95%. https://doi.org/10.1126/sciadv.ads2734
-2. **A vision model, 258 MB down to 8.** At Multiverse Computing I led the compression of a proprietary computer vision model with quantum-inspired tensorization and quantization. It was delivered a month early and became a selling point. 1.91× the throughput; 49% less energy per inference; 0.97 SSIM, validated on 20,780 samples. Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents, from proposal to production on AWS. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
-3. **Things I build for people to use:** Quorum, AIwareness, Vivum, TAIlored, Camí, Corrillo.
-4. **From the audience to the stage.** I joined the Bankinter Innovation Foundation's Akademia as a student. Four years later I was the one giving the talk: 90 minutes on modern AI, with the whole room answering from their phones on a tool I built for it. Student (2022); Mentor (2023 to 2025); Expert panel (2026); Invited speaker (Nov 2026).
+1. **First, I taught models to read cells.** When a cell meets a junction, it stretches an arm into every branch. The arms compete until one wins, and the cell commits. At the Sáez Lab, UKE Hamburg, I spent three years building the deep learning that reads those decisions out of microscopy. It cut manual image analysis time by more than 95%. https://doi.org/10.1126/sciadv.ads2734
+2. **Then, I made a model 32 times smaller.** At Multiverse Computing I led the compression of a computer vision model from 258 MB to 8, with quantum-inspired tensorization and quantization. It was delivered a month early. 1.91× the throughput; 49% less energy per inference; 0.97 SSIM, validated on 20,780 samples. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
+3. **Now, I also build for people.** Tools to take part in a talk, to tell what is real from what is generated, and to publish science in the open. Some are my own, others I lead as Curator of Global Shapers Valencia. Featured: Quorum, AIwareness, Vivum.
 
 ---
 
