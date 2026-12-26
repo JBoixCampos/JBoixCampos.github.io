@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<rect width="320" height="260" fill="var(--art-ink)"/>
+<path d="M16 22.75H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.34"/>
+<path d="M16 41.35H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.39"/>
+<path d="M16 59.95H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.44"/>
+<path d="M16 78.55H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.49"/>
+<path d="M16 97.15H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.54"/>
+<path d="M16 115.75H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.59"/>
+<path d="M16 134.35H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.64"/>
+<path d="M16 152.95H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.69"/>
+<path d="M16 171.55H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.74"/>
+<path d="M16 190.15H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.79"/>
+<path d="M16 208.75H304" stroke="var(--art-grey)" stroke-width="5.5" stroke-dasharray="12.5 4.7" opacity="0.84"/>
+<path d="M16 230H304" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="160" cy="238.4" r="1.7" fill="#ffffff"/>
+<path d="M160 240.4v5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/></svg>

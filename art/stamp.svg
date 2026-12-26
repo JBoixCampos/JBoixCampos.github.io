@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<g transform="rotate(-5 160 120)">
+<rect x="52" y="26" width="216" height="220" rx="4" fill="#ffffff"/>
+<rect x="70" y="42" width="180" height="18" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="68" width="180" height="3" rx="0" fill="var(--art-ink)"/>
+<rect x="70" y="82" width="180" height="13" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="101" width="132" height="13" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="126" width="84" height="66" rx="3" fill="var(--art-grey)"/>
+<path d="M70 192l28-34 20 20 14-14 22 28z" fill="var(--art-ink)"/>
+<rect x="164" y="126" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="138" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="150" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="162" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="174" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="186" width="50" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="204" width="180" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="216" width="180" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="228" width="120" height="6" rx="3" fill="var(--art-grey)"/>
+</g>
+<g class="a-stamp">
+<g transform="rotate(-14 168 150)">
+<rect x="84" y="116" width="168" height="66" rx="8" fill="#ffffff" stroke="var(--art-hot)" stroke-width="8"/>
+<text x="168" y="166" text-anchor="middle" font-size="46" font-weight="900" fill="var(--art-hot)" letter-spacing="3">FAKE</text>
+</g>
+</g>
+</svg>

@@ -1,18 +1,46 @@
 {
   "name": "Javier Boix Campos",
+  "url": "https://jboixcampos.github.io",
   "email": "javierboixcampos@gmail.com",
+  "pages": {
+    "index": {
+      "title": "Javier Boix Campos · ML Engineer",
+      "description": "ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers."
+    },
+    "projects": {
+      "title": "Projects · Javier Boix Campos",
+      "description": "Projects by Javier Boix Campos: Global Shapers tools, software, data and research, community and freelance work.",
+      "heading": "Projects",
+      "lead": "Open source tools, civic apps with Global Shapers, data work and freelance."
+    },
+    "research": {
+      "title": "Research · Javier Boix Campos",
+      "description": "Publications, conference presentations and talks by Javier Boix Campos.",
+      "heading": "Research",
+      "lead": "How cells move and decide, read with deep learning."
+    },
+    "cv": {
+      "title": "CV · Javier Boix Campos",
+      "description": "Full curriculum vitae of Javier Boix Campos, ML engineer."
+    },
+    "404": {
+      "title": "Don’t panic · Javier Boix Campos",
+      "heading": "Don’t panic",
+      "lead": "This page is mostly harmless, and mostly absent. The cell got lost too."
+    }
+  },
   "nav": [
     {
       "label": "Projects",
-      "url": "projects.html"
+      "url": "/projects.html"
     },
     {
       "label": "Research",
-      "url": "research.html"
+      "url": "/research.html"
     },
     {
       "label": "CV",
-      "url": "cv.html"
+      "url": "/cv.html"
     }
   ],
   "social": [
@@ -30,6 +58,7 @@
     }
   ],
   "hero": {
+    "role": "ML Engineer & Biotechnologist",
     "statement": [
       "I studied biotechnology to understand how life works.",
       "I became an engineer to do something with it."
@@ -41,32 +70,34 @@
     "actions": [
       {
         "label": "See what I build",
-        "url": "projects.html"
+        "url": "/projects.html"
       },
       {
         "label": "Read my CV",
-        "url": "cv.html"
+        "url": "/cv.html"
       }
     ],
-    "hint": "Tap anywhere to feed the cell."
+    "hint": "Click or tap to feed the cell."
   },
   "research": {
     "title": "Understanding",
+    "subtitle": "Deep learning for cell migration, at UKE Hamburg",
     "body": [
       "How does a cell choose its way? It stretches an arm into every branch until one wins.",
       "At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.",
       "It cut manual analysis by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
-    "hint": "Tap to release a signal.",
+    "hint": "Click or tap to release a signal.",
     "caption": "Illustration, not experimental data.",
     "link": {
       "label": "All papers and talks",
-      "url": "research.html"
+      "url": "/research.html"
     }
   },
   "compression": {
     "title": "Doing",
+    "subtitle": "Machine learning in production, at Multiverse Computing",
     "body": [
       "At Multiverse Computing, I lead ML projects from proposal to production.",
       "In one, a vision model went from 258 MB to 8, a month ahead of schedule."
@@ -87,19 +118,20 @@
       },
       {
         "value": "0.97",
-        "label": "SSIM, validated on 20,780 samples"
+        "label": "image similarity on 20,780 samples (SSIM, 1 is identical)"
       }
     ],
     "link": {
-      "label": "Read the paper",
+      "label": "Read the article",
       "url": "https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question"
     }
   },
   "projects": {
     "title": "Sharing",
+    "subtitle": "Free tools anyone can use",
     "body": [
       "Spot a fake, find a scholarship, take part in a talk.",
-      "I designed and built these myself, and all you need is a phone."
+      "I designed and built these myself, and a phone is all it takes to join in."
     ],
     "featured": [
       "TAIlored",
@@ -110,11 +142,27 @@
     ],
     "link": {
       "label": "See all projects",
-      "url": "projects.html"
+      "url": "/projects.html"
     }
   },
   "contact": {
-    "title": "What should I build next?",
-    "body": "Write to me. I'm based in Spain."
+    "title": "Let’s talk.",
+    "body": "Have a project, a question or an idea? My inbox is open."
+  },
+  "cookies": {
+    "title": "This cell runs on cookies.",
+    "before": "May it have one? It’s from ",
+    "link": {
+      "label": "Google Analytics",
+      "url": "https://policies.google.com/technologies/partner-sites"
+    },
+    "after": ", and it tells me which pages people visit.",
+    "yes": "Feed it",
+    "no": "No cookies",
+    "settings": "Cookies",
+    "now": {
+      "yes": "Last time, you fed it.",
+      "no": "Last time, you said no."
+    }
   }
 }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<rect x="58" y="40" width="204" height="142" rx="12" fill="var(--art-ink)"/>
+<rect x="70" y="52" width="180" height="118" rx="5" fill="#ffffff"/>
+<path d="M34 186h252l-14 22q-3 4-9 4H57q-6 0-9-4z" fill="var(--art-grey)"/>
+<g stroke="var(--art-grey)" stroke-width="3">
+<path d="M100 78L160 94"/>
+<path d="M100 78L160 128"/>
+<path d="M100 111L160 94"/>
+<path d="M100 111L160 128"/>
+<path d="M100 144L160 94"/>
+<path d="M100 144L160 128"/>
+<path d="M160 94L220 111M160 128L220 111"/>
+</g>
+<circle cx="100" cy="78" r="10" fill="var(--art-soft)" class="a-pop" style="--i:0"/>
+<circle cx="100" cy="111" r="10" fill="var(--art-soft)" class="a-pop" style="--i:1"/>
+<circle cx="100" cy="144" r="10" fill="var(--art-soft)" class="a-pop" style="--i:2"/>
+<circle cx="160" cy="94" r="10" fill="var(--art-ink)" class="a-pop" style="--i:3"/>
+<circle cx="160" cy="128" r="10" fill="var(--art-ink)" class="a-pop" style="--i:4"/>
+<circle cx="220" cy="111" r="13" fill="var(--art-hot)" class="a-pop" style="--i:5"/>
+</svg>

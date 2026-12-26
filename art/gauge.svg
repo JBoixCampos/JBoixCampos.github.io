@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<path d="M50 190A110 110 0 0 1 270 190" fill="none" stroke="var(--art-soft)" stroke-width="34"/>
+<path d="M50 190A110 110 0 0 1 270 190" fill="none" stroke="var(--art-hot)" stroke-width="34" pathLength="100" stroke-dasharray="32 100"/>
+<path d="M50 190A110 110 0 0 1 270 190" fill="none" stroke="#ffffff" stroke-width="34" pathLength="100" stroke-dasharray="0 72 28 100"/>
+<g class="a-needle">
+<path d="M152 190L160 98 168 190z" fill="var(--art-line)"/>
+</g>
+<circle cx="160" cy="190" r="17" fill="var(--art-line)"/>
+<text x="50" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="var(--art-line)">0</text>
+<text x="270" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="var(--art-line)">100</text>
+</svg>

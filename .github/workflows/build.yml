@@ -1,0 +1,69 @@
+# Rebuilds the pages, the CV in PDF, llms.txt and sitemap.xml when their
+# sources change on main, commits the result and asks GitHub Pages to show it.
+# It also runs once a month, because the CV timeline and the footer year depend
+# on the date.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'art/**'
+      - 'scripts/**'
+      - 'style.css'
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build
+        run: python3 scripts/build.py
+
+      # If this fails, the pages are still updated and the old PDF stays.
+      - name: Print the CV
+        id: pdf
+        continue-on-error: true
+        run: python3 scripts/cv_pdf.py
+
+      # GitHub does not publish what this commits by itself, so it is asked to.
+      - name: Commit and publish if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- *.html *.pdf llms.txt sitemap.xml
+          if git diff --cached --quiet; then
+            echo 'Everything is up to date.'
+          else
+            git commit -m 'Rebuild the site from its sources'
+            git pull --rebase origin main
+            git push origin HEAD:main
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
+
+      - name: Report a CV that could not be printed
+        if: steps.pdf.outcome == 'failure'
+        run: |
+          echo '::error::The PDF is the old one. See the step "Print the CV".'
+          exit 1

@@ -30,7 +30,7 @@
       "location": "Valencia, Spain",
       "score": "10/10",
       "pdf": "Valedictorian. Best Student Award from ValgrAI.",
-      "summary": "Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialisation in machine learning, statistical modelling, optimisation algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence."
+      "summary": "Valedictorian (Best Academic Record of the Cohort). Advanced study in data analysis engineering with specialization in machine learning, statistical modelling, optimization algorithms, and business intelligence. Awarded Best Student by ValgrAI for academic excellence."
     },
     {
       "institution": "Polytechnic University of Valencia (UPV)",
@@ -51,10 +51,10 @@
       "startDate": "Dec 2025",
       "endDate": "Present",
       "location": "Madrid, Spain",
-      "website": "",
+      "website": "https://multiversecomputing.com",
       "highlights": [
         "Technical lead on most of my projects, owning them from concept to production with a high degree of autonomy and coordinating cross-functional teams of DevOps, software and ML engineers.",
-        "Compressed a proprietary computer vision model from 258 MB to 8 MB (95% compression) with quantum-inspired tensorization and quantization: 1.91× throughput, 49% less energy per inference, SSIM 0.97 validated on 20,780 samples. Delivered one month ahead of deadline; published on the company blog and became a commercial selling point.",
+        "Compressed a proprietary computer vision model from 258 MB to 8 MB (97% smaller) with quantum-inspired tensorization and quantization: 1.91× throughput, 49% less energy per inference, SSIM 0.97 validated on 20,780 samples. Delivered one month ahead of deadline; published on the company blog and became a commercial selling point.",
         "Optimized 3D Gaussian Splatting pipelines and designed anomaly detection systems, taking them from prototype to production deployments on AWS.",
         "Built LLM systems, including retrieval-augmented generation (RAG) pipelines and harnesses for coding agents.",
         "Reviewed incoming project proposals for technical feasibility, scope and risk, informing which ones the company takes on."
@@ -112,7 +112,7 @@
       "website": "",
       "highlights": [
         "Conducted Bachelor's Thesis research on proteins involved in lung cancer metastatic processes, investigating molecular mechanisms driving cancer progression on H1395 cells.",
-        "Performed cell culture, western blots, proliferation and wound healing assays across multiple cell lines to characterise protein expression and functional effects."
+        "Performed cell culture, western blots, proliferation and wound healing assays across multiple cell lines to characterize protein expression and functional effects."
       ]
     },
     {
@@ -123,7 +123,7 @@
       "location": "Valencia, Spain",
       "website": "",
       "highlights": [
-        "Isolated and characterised CYCD3;1 gene from Arabidopsis thaliana for cell cycle regulation studies under acid stress conditions.",
+        "Isolated and characterized CYCD3;1 gene from Arabidopsis thaliana for cell cycle regulation studies under acid stress conditions.",
         "Performed genome extractions, molecular cloning (restriction enzyme and Gateway systems), and qRT-PCR for gene expression verification."
       ]
     },
@@ -136,7 +136,7 @@
       "website": "",
       "highlights": [
         "Managed end-to-end coordination of student accompaniment programme involving 2,000+ students, coordinating workshops, onboarding events, and academic support initiatives.",
-        "Optimised operational workflows and database management systems, improving process efficiency and student satisfaction metrics."
+        "Optimized operational workflows and database management systems, improving process efficiency and student satisfaction metrics."
       ]
     },
     {
@@ -171,7 +171,7 @@
       "keywords": ["TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy", "OpenCV"]
     },
     {
-      "name": "Data Visualisation & BI",
+      "name": "Data Visualization & BI",
       "level": "",
       "keywords": ["Plotly", "Shiny", "Streamlit", "Power BI", "Matplotlib", "Seaborn"]
     },
@@ -238,8 +238,8 @@
       "startDate": "2024",
       "endDate": "2024",
       "url": "https://jboixcampos.github.io/projects.html#valencia-fallas-route-optimization",
-      "description": "Applied metaheuristics algorithms to optimise walking routes for visiting Valencia's Fallas festival. Featured in local media coverage.",
-      "keywords": ["Python", "Optimisation", "VBA", "Metaheuristics"]
+      "description": "Applied metaheuristics algorithms to optimize walking routes for visiting Valencia's Fallas festival. Featured in local media coverage.",
+      "keywords": ["Python", "Optimization", "VBA", "Metaheuristics"]
     }
   ],
   "volunteer": [
@@ -271,14 +271,14 @@
       "position": "Trial coordinator",
       "startDate": "Mar 2021",
       "endDate": "Apr 2021",
-      "summary": "Organised the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols."
+      "summary": "Organized the student trial that helped validate a biosensor for detecting SARS-CoV-2 in aerosols."
     },
     {
       "organization": "UPV social volunteering group",
       "position": "Volunteer",
       "startDate": "Nov 2018",
       "endDate": "Present",
-      "summary": "Helped organise TEDxUPV 2019 and 2020, the 2020 Blood Donor Day and a conference on the climate crisis."
+      "summary": "Helped organize TEDxUPV 2019 and 2020, the 2020 Blood Donor Day and a conference on the climate crisis."
     }
   ],
   "languages": [
