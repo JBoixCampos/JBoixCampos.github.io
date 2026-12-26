@@ -55,13 +55,6 @@ THEME_ICON = (
     'stroke-width="2"/>'
     '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'
 )
-MOTION = (
-    '<button type="button" class="motion" aria-label="Pause the animation" '
-    'aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" '
-    'height="20" fill="currentColor" aria-hidden="true">'
-    '<path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
-    '<path class="play" d="M7 3.5v17L20 12z"/></svg></button>'
-)
 ARROW = (
     '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">'
     '<path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>'
@@ -495,8 +488,7 @@ class Builder:
             '<figure><canvas id="lattice" role="img" '
             f"aria-label=\"{esc(text['caption'])}\"></canvas>"
             f"<figcaption><strong>{esc(text['hint'])}</strong> "
-            f"{esc(text['caption'])}</figcaption>{MOTION}</figure>"
-            '</div></section>'
+            f"{esc(text['caption'])}</figcaption></figure></div></section>"
         )
 
     def compression_section(self):
@@ -637,7 +629,7 @@ class Builder:
             f'<section><h3>{year}</h3>'
             f'<ul>{each(by_year[year], talk)}</ul></section>'
         ))
-        figure = '<canvas id="lattice" aria-hidden="true"></canvas>' + MOTION
+        figure = '<canvas id="lattice" aria-hidden="true"></canvas>'
         return (
             f"{self.page_head('research', figure)}\n"
             '<section class="band papers"><div class="wrap">'

@@ -170,11 +170,6 @@ padding-block: 112px 28px;
 .stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
 .awake .stage::before { visibility: hidden; }
 .hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
-.motion { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); }
-.motion[hidden], .motion .play, .motion[aria-pressed='true'] .pause { display: none; }
-.motion[aria-pressed='true'] .play { display: block; }
-.motion:hover { background: var(--ink); color: var(--bg); }
-:is(.lattice figure, .head) .motion { position: absolute; right: 20px; bottom: 20px; }
 .lost h1 { font-size: min(13vw, 160px); }
 .lattice { position: relative; overflow: clip; }
 .lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -398,13 +393,12 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .body { grid-template-columns: minmax(0, 1fr); }
 .papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
 .cv h2, .talks h3 { position: static; }
-.head.research :is(#lattice, .motion) { display: none; }
+.head.research #lattice { display: none; }
 }
 @media (max-width: 600px) {
 .top nav a { font-size: 15px; }
 .mark { width: 62px; }
-.lattice figcaption { left: var(--gutter); right: calc(var(--gutter) + 56px); }
-.lattice figure .motion { right: var(--gutter); }
+.lattice figcaption { left: var(--gutter); right: var(--gutter); }
 .cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
 .cards { gap: 14px; }
 .card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
@@ -437,7 +431,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @page { size: A4; margin: 9mm 13mm; }
 @media print {
 :root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
-.top, .foot, .btn, .motion, .filters, .skip, #cookies, .head #lattice { display: none !important; }
+.top, .foot, .btn, .filters, .skip, #cookies, .head #lattice { display: none !important; }
 body { font-size: 10pt; line-height: 1.4; }
 .wrap { width: 100%; }
 .band, .head { padding-block: 0 14pt; background: none; }
