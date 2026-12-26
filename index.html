@@ -47,6 +47,9 @@ color-scheme: light dark;
 --accent: light-dark(#e8512c, #f5794f);
 --channel: light-dark(#e9ecf4, #25242f);
 --raise: var(--bg);
+--card-peach: light-dark(#ffd3bf, #ecbda8);
+--card-slate: light-dark(#d2ddf0, #b9c6de);
+--card-sand: light-dark(#e6e1d3, #d3cdbd);
 --art-ink: #111827;
 --art-soft: #f3ab90;
 --art-grey: #aab3c4;
@@ -58,9 +61,6 @@ color-scheme: light dark;
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; --cell: url('/art/cell-dark.webp'); }
-.c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
-.c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
-.c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
 @view-transition { navigation: auto; }
 .moving { view-transition-name: none; }
 .moving::view-transition-group(*) { overflow: clip; border-radius: var(--round); animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
@@ -412,6 +412,24 @@ h3 { font-size: 11pt; }
 <link rel="llms-txt" href="/llms.txt">
 <script type="module" src="/js/site.js"></script>
 <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<script>function dealColours(names, pairs) {
+const tints = ['peach', 'slate', 'sand'];
+const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+let deal;
+try { deal = JSON.parse(sessionStorage.getItem('colours')); } catch {  }
+if (reload || deal?.length !== names.length) {
+do {
+deal = names.map(() => Math.floor(Math.random() * 3));
+for (const [a, b] of pairs) {
+if (deal[a] === deal[b]) deal[b] = (deal[b] + 1 + Math.floor(Math.random() * 2)) % 3;
+}
+} while (pairs.some(([a, b]) => deal[a] === deal[b]));
+try { sessionStorage.setItem('colours', JSON.stringify(deal)); } catch {  }
+}
+names.forEach((name, i) => {
+document.documentElement.style.setProperty(`--c-${name}`, `var(--card-${tints[deal[i]]})`);
+});
+}dealColours(["global-shapers-valencia", "tailored", "aiwareness", "cami", "lloguer", "size-of-pain", "global-shapers-valencia-website", "quorum", "vivum", "corrillo", "bankinter-innovation-foundation", "freelance-ai-ml-consulting", "sentinel", "valencia-fallas-route-optimization", "pain-and-nutrition-tracker-saas", "whatsapp-chat-analyzer"],[[0, 1], [1, 2], [2, 3], [3, 4], [0, 4], [4, 5], [1, 5], [5, 6], [2, 6], [6, 7], [3, 7], [7, 8], [4, 8], [8, 9], [5, 9], [9, 10], [6, 10], [10, 11], [7, 11], [11, 12], [8, 12], [12, 13], [9, 13], [13, 14], [10, 14], [14, 15], [11, 15], [1, 7], [2, 3], [3, 9]])</script>
 <meta name="analytics" content="G-8LLYJS2P0W">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jboixcampos.github.io/#person", "name": "Javier Boix Campos", "jobTitle": "ML Engineer", "url": "https://jboixcampos.github.io", "image": "https://jboixcampos.github.io/og-image.jpg", "email": "mailto:javierboixcampos@gmail.com", "worksFor": {"@type": "Organization", "name": "Multiverse Computing", "url": "https://multiversecomputing.com"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València"}, "sameAs": ["https://www.linkedin.com/in/javier-boix-campos", "https://github.com/JBoixCampos", "https://bsky.app/profile/jboixcampos.bsky.social"]}, {"@type": "ScholarlyArticle", "headline": "Trade-off between branching and polarity controls decision-making during cell migration", "datePublished": "2026-01-02", "isPartOf": {"@type": "Periodical", "name": "Science Advances"}, "sameAs": "https://doi.org/10.1126/sciadv.ads2734", "url": "https://www.science.org/doi/10.1126/sciadv.ads2734", "author": {"@id": "https://jboixcampos.github.io/#person"}}]}</script>
 </head>
@@ -422,7 +440,7 @@ h3 { font-size: 11pt; }
 <section class="hero" id="hero"><div class="wrap"><h1><span>Javier</span> <span>Boix</span> <span>Campos</span></h1><div class="intro"><p class="say"><span>I studied biotechnology to understand how life works.</span> <span>I became an engineer to do something with it.</span></p><p class="now"><span>Today I lead ML projects at Multiverse Computing,</span> <span>and I also coordinate the Global Shapers hub in Valencia.</span></p><div class="acts"><a href="/projects.html" class="btn">See what I build</a><a href="/cv.html" class="btn">Read my CV</a></div></div><div class="stage" id="stage"></div><p class="hint">Tap anywhere to feed the cell.</p></div></section>
 <section class="band lattice"><div class="wrap"><div class="text"><h2>Understanding</h2><p>How does a cell choose its way? It stretches an arm into every branch until one wins.</p> <p>At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.</p> <p>It cut manual analysis by more than 95%.</p><article class="paper"><h3><a href="https://doi.org/10.1126/sciadv.ads2734" target="_blank" rel="noopener">Trade-off between branching and polarity controls decision-making during cell migration</a></h3><p>Liu J, <strong>Boix-Campos J</strong>, Ron JE, Kux JM, Oremek MEM, Rossi AG, Gov NS, Sáez PJ</p><p><em>Science Advances</em> 12(1), eads2734, 2026</p></article><a href="/research.html" class="more">All papers and talks<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><canvas id="lattice" role="img" aria-label="Illustration, not experimental data."></canvas><figcaption><strong>Tap to release a signal.</strong> Illustration, not experimental data.</figcaption></figure></div></section>
 <section class="band shrink"><div class="wrap"><div class="text"><h2>Doing</h2><p>At Multiverse Computing, I lead ML projects from proposal to production.</p> <p>In one, a vision model went from 258 MB to 8, a month ahead of schedule.</p><p class="also">Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.</p><a href="https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question" class="more" target="_blank" rel="noopener">Read the paper<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><p class="read"><b id="size">258</b> MB</p><canvas id="blocks" data-from="258" data-to="8" role="img" aria-label="258 hexagons shrink to 8"></canvas><input type="range" id="press" min="0" max="100" value="0" aria-label="Compression"><figcaption>One hexagon is one megabyte. Drag to compress it yourself.</figcaption></figure><dl><div><dt>the throughput</dt><dd>1.91×</dd></div><div><dt>less energy per inference</dt><dd>49%</dd></div><div><dt>SSIM, validated on 20,780 samples</dt><dd>0.97</dd></div></dl></div></section>
-<section class="band built"><div class="wrap text"><h2>Sharing</h2><p>Spot a fake, find a scholarship, take part in a talk.</p> <p>I designed and built these myself, and all you need is a phone.</p></div><div class="posters live"><a class="poster c-sand" href="/projects.html#tailored" style="--name:tailored"><span class="art c-sand"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<section class="band built"><div class="wrap text"><h2>Sharing</h2><p>Spot a fake, find a scholarship, take part in a talk.</p> <p>I designed and built these myself, and all you need is a phone.</p></div><div class="posters live"><a class="poster" href="/projects.html#tailored" style="--name:tailored;--c:var(--c-tailored,var(--card-slate))"><span class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
 <g transform="rotate(-5 160 120)">
 <rect x="52" y="26" width="216" height="220" rx="4" fill="#ffffff"/>
 <rect x="70" y="42" width="180" height="18" rx="3" fill="var(--art-ink)"/>
@@ -447,7 +465,7 @@ h3 { font-size: 11pt; }
 <text x="168" y="166" text-anchor="middle" font-size="46" font-weight="900" fill="var(--art-hot)" letter-spacing="3">FAKE</text>
 </g>
 </g>
-</svg></span><span class="label"><strong>TAIlored</strong><span>Fake news written for you, so you learn to spot the seams</span></span></a><a class="poster c-slate" href="/projects.html#quorum" style="--name:quorum"><span class="art c-slate"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+</svg></span><span class="label"><strong>TAIlored</strong><span>Fake news written for you, so you learn to spot the seams</span></span></a><a class="poster" href="/projects.html#quorum" style="--name:quorum;--c:var(--c-quorum,var(--card-slate))"><span class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
 <rect x="38" y="24" width="244" height="150" rx="10" fill="#ffffff"/>
 <rect x="58" y="42" width="120" height="10" rx="5" fill="var(--art-ink)"/>
 <rect x="62" y="96" width="38" height="62" rx="4" fill="var(--art-grey)" class="a-bar" style="--i:0"/>
@@ -478,7 +496,7 @@ h3 { font-size: 11pt; }
 <rect x="230" y="196" width="42" height="12" rx="4" fill="#ffffff"/>
 <rect x="230" y="214" width="42" height="12" rx="4" fill="#ffffff"/>
 </g>
-</svg></span><span class="label"><strong>Quorum</strong><span>Presentations the audience takes part in, made with your coding agent</span></span></a><a class="poster c-sand" href="/projects.html#aiwareness" style="--name:aiwareness"><span class="art c-sand"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+</svg></span><span class="label"><strong>Quorum</strong><span>Presentations the audience takes part in, made with your coding agent</span></span></a><a class="poster" href="/projects.html#aiwareness" style="--name:aiwareness;--c:var(--c-aiwareness,var(--card-sand))"><span class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
 <g transform="translate(26 0)">
 <rect x="0" y="34" width="126" height="172" rx="10" fill="#ffffff"/>
 <rect x="9" y="43" width="108" height="138" rx="4" fill="var(--art-ink)"/>
@@ -502,7 +520,7 @@ h3 { font-size: 11pt; }
 <path d="M40 150L20 124" stroke="var(--art-soft)" stroke-width="14" stroke-linecap="round"/>
 <rect x="9" y="189" width="62" height="7" rx="3.5" fill="var(--art-grey)"/>
 </g>
-</svg></span><span class="label"><strong>AIwareness</strong><span>Real or AI-generated? A quiz and a short training</span></span></a><a class="poster c-slate" href="/projects.html#cami" style="--name:cami"><span class="art c-slate"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+</svg></span><span class="label"><strong>AIwareness</strong><span>Real or AI-generated? A quiz and a short training</span></span></a><a class="poster" href="/projects.html#cami" style="--name:cami;--c:var(--c-cami,var(--card-peach))"><span class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
 <circle cx="250" cy="66" r="30" fill="var(--art-hot)"/>
 <path d="M0 150Q70 88 150 132T320 104V260H0z" fill="var(--art-grey)"/>
 <path d="M0 186Q90 140 180 176T320 158V260H0z" fill="var(--art-ink)"/>
@@ -514,7 +532,7 @@ h3 { font-size: 11pt; }
 <rect x="191" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
 <rect x="212" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
 <rect x="233" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
-</svg></span><span class="label"><strong>Camí</strong><span>University admission programmes and scholarships for Palestinian students</span></span></a><a class="poster c-peach" href="/projects.html#corrillo" style="--name:corrillo"><span class="art c-peach"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+</svg></span><span class="label"><strong>Camí</strong><span>University admission programmes and scholarships for Palestinian students</span></span></a><a class="poster" href="/projects.html#corrillo" style="--name:corrillo;--c:var(--c-corrillo,var(--card-peach))"><span class="art"><svg viewBox="0 0 320 260" aria-hidden="true">
 <circle cx="160" cy="130" r="92" fill="none" stroke="#ffffff" stroke-width="12"/>
 <circle cx="160" cy="130" r="92" fill="none" stroke="var(--art-ink)" stroke-width="12" stroke-linecap="round" pathLength="100" class="a-ring" transform="rotate(-90 160 130)"/>
 <g class="a-pop" style="--i:0">

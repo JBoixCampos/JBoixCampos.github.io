@@ -32,6 +32,10 @@
   --accent: light-dark(#e8512c, #f5794f);
   --channel: light-dark(#e9ecf4, #25242f);
   --raise: var(--bg);
+  /* Behind the posters, dealt at random by scripts/colours.js. */
+  --card-peach: light-dark(#ffd3bf, #ecbda8);
+  --card-slate: light-dark(#d2ddf0, #b9c6de);
+  --card-sand: light-dark(#e6e1d3, #d3cdbd);
   /* Posters keep the same picture in both themes. */
   --art-ink: #111827;
   --art-soft: #f3ab90;
@@ -44,9 +48,6 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; --cell: url('/art/cell-dark.webp'); }
-.c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
-.c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
-.c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
 
 @view-transition { navigation: auto; }
 /* While cards move, the rest of the page stays still and nothing stretches. */

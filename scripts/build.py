@@ -32,11 +32,11 @@ def load(name):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def stylesheet():
-    """Return style.css without comments or indentation."""
-    css = (ROOT / 'style.css').read_text(encoding='utf-8')
-    css = re.sub(r'/\*.*?\*/', '', css, flags=re.DOTALL)
-    return '\n'.join(s.strip() for s in css.splitlines() if s.strip())
+def source(name):
+    """Return a CSS or JavaScript file without comments or indentation."""
+    text = (ROOT / name).read_text(encoding='utf-8')
+    text = re.sub(r'/\*.*?\*/', '', text, flags=re.DOTALL)
+    return '\n'.join(s.strip() for s in text.splitlines() if s.strip())
 
 
 def write(name, text):
@@ -80,7 +80,9 @@ def main():
         for name in ('site', 'cv', 'projects', 'publications')
     }
     today = datetime.date.today()
-    builder = pages.Builder(data, ROOT / 'art', stylesheet(), today)
+    builder = pages.Builder(
+        data, ROOT / 'art', source('style.css'),
+        source('scripts/colours.js'), today)
 
     site_url = data['site']['url']
     before = known_dates()

@@ -1,7 +1,7 @@
 """Draw the HTML of every page from the site's data.
 
     data/site.json          navigation, page titles, home page text, contact
-    data/projects.json      projects ("art" and "color" pick the poster)
+    data/projects.json      projects ("art" picks the poster)
     data/publications.json  papers, conferences and talks
     data/cv.json            CV ("pdf" picks what the one-page PDF holds)
     art/<name>.svg          posters
@@ -12,6 +12,7 @@ import json
 import math
 import re
 import unicodedata
+from collections import Counter
 
 # Apps remember this picture by its address: add ?v=2 if it changes.
 SHARE_IMAGE = '/og-image.jpg'
@@ -19,6 +20,8 @@ ANALYTICS_ID = 'G-8LLYJS2P0W'
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 ME = re.compile(r'Boix[- ]Campos J')
 AUTHORS_SHOWN = 8
+TINTS = ('peach', 'slate', 'sand')
+COLUMNS = 4  # of the projects page
 
 THEME_SCRIPT = (
     "try{const t=localStorage.getItem('theme');"
@@ -185,13 +188,19 @@ def cluster(seed):
 class Builder:
     """Holds the data and draws one page at a time."""
 
-    def __init__(self, data, art_dir, css, today):
+    def __init__(self, data, art_dir, css, colours, today):
         self.site = data['site']
         self.cv = data['cv']
-        self.projects = data['projects']['projects']
+        self.groups = Counter(
+            p['category'] for p in data['projects']['projects'])
+        self.projects = sorted(
+            data['projects']['projects'],
+            key=lambda p: p['status'] != 'active',
+        )
         self.papers = data['publications']['publications']
         self.talks = data['publications']['conferences']
         self.css = css
+        self.colours = colours
         self.today = today
         self.art = {
             path.stem: re.sub(
@@ -261,6 +270,8 @@ class Builder:
             '<script type="module" src="/js/site.js"></script>',
             f'<script type="speculationrules">{SPECULATION}</script>',
         ]
+        if name in ('index', 'projects'):
+            tags.append(self.colour_script())
         if name == 'index':
             tags += [
                 f'<meta name="analytics" content="{ANALYTICS_ID}">',
@@ -347,13 +358,35 @@ class Builder:
 
     def poster(self, project):
         """Return the picture of a project."""
-        name = project.get('art')
-        inner = self.art.get(name) or cluster(project['name'])
+        inner = self.art.get(project.get('art')) or cluster(project['name'])
         return (
-            f"<span class=\"art c-{esc(project.get('color', 'sand'))}\">"
-            '<svg viewBox="0 0 320 260" '
-            'preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
-            f'{inner}</svg></span>'
+            '<span class="art"><svg viewBox="0 0 320 260" '
+            f'aria-hidden="true">{inner}</svg></span>'
+        )
+
+    def card_style(self, project):
+        """Name a card and its colour. The fallback is for no JavaScript."""
+        name = slug(project['name'])
+        tint = TINTS[self.projects.index(project) % len(TINTS)]
+        return f'--name:{name};--c:var(--c-{name},var(--card-{tint}))'
+
+    def colour_script(self):
+        """Return the script that deals the card colours."""
+        names = [p['name'] for p in self.projects]
+        pairs = [
+            (i - step, i) for i in range(len(names))
+            for step in (1, COLUMNS) if i >= step
+        ]
+        # On the home page there are two posters above and three below.
+        shown = [names.index(n) for n in self.site['projects']['featured']]
+        pairs += [
+            (shown[a], shown[b])
+            for a, b in ((0, 1), (2, 3), (3, 4)) if b < len(shown)
+        ]
+        slugs = json.dumps([slug(n) for n in names])
+        return (
+            f'<script>{self.colours}'
+            f'dealColours({slugs},{json.dumps(pairs)})</script>'
         )
 
     @staticmethod
@@ -430,9 +463,9 @@ class Builder:
         text = self.site['projects']
         by_name = {p['name']: p for p in self.projects}
         posters = each((by_name[n] for n in text['featured']), lambda p: (
-            f"<a class=\"poster c-{esc(p.get('color', 'sand'))}\" "
+            '<a class="poster" '
             f"href=\"/projects.html#{slug(p['name'])}\" "
-            f"style=\"--name:{slug(p['name'])}\">{self.poster(p)}"
+            f'style="{self.card_style(p)}">{self.poster(p)}'
             f"<span class=\"label\"><strong>{esc(p['name'])}</strong>"
             f"<span>{esc(p['tagline'])}</span></span></a>"
         ))
@@ -474,8 +507,8 @@ class Builder:
             text += link(url, f'Visit {esc(host(url))}{ARROW}', 'btn')
         name = slug(project['name'])
         return (
-            f"<details class=\"card c-{esc(project.get('color', 'sand'))}\" "
-            f'id="{name}" style="--name:{name}" '
+            f'<details class="card" id="{name}" '
+            f'style="{self.card_style(project)}" '
             f"data-group=\"{slug(project['category'])}\"><summary>"
             f'{self.poster(project)}<span class="label">'
             f"<strong>{esc(project['name'])}</strong>"
@@ -487,25 +520,19 @@ class Builder:
         )
 
     def projects_page(self):
-        groups = {}
-        for project in self.projects:
-            name = project['category']
-            groups[name] = groups.get(name, 0) + 1
         buttons = [('', 'All', len(self.projects))]
-        buttons += [(slug(g), g, count) for g, count in groups.items()]
+        buttons += [(slug(g), g, count) for g, count in self.groups.items()]
         filters = each(buttons, lambda b: (
             f'<button type="button" data-group="{b[0]}" '
             f'aria-pressed="{str(not b[0]).lower()}">{esc(b[1])} '
             f'<span>{b[2]}</span></button>'
         ))
-        active_first = sorted(
-            self.projects, key=lambda p: p['status'] != 'active')
         return (
             f"{self.page_head('projects')}\n"
             '<section class="band list"><div class="wrap">'
             '<div class="filters" role="group" '
             f'aria-label="Filter projects by area">{filters}</div>'
-            f'<div class="cards">{each(active_first, self.project_card)}'
+            f'<div class="cards">{each(self.projects, self.project_card)}'
             '</div></div></section>'
         )
 

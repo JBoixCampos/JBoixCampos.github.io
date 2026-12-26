@@ -47,6 +47,9 @@ color-scheme: light dark;
 --accent: light-dark(#e8512c, #f5794f);
 --channel: light-dark(#e9ecf4, #25242f);
 --raise: var(--bg);
+--card-peach: light-dark(#ffd3bf, #ecbda8);
+--card-slate: light-dark(#d2ddf0, #b9c6de);
+--card-sand: light-dark(#e6e1d3, #d3cdbd);
 --art-ink: #111827;
 --art-soft: #f3ab90;
 --art-grey: #aab3c4;
@@ -58,9 +61,6 @@ color-scheme: light dark;
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
 :root[data-theme='dark'] { color-scheme: dark; --cell: url('/art/cell-dark.webp'); }
-.c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
-.c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
-.c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
 @view-transition { navigation: auto; }
 .moving { view-transition-name: none; }
 .moving::view-transition-group(*) { overflow: clip; border-radius: var(--round); animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
