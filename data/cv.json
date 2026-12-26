@@ -51,7 +51,7 @@
       "startDate": "Dec 2025",
       "endDate": "Present",
       "location": "Madrid, Spain",
-      "website": "",
+      "website": "https://multiversecomputing.com",
       "highlights": [
         "Technical lead on most of my projects, owning them from concept to production with a high degree of autonomy and coordinating cross-functional teams of DevOps, software and ML engineers.",
         "Compressed a proprietary computer vision model from 258 MB to 8 MB (97% smaller) with quantum-inspired tensorization and quantization: 1.91× throughput, 49% less energy per inference, SSIM 0.97 validated on 20,780 samples. Delivered one month ahead of deadline; published on the company blog and became a commercial selling point.",

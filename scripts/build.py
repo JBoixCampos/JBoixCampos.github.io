@@ -48,6 +48,24 @@ def source(name):
     return '\n'.join(s.strip() for s in text.splitlines() if s.strip())
 
 
+def with_fallback(css):
+    """Add plain copies of the light-dark() colours for older browsers."""
+    pairs = re.findall(
+        r'(--[\w-]+): light-dark\((#\w+), (#\w+)\);', css)
+    if len(pairs) != css.count('light-dark('):
+        sys.exit('style.css: use light-dark(#light, #dark) only for the '
+                 'variables at the top.')
+    light = ''.join(f'{name}:{value};' for name, value, _ in pairs)
+    dark = ''.join(f'{name}:{value};' for name, _, value in pairs)
+    return (
+        f'{css}\n@supports not (color: light-dark(#000, #fff)) {{\n'
+        f':root {{ {light} }}\n'
+        '@media (prefers-color-scheme: dark) {\n'
+        f":root:not([data-theme='light']) {{ {dark} }}\n}}\n"
+        f":root[data-theme='dark'] {{ {dark} }}\n}}"
+    )
+
+
 def write(name, text):
     """Write a file and say whether its content changed."""
     path = ROOT / name
@@ -94,21 +112,25 @@ def main():
 
     today = datetime.date.today()
     builder = pages.Builder(
-        data, ROOT / 'art', source('style.css'),
+        data, ROOT / 'art', with_fallback(source('style.css')),
         source('scripts/colours.js'), today)
+
+    # Everything is drawn before the first file is written.
+    drawn = {name: builder.page(name) for name in (*OUTPUTS, '404')}
+    text = plain_text.build(**data)
 
     site_url = data['site']['url']
     before = known_dates()
     dates = {}
     for name, path in OUTPUTS.items():
-        changed = write(f'{name}.html', builder.page(name))
+        changed = write(f'{name}.html', drawn[name])
         dates[path] = (
             today.isoformat() if changed
             else before.get(site_url + path, today.isoformat())
         )
-    write('404.html', builder.page('404'))
+    write('404.html', drawn['404'])
     write('sitemap.xml', sitemap(site_url, dates))
-    write('llms.txt', plain_text.build(**data))
+    write('llms.txt', text)
 
 
 if __name__ == '__main__':

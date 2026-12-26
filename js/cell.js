@@ -236,6 +236,13 @@ export async function startCell(hero, stage) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false });
   const prog = gl && await compile(gl);
   if (!prog) return;
+  let lost = false;
+  // The browser may take the GPU away. The still image comes back then.
+  canvas.addEventListener('webglcontextlost', () => {
+    lost = true;
+    hero.classList.remove('awake');
+    canvas.remove();
+  });
   hero.prepend(canvas);
   gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -449,7 +456,7 @@ export async function startCell(hero, stage) {
     if (canvas.width !== wide) canvas.width = wide;
     if (canvas.height !== high) canvas.height = high;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    unit = Math.max(230, Math.min(720, Math.min(s.width, s.height) * 0.95)); // as in style.css
+    unit = Math.max(230, Math.min(720, Math.min(s.width * 0.8, s.height * 0.95))); // as in style.css
     org = [s.left - h.left + s.width / 2, s.top - h.top + s.height / 2];
     half = [s.width / 2 / unit, s.height / 2 / unit];
     draw();                 // a new size empties the canvas
@@ -475,26 +482,51 @@ export async function startCell(hero, stage) {
   let visible = true;
   let running = false;
   let last = 0;
-  let slow = 0;             // smoothed time per frame, ms
+  const SPAN = 45;          // frames measured before judging the speed
+  let frames = 0;
+  let spent = 0;
+  let slow = 0;             // spans in a row that were too slow
+  let before = 0;           // ms per frame before the last cut in detail
+  let settled = false;
+
+  /* Cuts the detail when frames take long, but only keeps the cut if it helps:
+     a phone that saves battery draws 30 frames a second however easy they are. */
+  function adapt(took) {
+    spent += Math.min(took, 100);
+    frames += 1;
+    if (settled || frames < SPAN) return;
+    const mean = spent / frames;
+    frames = 0;
+    spent = 0;
+    if (before && mean > before * 0.9) {
+      detail /= 0.64;
+      settled = true;
+      resize();
+      return;
+    }
+    before = 0;
+    slow = mean > 24 ? slow + 1 : 0;
+    if (slow < 2 || detail < 0.5) return;
+    slow = 0;
+    before = mean;
+    detail *= 0.64;
+    resize();
+  }
+
   function frame(now) {
-    if (!visible || still.matches) {
+    if (!visible || lost || still.matches) {
       running = false;
       return;
     }
     const took = now - last;
     last = now;
-    slow += (Math.min(took, 100) - slow) * 0.05;
-    if (slow > 24 && detail > 0.5) {
-      detail *= 0.8;
-      slow = 0;
-      resize();
-    }
+    adapt(took);
     step(Math.min(0.04, took / 1000));
     draw();
     requestAnimationFrame(frame);
   }
   function run() {
-    if (running || still.matches) return;
+    if (running || !visible || lost || still.matches) return;
     running = true;
     last = performance.now();
     requestAnimationFrame(frame);
@@ -506,6 +538,7 @@ export async function startCell(hero, stage) {
     if (visible) run();
   });
   viewWatch.observe(hero);
+  still.addEventListener('change', run);
   onTheme(() => {
     colours();
     draw();

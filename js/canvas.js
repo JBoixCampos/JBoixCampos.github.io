@@ -39,6 +39,7 @@ export function loop(el, tick) {
     start();
   });
   watch.observe(el);
+  still.addEventListener('change', start);
 }
 
 export function fit(canvas, draw) {

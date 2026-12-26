@@ -5,7 +5,6 @@ import re
 from pages import CV_PDF
 
 MY_NAMES = {'Boix-Campos J', 'Boix Campos J'}
-EM_DASH = '—'
 
 
 def authors(names):
@@ -162,8 +161,6 @@ def projects_section(projects):
 def journals_section(pubs):
     out = ['## Journal Publications', '']
     for p in pubs['publications']:
-        if p.get('type') != 'journal':
-            continue
         venue = p['journal']
         if p.get('volume'):
             venue += f", Vol. {p['volume']}"
@@ -247,8 +244,4 @@ def build(site, cv, projects, publications):
         languages_section(cv),
     ]
     text = '\n---\n\n'.join(s.rstrip('\n') + '\n' for s in sections)
-    if EM_DASH in text:
-        raise ValueError('Em dash found in generated llms.txt')
-    if 'linkedin.com/posts' in text:
-        raise ValueError('Link to a LinkedIn post found in llms.txt')
     return text

@@ -40,7 +40,10 @@ function forget() {
     });
 }
 
+let leaving = [];           // timers of a card that has its answer
+
 function ask() {
+  leaving.forEach(clearTimeout);
   const past = card.querySelector('.past');
   past.textContent = past.dataset[answer()] ?? '';
   card.className = '';
@@ -69,8 +72,10 @@ function choose(yes) {
   if (yes) load();
   else forget();
   card.className = yes ? 'fed' : 'unfed';
-  setTimeout(() => card.classList.add('gone'), 1000);
-  setTimeout(close, 1300);
+  leaving = [
+    setTimeout(() => card.classList.add('gone'), 1000),
+    setTimeout(close, 1300),
+  ];
 }
 
 export function setUpConsent() {
@@ -85,6 +90,14 @@ export function setUpConsent() {
     ask();
     yes.focus();
   };
-  if (answer() === 'yes') load();
-  else if (answer() !== 'no') setTimeout(askWhenClear, 4000);
+  // A no in another tab counts here too.
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY && e.newValue === 'no') forget();
+  });
+  if (answer() === 'yes') {
+    load();
+    return;
+  }
+  forget();                 // the old site stored cookies without asking
+  if (answer() !== 'no') setTimeout(askWhenClear, 4000);
 }

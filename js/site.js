@@ -12,6 +12,8 @@ const page = document.body.dataset.page;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const phone = matchMedia('(max-width: 600px)');
 
+let moving = null;          // the last transition and its card
+
 /* Moves the cards to their new places, the active one above the others. */
 function rearrange(change, active) {
   if (!document.startViewTransition || calm.matches || phone.matches) {
@@ -19,13 +21,19 @@ function rearrange(change, active) {
     active?.scrollIntoView({ block: 'nearest' });
     return;
   }
+  if (moving?.active) moving.active.style.viewTransitionName = '';
+  const mine = { active };
+  moving = mine;
   root.classList.add('moving');
   if (active) {
     active.style.viewTransitionName = 'active';
     root.style.setProperty('--active', getComputedStyle(active).backgroundColor);
   }
-  const { finished } = document.startViewTransition(change);
+  const { finished, ready } = document.startViewTransition(change);
+  ready.catch(() => {});    // skipped, because another one started
   finished.finally(() => {
+    if (moving !== mine) return;    // another one has taken over
+    moving = null;
     root.classList.remove('moving');
     if (!active) return;
     active.style.viewTransitionName = '';
@@ -168,7 +176,13 @@ function setUpProjects() {
   };
   follow();
   window.addEventListener('hashchange', follow);
-  window.addEventListener('beforeprint', () => cards.forEach((c) => { c.open = true; }));
+  // On paper every card is open. Afterwards they go back to how they were.
+  let folded = [];
+  window.addEventListener('beforeprint', () => {
+    folded = cards.filter((c) => !c.open);
+    folded.forEach((c) => { c.open = true; });
+  });
+  window.addEventListener('afterprint', () => folded.forEach((c) => { c.open = false; }));
 }
 
 function afterLoad(run) {

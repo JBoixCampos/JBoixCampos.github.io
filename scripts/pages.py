@@ -23,11 +23,19 @@ MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 ME = re.compile(r'Boix[- ]Campos J')
 AUTHORS_SHOWN = 8
 TINTS = ('peach', 'slate', 'sand')
-COLUMNS = 4  # of the projects page
+# From each window width in style.css: columns of the projects page, and which
+# posters of the home page touch. Narrow screens show them in one row.
+GRID = ((0, 1), (0, 2), (0, 3), (1, 3), (1, 4), (2, 3), (3, 4))
+ROW = ((0, 1), (1, 2), (2, 3), (3, 4))
+LAYOUTS = ((1021, 4, GRID), (861, 2, GRID), (601, 2, ROW), (0, 1, ROW))
 
 THEME_SCRIPT = (
     "try{const t=localStorage.getItem('theme');"
     'if(t)document.documentElement.dataset.theme=t}catch{}'
+)
+# Without JavaScript, what needs it to do anything is not shown.
+NO_SCRIPT = (
+    '.lattice figure,.shrink figure,.filters,#theme,.hint{display:none}'
 )
 # Pages of this site are fetched when a link is hovered or touched.
 SPECULATION = json.dumps({
@@ -250,8 +258,8 @@ class Builder:
         self.today = today
         self.art = {
             path.stem: re.sub(
-                r'^<svg[^>]*>|</svg>\s*$', '',
-                path.read_text(encoding='utf-8'),
+                r'^.*?<svg[^>]*>|</svg>\s*$', '',
+                path.read_text(encoding='utf-8'), flags=re.DOTALL,
             )
             for path in sorted(art_dir.glob('*.svg'))
         }
@@ -292,7 +300,7 @@ class Builder:
             text = esc(meta['description'])
             url = site['url'] + ('/' if name == 'index' else f'/{name}.html')
             image = f"{site['url']}{SHARE_IMAGE}"
-            alt = f"{site['name']}, ML engineer and biotechnologist"
+            alt = f"{site['name']}, {esc(site['hero']['role'])}"
             graph = {
                 'title': title, 'description': text, 'url': url,
                 'type': 'website', 'image': image, 'image:width': 1200,
@@ -311,6 +319,7 @@ class Builder:
             '<link rel="preload" href="/fonts/jbc-sans.woff2" as="font" '
             'type="font/woff2" crossorigin>',
             f'<style>\n{self.css}\n</style>',
+            f'<noscript><style>{NO_SCRIPT}</style></noscript>',
             '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
             '<link rel="alternate" type="text/plain" href="/llms.txt" '
             'title="Everything on this site as plain text">',
@@ -337,38 +346,43 @@ class Builder:
         site = self.site
         me = f"{site['url']}/#person"
         paper = self.main_paper()
+        job = next((j for j in self.cv['work'] if j['endDate'] == 'Present'),
+                   None)
+        year, month, day = f"{paper['date']} Jan 1".split()[:3]
         person = {
             '@type': 'Person',
             '@id': me,
             'name': site['name'],
-            'jobTitle': 'ML Engineer',
             'url': site['url'],
             'image': f"{site['url']}{SHARE_IMAGE}",
             'email': f"mailto:{site['email']}",
-            'worksFor': {
-                '@type': 'Organization',
-                'name': 'Multiverse Computing',
-                'url': 'https://multiversecomputing.com',
-            },
             'alumniOf': {
                 '@type': 'CollegeOrUniversity',
-                'name': 'Universitat Politècnica de València',
+                'name': self.cv['education'][0]['institution'],
             },
             'sameAs': [s['url'] for s in site['social']],
         }
+        if job:
+            person['jobTitle'] = job['position']
+            person['worksFor'] = {
+                '@type': 'Organization', 'name': job['company']}
+            if job.get('website'):
+                person['worksFor']['url'] = job['website']
         article = {
             '@type': 'ScholarlyArticle',
             'headline': paper['title'],
-            'datePublished': '2026-01-02',
+            'datePublished':
+                f'{year}-{MONTHS.index(month) + 1:02}-{int(day):02}',
             'isPartOf': {'@type': 'Periodical', 'name': paper['journal']},
-            'sameAs': doi(paper),
-            'url': f"https://www.science.org/doi/{paper['doi']}",
+            'url': doi(paper),
             'author': {'@id': me},
         }
-        return json.dumps(
+        text = json.dumps(
             {'@context': 'https://schema.org', '@graph': [person, article]},
             ensure_ascii=False,
         )
+        # A title with </script> in it must not end the script.
+        return text.replace('<', '\\u003c')
 
     def main_paper(self):
         wanted = self.site['research']['paperDoi']
@@ -457,20 +471,23 @@ class Builder:
     def colour_script(self):
         """Return the script that deals the card colours."""
         names = [p['name'] for p in self.projects]
-        pairs = [
-            (i - step, i) for i in range(len(names))
-            for step in (1, COLUMNS) if i >= step
-        ]
-        # On the home page there are two posters above and three below.
         shown = [names.index(n) for n in self.site['projects']['featured']]
-        pairs += [
-            (shown[a], shown[b])
-            for a, b in ((0, 1), (2, 3), (3, 4)) if b < len(shown)
-        ]
+        # A project with its own colour does not take part.
+        fixed = {i for i, p in enumerate(self.projects) if p.get('tint')}
+
+        def touching(columns, posters):
+            pairs = {(i - columns, i) for i in range(columns, len(names))}
+            pairs |= {(i - 1, i) for i in range(len(names)) if i % columns}
+            pairs |= {(shown[a], shown[b]) for a, b in posters
+                      if b < len(shown)}
+            return sorted(p for p in pairs if not fixed & set(p))
+
+        layouts = [(width, touching(columns, posters))
+                   for width, columns, posters in LAYOUTS]
         slugs = json.dumps([slug(n) for n in names])
         return (
             f'<script>{self.colours}'
-            f'dealColours({slugs},{json.dumps(pairs)})</script>'
+            f'dealColours({slugs},{json.dumps(layouts)})</script>'
         )
 
     @staticmethod
