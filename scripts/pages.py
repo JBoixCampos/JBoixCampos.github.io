@@ -286,7 +286,8 @@ class Builder:
             'type="font/woff2" crossorigin>',
             f'<style>\n{self.css}\n</style>',
             '<link rel="icon" type="image/svg+xml" href="/favicon.svg">',
-            '<link rel="llms-txt" href="/llms.txt">',
+            '<link rel="alternate" type="text/plain" href="/llms.txt" '
+            'title="Everything on this site as plain text">',
             '<script type="module" src="/js/site.js"></script>',
             f'<script type="speculationrules">{SPECULATION}</script>',
         ]
@@ -379,6 +380,7 @@ class Builder:
             f"{email.replace('@', '<wbr>@')}</a>"
             f'<div class="ends"><nav aria-label="Elsewhere">{social}</nav>'
             f"<p>© {self.today.year} {esc(site['name'])}</p>"
+            f"<a href=\"/llms.txt\">{esc(site['machines'])}</a>"
             '<button type="button" id="cookie-settings" hidden>'
             f"{esc(site['cookies']['settings'])}</button>"
             '</div></div></footer>'

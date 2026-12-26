@@ -6,14 +6,17 @@ it locally, from the repository root:
 
     python3 scripts/build.py
 
-Only the standard library is used.
+If the data has mistakes it lists them and writes nothing. Only the
+standard library is used.
 """
 
 import datetime
 import json
 import pathlib
 import re
+import sys
 
+import checks
 import pages
 import plain_text
 
@@ -29,7 +32,13 @@ OUTPUTS = {
 def load(name):
     """Return the parsed JSON file data/<name>.json."""
     path = ROOT / 'data' / f'{name}.json'
-    return json.loads(path.read_text(encoding='utf-8'))
+    try:
+        return json.loads(path.read_text(encoding='utf-8'))
+    except json.JSONDecodeError as error:
+        sys.exit(
+            f'data/{name}.json is not valid near line {error.lineno}: '
+            f'{error.msg}.\nLook for a missing or extra comma or quote there '
+            'or just before.')
 
 
 def source(name):
@@ -79,6 +88,10 @@ def main():
         name: load(name)
         for name in ('site', 'cv', 'projects', 'publications')
     }
+    found = checks.problems(data, OUTPUTS, ROOT, (*pages.TINTS, 'ash'))
+    if found:
+        sys.exit('Nothing was built. Please fix:\n- ' + '\n- '.join(found))
+
     today = datetime.date.today()
     builder = pages.Builder(
         data, ROOT / 'art', source('style.css'),
