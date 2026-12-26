@@ -1,9 +1,8 @@
 /*
  * The living cell on the home page.
  *
- * A small simulation moves a body and its arms: arms lengthen and shorten in
- * a seesaw, the ones that point at food (or at the mouse) pull hardest, and
- * the body follows.
+ * It crawls like an amoeba: lobes swell and shrink in a seesaw, the ones that
+ * face food (or the mouse) push hardest, and the body flows after them.
  * A WebGL2 fragment shader draws the result as one soft membrane.
  *
  * Use: startCell(hero, stage). The canvas fills `hero`; the cell lives in
@@ -12,7 +11,7 @@
  */
 import { isDark, onTheme, still } from './canvas.js';
 
-const ARMS = 5;
+const LOBES = 5;
 const MITO = 10;
 const DROPS = 5;
 
@@ -25,8 +24,8 @@ precision highp float;
 out vec4 frag;
 uniform vec2 res; uniform vec2 org; uniform float unit; uniform float t;
 uniform vec2 body; uniform vec2 nuc;
-uniform vec2 mid[${ARMS}]; uniform vec2 tip[${ARMS}];
-uniform float grow[${ARMS}];
+uniform vec2 mid[${LOBES}]; uniform vec2 tip[${LOBES}];
+uniform float grow[${LOBES}];
 uniform vec3 mito[${MITO}];
 uniform vec3 drop[${DROPS}];
 uniform vec3 meal; uniform float gulp;
@@ -54,22 +53,17 @@ float taper(vec2 p, vec2 a, vec2 b, float ra, float rb) {
   float h = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-5), 0., 1.);
   return length(pa - ba * h) - mix(ra, rb, h * h * (3. - 2. * h));
 }
+// One body with no lobes: broad, blunt lobes swell out of it and melt back.
 float shape(vec2 p) {
-  float d = length(p - body) - .135;
-  for (int i = 0; i < ${ARMS}; i++) {
-    float g = grow[i], w = .85 + .3 * fract(float(i) * .618);
-    float a = smin(taper(p, body, mid[i], .1 * w, .036 * w),
-                   taper(p, mid[i], tip[i], .036 * w, .013 + .012 * g), .05);
-    // A leading arm opens into a thin ruffled fan; a trailing one stays fine.
-    vec2 dir = normalize(tip[i] - mid[i] + 1e-5);
-    vec2 q = p - tip[i];
-    q = vec2(dot(q, dir), dot(q, vec2(-dir.y, dir.x)));
-    float th = atan(q.y, q.x);
-    float r = .016 + .064 * g + g * (.006 * sin(th * 5. + t * 1.3) + .004 * sin(th * 8. - t * 1.9));
-    a = smin(a, (length(q * vec2(1.55, .86)) - r) * .8, .085);
-    d = smin(d, a, .17);
+  p += .035 * vec2(noise(p * 3.1 + t * .16), noise(p * 3.1 + 7.3 - t * .14));
+  float d = length(p - body) - .185;
+  for (int i = 0; i < ${LOBES}; i++) {
+    float g = grow[i];
+    float a = smin(taper(p, body, mid[i], .165, .125 + .02 * g),
+                   taper(p, mid[i], tip[i], .125 + .02 * g, .078 + .04 * g), .08);
+    d = smin(d, a, .16);
   }
-  return d + noise(p * 6. + t * .22) * .012;
+  return d + noise(p * 7. + t * .3) * .014;
 }
 vec4 over(vec4 under, vec3 c, float a) { return vec4(c * a, a) + under * (1. - a); }
 
@@ -101,7 +95,7 @@ void main() {
 
     if (d < aa * 2.) {
       // Thickness: thin at the rim, full in the middle, with no crease.
-      float h = 1. - exp(min(d, 0.) / .027);
+      float h = 1. - exp(min(d, 0.) / .036);
       float core = exp(-far * far / .06);
       vec2 e = vec2(.005, 0.);
       vec2 g = vec2(shape(p + e.xy) - d, shape(p + e.yx) - d) / e.x;
@@ -111,8 +105,8 @@ void main() {
       vec3 c = mix(cEdge, cBase, smoothstep(.1, .8, h));
       c = mix(c, cDeep, core * .5);
 
-      // Actin: fine fibres combed along each arm.
-      for (int i = 0; i < ${ARMS}; i++) {
+      // Actin: fine fibres combed along each lobe.
+      for (int i = 0; i < ${LOBES}; i++) {
         vec2 ax = tip[i] - body;
         float len = length(ax); ax /= max(len, 1e-4);
         vec2 q = p - body;
@@ -122,8 +116,8 @@ void main() {
         v -= dot(m, vec2(-ax.y, ax.x)) * sin(3.1416 * clamp(u / max(len, .01), 0., 1.));
         float band = exp(-v * v / .0028) * smoothstep(.07, .2, u) * smoothstep(len + .03, len - .1, u);
         float f = noise(vec2(v * 85. + float(i) * 9., u * 3.2 - t * .06));
-        c = mix(c, cLight, smoothstep(.06, .42, f) * band * .34);
-        c = mix(c, cDeep, smoothstep(.08, .45, -f) * band * .22);
+        c = mix(c, cLight, smoothstep(.06, .42, f) * band * .16);
+        c = mix(c, cDeep, smoothstep(.08, .45, -f) * band * .1);
       }
 
       // Everything inside travels with the body.
@@ -256,19 +250,19 @@ export async function startCell(hero, stage) {
 
   const body = { x: 0, y: 0, vx: 0, vy: 0 };
   const nuc = { x: 0, y: 0 };
-  const arms = Array.from({ length: ARMS }, (_, i) => ({
+  const lobes = Array.from({ length: LOBES }, (_, i) => ({
     a: i, len: 0.3, g: 0, tx: 0, ty: 0, seed: i * 1.7,
   }));
   const drops = [];
   let look = null;          // where the mouse is, if it is on the stage
   const mito = Array.from({ length: MITO }, (_, i) => ({
-    arm: i % ARMS, f: i < ARMS ? 0.42 : 0.95, side: (i + (i < ARMS ? 0 : 1)) % 2 ? 1 : -1,
+    lobe: i % LOBES, f: i < LOBES ? 0.42 : 0.95, side: (i + (i < LOBES ? 0 : 1)) % 2 ? 1 : -1,
   }));
 
   const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
   function spread() {
-    for (let i = 0; i < ARMS; i++) arms[i].a = -0.6 + ((i + 0.22 * Math.sin(i * 2.4)) / ARMS) * Math.PI * 2;
+    for (let i = 0; i < LOBES; i++) lobes[i].a = -0.6 + ((i + 0.22 * Math.sin(i * 2.4)) / LOBES) * Math.PI * 2;
   }
 
   function step(dt) {
@@ -286,18 +280,18 @@ export async function startCell(hero, stage) {
     const dy = goal ? goal.y - body.y : 0;
     const dist = Math.hypot(dx, dy);
     const toGoal = Math.atan2(dy, dx);
-    // Only the arm that faces the goal best steers towards it.
-    const lead = arms.reduce((a, m) => (
+    // Only the lobe that faces the goal best steers towards it.
+    const lead = lobes.reduce((a, m) => (
       Math.cos(toGoal - m.a) > Math.cos(toGoal - a.a) ? m : a));
     let px = 0;
     let py = 0;
-    for (let i = 0; i < ARMS; i++) {
-      const m = arms[i];
-      // Arms repel each other, so they stay spread around the body.
+    for (let i = 0; i < LOBES; i++) {
+      const m = lobes[i];
+      // Lobes repel each other, so they stay spread around the body.
       let turn = 0;
-      for (let j = 0; j < ARMS; j++) {
+      for (let j = 0; j < LOBES; j++) {
         if (j === i) continue;
-        const diff = Math.atan2(Math.sin(m.a - arms[j].a), Math.cos(m.a - arms[j].a));
+        const diff = Math.atan2(Math.sin(m.a - lobes[j].a), Math.cos(m.a - lobes[j].a));
         turn += Math.sign(diff || 1) * Math.exp(-Math.abs(diff) * 1.3);
       }
       const face = goal ? Math.cos(toGoal - m.a) : 0;
@@ -305,7 +299,7 @@ export async function startCell(hero, stage) {
       m.a += (turn * 0.9 + Math.sin(time * 0.7 + m.seed * 3) * 0.12) * dt;
       const seesaw = 0.5 + 0.5 * Math.sin(time * 1.9 + i * Math.PI + m.seed * 0.3);
       const drive = Math.max(0, face) ** 2;
-      const want = 0.27 + 0.07 * Math.sin(m.seed * 5) + 0.15 * seesaw + 0.33 * drive;
+      const want = 0.13 + 0.03 * Math.sin(m.seed * 5) + 0.09 * seesaw + 0.24 * drive;
       m.len += (want - m.len) * Math.min(1, dt * 2.2);
       m.g += (Math.min(1, drive * 0.85 + seesaw * 0.35) - m.g) * Math.min(1, dt * 2.5);
       const wx = clamp(body.x + Math.cos(m.a) * m.len, half[0]);
@@ -323,8 +317,8 @@ export async function startCell(hero, stage) {
     const k = Math.min(1, dt * 2.4);
     body.vx += ((px / mag) * speed - body.vx) * k;
     body.vy += ((py / mag) * speed - body.vy) * k;
-    body.x = clamp(body.x + body.vx * dt, Math.max(0.02, half[0] - 0.2));
-    body.y = clamp(body.y + body.vy * dt, Math.max(0.02, half[1] - 0.2));
+    body.x = clamp(body.x + body.vx * dt, Math.max(0.02, half[0] - 0.26));
+    body.y = clamp(body.y + body.vy * dt, Math.max(0.02, half[1] - 0.26));
     nuc.x += (body.x - body.vx * 0.18 - nuc.x) * Math.min(1, dt * 5);
     nuc.y += (body.y - body.vy * 0.18 - nuc.y) * Math.min(1, dt * 5);
     gulp = Math.max(0, gulp - dt / 1.3);
@@ -332,7 +326,7 @@ export async function startCell(hero, stage) {
       meal.age += dt / 1.1;
       if (meal.age >= 1) meal = null;
     }
-    if (drops[0] && dist < 0.15) {
+    if (drops[0] && dist < 0.17) {
       meal = { dx: -dx, dy: -dy, age: 0 };
       gulp = 1;
       drops.shift();
@@ -367,7 +361,7 @@ export async function startCell(hero, stage) {
     gl.uniform2f(u('nuc'), nuc.x, nuc.y);
     const tips = [];
     const mids = [];
-    arms.forEach((m, i) => {
+    lobes.forEach((m, i) => {
       const ex = m.tx - body.x;
       const ey = m.ty - body.y;
       const bend = 0.16 * Math.sin(time * 0.8 + m.seed * 2.1 + i);
@@ -378,16 +372,16 @@ export async function startCell(hero, stage) {
     });
     gl.uniform2fv(u('tip'), tips);
     gl.uniform2fv(u('mid'), mids);
-    gl.uniform1fv(u('grow'), arms.map((m) => m.g));
+    gl.uniform1fv(u('grow'), lobes.map((m) => m.g));
     const mt = [];
     mito.forEach((o, i) => {
-      const m = arms[o.arm];
+      const m = lobes[o.lobe];
       const f = o.f + 0.08 * Math.sin(time * 0.5 + i);
       const ex = m.mx - body.x;
       const ey = m.my - body.y;
       const el = Math.hypot(ex, ey) || 1;
-      const off = o.side * (o.f < 0.5 ? 0.03 : 0.012);
-      const r = (0.075 + f * 0.1) / el;
+      const off = o.side * (o.f < 0.5 ? 0.05 : 0.035);
+      const r = (0.09 + f * 0.1) / el;
       mt.push(body.x + ex * r - (ey / el) * off, body.y + ey * r + (ex / el) * off,
         Math.atan2(ey, ex) + 0.3 * Math.sin(i * 2.3));
     });
@@ -413,9 +407,9 @@ export async function startCell(hero, stage) {
       gl.scissor(left, bottom, px(x1, org[0]) - left, canvas.height - px(y0, org[1]) - bottom);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
-    const xs = [body.x, ...arms.map((m) => m.tx)];
-    const ys = [body.y, ...arms.map((m) => m.ty)];
-    const room = 0.24;      // the fans, the shadow and the body's own width
+    const xs = [body.x, ...lobes.map((m) => m.tx)];
+    const ys = [body.y, ...lobes.map((m) => m.ty)];
+    const room = 0.36;      // the body's own width and its shadow
     box(Math.min(...xs) - room, Math.min(...ys) - room,
       Math.max(...xs) + room, Math.max(...ys) + room);
     drops.forEach((d) => box(d.x - room, d.y - room, d.x + room, d.y + room));
