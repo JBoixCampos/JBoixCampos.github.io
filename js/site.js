@@ -1,9 +1,10 @@
 /*
  * The pages are complete without this file. It adds the theme button, the
- * project filters, the PDF button and the living figures, and it loads each
- * figure only when it is about to be seen.
+ * project filters, the PDF button, the cookie question and the living figures,
+ * and it loads each figure only when it is about to be seen.
  */
 import { isDark, root } from './canvas.js';
+import { setUpConsent } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
 const page = document.body.dataset.page;
@@ -144,24 +145,9 @@ function afterLoad(run) {
   else window.addEventListener('load', run, { once: true });
 }
 
-function setUpAnalytics() {
-  const id = document.querySelector('meta[name="analytics"]')?.content;
-  if (!id) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() { window.dataLayer.push(arguments); };
-  window.gtag('js', new Date());
-  window.gtag('config', id);
-  afterLoad(() => {
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
-    document.head.append(script);
-  });
-}
-
 setUpTheme();
 setUpFigures();
 setUpPosters();
 if (page === 'projects') setUpProjects();
 if (page === 'cv') setUpCv();
-setUpAnalytics();
+setUpConsent();

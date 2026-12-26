@@ -95,6 +95,7 @@ canvas, svg, img { display: block; }
 .wrap { width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 .band { padding-block: clamp(64px, 8vw, 120px); }
 .text > p { max-width: 34em; margin-top: 18px; }
+.text > .under { margin-top: 10px; font-size: clamp(19px, 1.8vw, 23px); font-weight: 650; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--bg); }
 .skip:focus { top: 12px; }
 .arrow { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .45em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .25s; }
@@ -198,6 +199,9 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .label { display: grid; align-content: start; gap: 5px; padding: 18px 26px 26px; line-height: 1.35; }
 .label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 
+.result { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--art-ink); }
+.result b { font-size: 1.35em; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
+
 /* The pictures hold still until .playing or a hover sets them going. */
 .art :is(g, rect, circle) { transform-box: fill-box; }
 .art [class] { animation-play-state: paused; }
@@ -240,6 +244,28 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .ends nav { display: flex; gap: 28px; font-weight: 650; }
 .ends a { padding-block: 10px; }
 .ends p { margin: 0; }
+
+#cookie-settings { padding: 10px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+
+/* The cookie question: a small card with a cell that eats or shrugs */
+#cookies { position: fixed; right: 20px; bottom: 20px; z-index: 5; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px 16px; width: min(400px, 100% - 40px); padding: 20px; border-radius: var(--round); background: var(--bg); box-shadow: 0 0 0 1px var(--line), 0 14px 40px #11182733; font-size: 15px; line-height: 1.45; animation: rise .5s cubic-bezier(.2, .8, .3, 1); transition: opacity .3s, translate .3s; }
+#cookies strong { display: block; margin-bottom: 2px; font-size: 18px; font-weight: 800; font-stretch: 110%; letter-spacing: -.02em; }
+#cookies.gone { opacity: 0; translate: 0 16px; }
+.choice { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice button { min-height: 44px; border: 2px solid var(--ink); border-radius: 24px; background: none; font-size: 16px; font-weight: 650; }
+.choice button:hover { background: var(--ink); color: var(--bg); }
+.mini { position: relative; height: 72px; }
+.mini i { position: absolute; }
+.mini .cell { left: 0; top: 10px; width: 56px; height: 52px; background: radial-gradient(circle at 46% 52%, #27365a 0 9px, transparent 10px), radial-gradient(circle at 40% 35%, #ff9166, #e8512c); box-shadow: 0 0 0 3px #ffc9b3; border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; animation: ooze 3.2s ease-in-out infinite alternate; transition: scale .3s, rotate .3s; }
+.mini .cookie { right: 0; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: radial-gradient(circle at 32% 34%, #5a3218 0 2.5px, transparent 3px), radial-gradient(circle at 66% 44%, #5a3218 0 2.5px, transparent 3px), radial-gradient(circle at 44% 70%, #5a3218 0 2.5px, transparent 3px), #d99a5b; transition: translate .45s cubic-bezier(.5, 0, .8, .4), scale .45s, opacity .4s, rotate .5s; }
+.fed .cookie { translate: -36px 22px; scale: .2; opacity: 0; transition-delay: 0s, 0s, .3s; }
+.fed .cell { animation: gulp .9s .3s both; }
+.unfed .cell { animation: shrug .8s both; }
+.unfed .cookie { translate: 14px 60px; rotate: 200deg; opacity: 0; }
+@keyframes rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes ooze { to { border-radius: 42% 58% 44% 56% / 60% 44% 56% 40%; } }
+@keyframes gulp { 30% { scale: 1.28 1.2; } 55% { scale: .94 1.02; } 75% { scale: 1.08; } }
+@keyframes shrug { 35% { scale: 1.14 .74; rotate: -5deg; } 65% { scale: .96 1.06; rotate: 3deg; } }
 
 /* Inner pages */
 .head { position: relative; overflow: clip; padding-block: clamp(132px, 14vw, 196px) clamp(36px, 4vw, 56px); background: var(--peach); }
@@ -400,7 +426,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @page { size: A4; margin: 9mm 13mm; }
 @media print {
   :root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
-  .top, .foot, .btn, .filters, .skip, .head #lattice { display: none !important; }
+  .top, .foot, .btn, .filters, .skip, #cookies, .head #lattice { display: none !important; }
   body { font-size: 10pt; line-height: 1.4; }
   .wrap { width: 100%; }
   .band, .head { padding-block: 0 14pt; background: none; }

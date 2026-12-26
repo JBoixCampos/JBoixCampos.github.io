@@ -1,0 +1,80 @@
+/*
+ * Google Analytics loads only after a yes. Until there is an answer, a small
+ * card asks for it; the "Cookies" button in the footer asks again.
+ */
+const KEY = 'cookies';
+const card = document.getElementById('cookies');
+const id = card?.dataset.analytics;
+
+function answer(value) {
+  try {
+    if (value) localStorage.setItem(KEY, value);
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;          // private mode: ask again next time
+  }
+}
+
+function load() {
+  window[`ga-disable-${id}`] = false;
+  if (window.gtag) return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function gtag() { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', id);
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+  document.head.append(script);
+}
+
+/* Stops measuring and deletes what Analytics had stored. */
+function forget() {
+  window[`ga-disable-${id}`] = true;
+  document.cookie.split('; ').map((c) => c.split('=')[0])
+    .filter((name) => name.startsWith('_ga'))
+    .forEach((name) => {
+      ['', `; domain=${location.hostname}`].forEach((domain) => {
+        document.cookie = `${name}=; max-age=0; path=/${domain}`;
+      });
+    });
+}
+
+function ask() {
+  card.className = '';
+  card.hidden = false;
+}
+
+/* On a phone the card would hide the first buttons, so it waits for a scroll. */
+function askWhenClear() {
+  if (answer() || !card.hidden) return;
+  if (matchMedia('(max-width: 600px)').matches && scrollY < 300) {
+    window.addEventListener('scroll', askWhenClear, { once: true, passive: true });
+  } else ask();
+}
+
+/* The cell eats or shrugs, and then the card leaves. */
+function choose(yes) {
+  if (card.className) return;
+  answer(yes ? 'yes' : 'no');
+  if (yes) load();
+  else forget();
+  card.className = yes ? 'fed' : 'unfed';
+  setTimeout(() => card.classList.add('gone'), 1000);
+  setTimeout(() => { card.hidden = true; }, 1300);
+}
+
+export function setUpConsent() {
+  if (!card) return;
+  const [yes, no] = card.querySelectorAll('button');
+  yes.onclick = () => choose(true);
+  no.onclick = () => choose(false);
+  const again = document.getElementById('cookie-settings');
+  again.hidden = false;
+  again.onclick = () => {
+    ask();
+    yes.focus();
+  };
+  if (answer() === 'yes') load();
+  else if (answer() !== 'no') setTimeout(askWhenClear, 4000);
+}

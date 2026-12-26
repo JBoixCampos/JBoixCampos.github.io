@@ -80,6 +80,7 @@
   },
   "research": {
     "title": "Understanding",
+    "subtitle": "Deep learning for cell migration, at UKE Hamburg",
     "body": [
       "How does a cell choose its way? It stretches an arm into every branch until one wins.",
       "At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.",
@@ -95,6 +96,7 @@
   },
   "compression": {
     "title": "Doing",
+    "subtitle": "Machine learning in production, at Multiverse Computing",
     "body": [
       "At Multiverse Computing, I lead ML projects from proposal to production.",
       "In one, a vision model went from 258 MB to 8, a month ahead of schedule."
@@ -125,6 +127,7 @@
   },
   "projects": {
     "title": "Sharing",
+    "subtitle": "Free tools anyone can use",
     "body": [
       "Spot a fake, find a scholarship, take part in a talk.",
       "I designed and built these myself, and all you need is a phone."
@@ -144,5 +147,17 @@
   "contact": {
     "title": "Let’s talk.",
     "body": "Have a project, a question or an idea? My inbox is open."
+  },
+  "cookies": {
+    "title": "This cell runs on cookies.",
+    "before": "May it have one? It’s from ",
+    "link": {
+      "label": "Google Analytics",
+      "url": "https://policies.google.com/technologies/partner-sites"
+    },
+    "after": ", and it tells me which pages people visit.",
+    "yes": "Feed it",
+    "no": "No cookies",
+    "settings": "Cookies"
   }
 }

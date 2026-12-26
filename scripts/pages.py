@@ -70,6 +70,19 @@ def each(items, draw):
     return ''.join(draw(item) for item in items)
 
 
+def bold(text):
+    """Escape text and turn **words** into bold ones."""
+    return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(text))
+
+
+def heading(text):
+    """Return the title of a home page section with its subtitle."""
+    return (
+        f"<h2>{esc(text['title'])}</h2>"
+        f"<p class=\"under\">{esc(text['subtitle'])}</p>"
+    )
+
+
 def paragraphs(text):
     """Turn text with blank lines between ideas into paragraphs."""
     return each(text.split('\n\n'), lambda p: f'<p>{esc(p)}</p>')
@@ -226,7 +239,7 @@ class Builder:
             f'<body data-page="{name}">\n'
             f'<a class="skip" href="#main">Skip to content</a>\n'
             f'{self.header(name)}\n<main id="main">\n{body}\n</main>\n'
-            f'{self.footer()}\n</body>\n</html>\n'
+            f'{self.footer()}\n{self.cookie_card()}\n</body>\n</html>\n'
         )
 
     # Shared parts
@@ -270,14 +283,19 @@ class Builder:
             '<script type="module" src="/js/site.js"></script>',
             f'<script type="speculationrules">{SPECULATION}</script>',
         ]
+        if name in ('index', '404'):
+            tags += [
+                f'<link rel="preload" href="/art/{image}.webp" as="image" '
+                f'media="(prefers-color-scheme: {theme})">'
+                for image, theme in (('cell', 'light'), ('cell-dark', 'dark'))
+            ]
         if name in ('index', 'projects'):
             tags.append(self.colour_script())
         if name == 'index':
-            tags += [
-                f'<meta name="analytics" content="{ANALYTICS_ID}">',
+            tags.append(
                 '<script type="application/ld+json">'
-                f'{self.structured_data()}</script>',
-            ]
+                f'{self.structured_data()}</script>'
+            )
         return '\n'.join(tags)
 
     def structured_data(self):
@@ -353,7 +371,25 @@ class Builder:
             f"{email.replace('@', '<wbr>@')}</a>"
             f'<div class="ends"><nav aria-label="Elsewhere">{social}</nav>'
             f"<p>© {self.today.year} {esc(site['name'])}</p>"
+            '<button type="button" id="cookie-settings" hidden>'
+            f"{esc(site['cookies']['settings'])}</button>"
             '</div></div></footer>'
+        )
+
+    def cookie_card(self):
+        """Return the question that js/consent.js shows and answers."""
+        text = self.site['cookies']
+        source = link(text['link']['url'], esc(text['link']['label']))
+        return (
+            f'<aside id="cookies" data-analytics="{ANALYTICS_ID}" '
+            f"aria-label=\"{esc(text['settings'])}\" hidden>"
+            '<div class="mini" aria-hidden="true"><i class="cell"></i>'
+            '<i class="cookie"></i></div>'
+            f"<p><strong>{esc(text['title'])}</strong> "
+            f"{esc(text['before'])}{source}{esc(text['after'])}</p>"
+            f"<div class=\"choice\"><button type=\"button\">"
+            f"{esc(text['yes'])}</button><button type=\"button\">"
+            f"{esc(text['no'])}</button></div></aside>"
         )
 
     def poster(self, project):
@@ -363,6 +399,13 @@ class Builder:
             '<span class="art"><svg viewBox="0 0 320 260" '
             f'aria-hidden="true">{inner}</svg></span>'
         )
+
+    @staticmethod
+    def result(project):
+        """Return what a project has achieved, if projects.json says it."""
+        if not project.get('result'):
+            return ''
+        return f"<span class=\"result\">{bold(project['result'])}</span>"
 
     def card_style(self, project):
         """Name a card and its colour. The fallback is for no JavaScript."""
@@ -423,7 +466,7 @@ class Builder:
         text, paper = self.site['research'], self.main_paper()
         return (
             '<section class="band lattice"><div class="wrap">'
-            f"<div class=\"text\"><h2>{esc(text['title'])}</h2>"
+            f'<div class="text">{heading(text)}'
             f"{lines(text['body'], 'p')}"
             '<article class="paper"><h3>'
             f"{link(doi(paper), esc(paper['title']))}</h3>"
@@ -445,7 +488,7 @@ class Builder:
         ))
         return (
             '<section class="band shrink"><div class="wrap">'
-            f"<div class=\"text\"><h2>{esc(text['title'])}</h2>"
+            f'<div class="text">{heading(text)}'
             f"{lines(text['body'], 'p')}"
             f"<p class=\"also\">{esc(text['also'])}</p>"
             f"{more(text['link'])}</div>"
@@ -467,11 +510,12 @@ class Builder:
             f"href=\"/projects.html#{slug(p['name'])}\" "
             f'style="{self.card_style(p)}">{self.poster(p)}'
             f"<span class=\"label\"><strong>{esc(p['name'])}</strong>"
-            f"<span>{esc(p['tagline'])}</span></span></a>"
+            f"<span>{esc(p['tagline'])}</span>"
+            f"{self.result(p)}</span></a>"
         ))
         return (
             '<section class="band built"><div class="wrap text">'
-            f"<h2>{esc(text['title'])}</h2>{lines(text['body'], 'p')}</div>"
+            f"{heading(text)}{lines(text['body'], 'p')}</div>"
             f'<div class="posters live">{posters}</div>'
             f"<div class=\"wrap\">{more(text['link'])}</div></section>"
         )
