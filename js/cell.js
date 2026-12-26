@@ -253,7 +253,6 @@ export async function startCell(hero, stage) {
   let detail = 1;           // lowered when frames take too long
   let meal = null;          // the food being swallowed
   let time = 0;
-  let idle = 1.2;           // seconds until the next self-made drop
 
   const body = { x: 0, y: 0, vx: 0, vy: 0 };
   const nuc = { x: 0, y: 0 };
@@ -297,21 +296,13 @@ export async function startCell(hero, stage) {
       const reached = Math.hypot(d.x - body.x, d.y - body.y) < 0.42;
       d.rings = Math.max(0, Math.min(1, d.rings + (reached ? -dt : dt) / 0.4));
     });
-    const goal = drops[0] || look;
-    if (!goal) {
-      idle -= dt;
-      if (idle <= 0) {
-        const x = (Math.random() * 1.6 - 0.8) * half[0];
-        const y = (Math.random() * 1.6 - 0.8) * half[1];
-        // Never under the cell. If this spot is taken, the next frame tries another.
-        if (gap(x, y) > 0.24) {
-          feed(x, y);
-          idle = 1.5;
-        }
-      }
-    }
-    const dx = goal ? goal.x - body.x : 0;
-    const dy = goal ? goal.y - body.y : 0;
+    // Food first, then the mouse. With neither, it strolls around the middle.
+    const goal = drops[0] || look || {
+      x: Math.cos(time * 0.23 + 2.6) * 0.5 * half[0],
+      y: Math.sin(time * 0.31 + 2.6) * 0.4 * half[1],
+    };
+    const dx = goal.x - body.x;
+    const dy = goal.y - body.y;
     const dist = Math.hypot(dx, dy);
     const toGoal = Math.atan2(dy, dx);
     // Only the lobe that faces the goal best steers towards it.
@@ -328,8 +319,8 @@ export async function startCell(hero, stage) {
         const diff = Math.atan2(Math.sin(m.a - lobes[j].a), Math.cos(m.a - lobes[j].a));
         turn += Math.sign(diff || 1) * Math.exp(-Math.abs(diff) * 1.3);
       }
-      const face = goal ? Math.cos(toGoal - m.a) : 0;
-      if (goal && m === lead) turn += Math.sin(toGoal - m.a) * 1.4;
+      const face = Math.cos(toGoal - m.a);
+      if (m === lead) turn += Math.sin(toGoal - m.a) * 1.4;
       m.a += (turn * 0.9 + Math.sin(time * 0.7 + m.seed * 3) * 0.12) * dt;
       const seesaw = 0.5 + 0.5 * Math.sin(time * 1.9 + i * Math.PI + m.seed * 0.3);
       const drive = Math.max(0, face) ** 2;
@@ -346,7 +337,7 @@ export async function startCell(hero, stage) {
       px += Math.cos(m.a) * pull;
       py += Math.sin(m.a) * pull;
     }
-    const speed = goal ? 0.32 * (drops[0] ? Math.min(1, dist * 3 + 0.2) : Math.min(0.6, dist)) : 0;
+    const speed = 0.32 * (drops[0] ? Math.min(1, dist * 3 + 0.2) : Math.min(0.6, dist));
     const mag = Math.hypot(px, py) || 1;
     const k = Math.min(1, dt * 2.4);
     body.vx += ((px / mag) * speed - body.vx) * k;
@@ -359,8 +350,7 @@ export async function startCell(hero, stage) {
       meal.age += dt / 1.8;
       if (meal.age >= 1) meal = null;
     }
-    // A drop born in this very step has not been a goal yet.
-    if (goal && goal === drops[0]) {
+    if (drops[0]) {
       if (dist < 0.21) swallow();
       else if (goal.age > 14) drops.shift();
     }
@@ -478,7 +468,6 @@ export async function startCell(hero, stage) {
   half = room;
   drops.length = 0;
   meal = null;
-  idle = 0.5;
   draw();
 
   hero.classList.add('awake');
