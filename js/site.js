@@ -8,11 +8,44 @@ import { isDark, root } from './canvas.js';
 const $ = (id) => document.getElementById(id);
 const page = document.body.dataset.page;
 
-/* Runs a change as an animated transition where the browser can. */
-function animate(change) {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (document.startViewTransition && !still) document.startViewTransition(change);
-  else change();
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const phone = matchMedia('(max-width: 600px)');
+
+/* Moves the cards to their new places, the active one above the others. */
+function rearrange(change, active) {
+  if (!document.startViewTransition || calm.matches || phone.matches) {
+    change();
+    active?.scrollIntoView({ block: 'nearest' });
+    return;
+  }
+  root.classList.add('moving');
+  if (active) active.style.viewTransitionName = 'active';
+  const { finished } = document.startViewTransition(change);
+  finished.finally(() => {
+    root.classList.remove('moving');
+    if (!active) return;
+    active.style.viewTransitionName = '';
+    active.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
+}
+
+/* Unfolds or folds the text of a card in place. A tap halfway turns it back. */
+function unfold(card) {
+  const body = card.lastElementChild;
+  const opening = !card.open || card.classList.contains('closing');
+  const from = card.open ? body.offsetHeight : 0;
+  body.getAnimations().forEach((a) => a.cancel());
+  card.open = true;
+  card.classList.toggle('closing', !opening);
+  const to = opening ? body.offsetHeight : 0;
+  const frame = (height) => ({
+    height: `${height}px`, overflow: 'clip', ...(height ? {} : { paddingBlock: '0' }),
+  });
+  const fold = body.animate([frame(from), frame(to)], { duration: Math.min(500, 260 + Math.abs(to - from) / 6), easing: 'cubic-bezier(.2, .8, .3, 1)' });
+  fold.onfinish = () => {
+    if (!opening) card.open = false;
+    card.classList.remove('closing');
+  };
 }
 
 /* Calls run once, when the element comes near the screen. */
@@ -72,14 +105,15 @@ function setUpProjects() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.group === group));
     cards.forEach((c) => { c.hidden = group !== '' && c.dataset.group !== group; });
   };
-  buttons.forEach((b) => { b.onclick = () => animate(() => show(b.dataset.group)); });
+  buttons.forEach((b) => { b.onclick = () => rearrange(() => show(b.dataset.group)); });
   cards.forEach((card) => {
     card.firstElementChild.onclick = (e) => {
       e.preventDefault();
-      animate(() => {
-        card.open = !card.open;
-        card.scrollIntoView({ block: 'nearest' });
-      });
+      if (phone.matches && !calm.matches) {
+        unfold(card);
+        return;
+      }
+      rearrange(() => { card.open = !card.open; }, card);
     };
   });
   // A hash names a group (#software) or one project (#vivum).
