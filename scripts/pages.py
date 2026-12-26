@@ -405,7 +405,9 @@ class Builder:
             f'<a class="mail" href="mailto:{email}">'
             f"{email.replace('@', '<wbr>@')}</a>"
             f'<div class="ends"><nav aria-label="Elsewhere">{social}</nav>'
-            f"<p>© {self.today.year} {esc(site['name'])}</p>"
+            # December already shows the year that is about to start.
+            f"<p>© {self.today.year + (self.today.month == 12)} "
+            f"{esc(site['name'])}</p>"
             '<button type="button" id="cookie-settings" hidden>'
             f"{esc(site['cookies']['settings'])}</button>"
             '</div></div></footer>'
