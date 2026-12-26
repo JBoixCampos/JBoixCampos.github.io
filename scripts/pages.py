@@ -1,7 +1,8 @@
 """Draw the HTML of every page from the site's data.
 
     data/site.json          navigation, page titles, home page text, contact
-    data/projects.json      projects ("art" picks the poster)
+    data/projects.json      projects ("art" picks the poster and
+                            "tint" fixes its colour)
     data/publications.json  papers, conferences and talks
     data/cv.json            CV ("pdf" picks what the one-page PDF holds)
     art/<name>.svg          posters
@@ -16,6 +17,7 @@ from collections import Counter
 
 # Apps remember this picture by its address: add ?v=2 if it changes.
 SHARE_IMAGE = '/og-image.jpg'
+CV_PDF = '/Javier-Boix-Campos-CV.pdf'
 ANALYTICS_ID = 'G-8LLYJS2P0W'
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 ME = re.compile(r'Boix[- ]Campos J')
@@ -53,6 +55,13 @@ THEME_ICON = (
     'stroke-width="2"/>'
     '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'
 )
+MOTION = (
+    '<button type="button" class="motion" aria-label="Pause the animations" '
+    'aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" '
+    'height="20" fill="currentColor" aria-hidden="true">'
+    '<path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
+    '<path class="play" d="M7 3.5v17L20 12z"/></svg></button>'
+)
 ARROW = (
     '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true">'
     '<path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg>'
@@ -73,6 +82,11 @@ def each(items, draw):
 def bold(text):
     """Escape text and turn **words** into bold ones."""
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', esc(text))
+
+
+def titled(name):
+    """Escape a name and mark the AI in TAIlored, or it reads TAllored."""
+    return re.sub('AI(?=[a-z])', '<span class="ai">AI</span>', esc(name))
 
 
 def heading(text):
@@ -349,7 +363,8 @@ class Builder:
                 f"{esc(entry['label'])}</a>"
             )
         return (
-            '<header class="top"><div class="wrap">'
+            '<header class="top"><div class="veil"><i></i><i></i><i></i>'
+            '<i></i></div><div class="wrap">'
             f"<a class=\"home\" href=\"/\" "
             f"aria-label=\"{esc(self.site['name'])}, home\">{MARK}</a>"
             f'<nav aria-label="Main">{each(self.site["nav"], item)}</nav>'
@@ -386,7 +401,9 @@ class Builder:
             '<div class="mini" aria-hidden="true"><i class="cell"></i>'
             '<i class="cookie"></i></div>'
             f"<p><strong>{esc(text['title'])}</strong> "
-            f"{esc(text['before'])}{source}{esc(text['after'])}</p>"
+            f"{esc(text['before'])}{source}{esc(text['after'])}"
+            f"<span class=\"past\" data-yes=\"{esc(text['now']['yes'])}\" "
+            f"data-no=\"{esc(text['now']['no'])}\"></span></p>"
             f"<div class=\"choice\"><button type=\"button\">"
             f"{esc(text['yes'])}</button><button type=\"button\">"
             f"{esc(text['no'])}</button></div></aside>"
@@ -410,6 +427,8 @@ class Builder:
     def card_style(self, project):
         """Name a card and its colour. The fallback is for no JavaScript."""
         name = slug(project['name'])
+        if project.get('tint'):
+            return f"--name:{name};--c:var(--card-{project['tint']})"
         tint = TINTS[self.projects.index(project) % len(TINTS)]
         return f'--name:{name};--c:var(--c-{name},var(--card-{tint}))'
 
@@ -454,11 +473,12 @@ class Builder:
         return (
             '<section class="hero" id="hero"><div class="wrap">'
             f"<h1>{lines(self.site['name'].split(' '), 'span')}</h1>"
-            f"<div class=\"intro\"><p class=\"say\">"
-            f"{lines(hero['statement'], 'span')}</p>"
+            f"<div class=\"intro\"><p class=\"title\">{esc(hero['role'])}</p>"
+            f"<p class=\"say\">{lines(hero['statement'], 'span')}</p>"
             f"<p class=\"now\">{lines(hero['now'], 'span')}</p>"
             f'<div class="acts">{actions}</div></div>'
-            f"{self.stage()}<p class=\"hint\">{esc(hero['hint'])}</p>"
+            f"{self.stage()}<div class=\"hint\">"
+            f"<p>{esc(hero['hint'])}</p>{MOTION}</div>"
             '</div></section>'
         )
 
@@ -476,7 +496,8 @@ class Builder:
             '<figure><canvas id="lattice" role="img" '
             f"aria-label=\"{esc(text['caption'])}\"></canvas>"
             f"<figcaption><strong>{esc(text['hint'])}</strong> "
-            f"{esc(text['caption'])}</figcaption></figure></div></section>"
+            f"{esc(text['caption'])}</figcaption>{MOTION}</figure>"
+            '</div></section>'
         )
 
     def compression_section(self):
@@ -497,7 +518,8 @@ class Builder:
             f'<canvas id="blocks" data-from="{start}" data-to="{end}" '
             f'role="img" aria-label="{start} hexagons shrink to {end}">'
             '</canvas><input type="range" id="press" min="0" max="100" '
-            'value="0" aria-label="Compression">'
+            'value="0" aria-label="Compression" '
+            f"aria-valuetext=\"{start} {esc(text['unit'])}\">"
             f"<figcaption>{esc(text['caption'])}</figcaption></figure>"
             f'<dl>{stats}</dl></div></section>'
         )
@@ -509,7 +531,7 @@ class Builder:
             '<a class="poster" '
             f"href=\"/projects.html#{slug(p['name'])}\" "
             f'style="{self.card_style(p)}">{self.poster(p)}'
-            f"<span class=\"label\"><strong>{esc(p['name'])}</strong>"
+            f"<span class=\"label\"><strong>{titled(p['name'])}</strong>"
             f"<span>{esc(p['tagline'])}</span>"
             f"{self.result(p)}</span></a>"
         ))
@@ -555,7 +577,8 @@ class Builder:
             f'style="{self.card_style(project)}" '
             f"data-group=\"{slug(project['category'])}\"><summary>"
             f'{self.poster(project)}<span class="label">'
-            f"<strong>{esc(project['name'])}</strong>"
+            '<strong role="heading" aria-level="2">'
+            f"{titled(project['name'])}</strong>"
             f"<span>{esc(project['tagline'])}</span>"
             f'<span class="date">{esc(years(project))}</span></span>'
             f'{SIGN}</summary>'
@@ -615,7 +638,7 @@ class Builder:
             f'<section><h3>{year}</h3>'
             f'<ul>{each(by_year[year], talk)}</ul></section>'
         ))
-        figure = '<canvas id="lattice" aria-hidden="true"></canvas>'
+        figure = '<canvas id="lattice" aria-hidden="true"></canvas>' + MOTION
         return (
             f"{self.page_head('research', figure)}\n"
             '<section class="band papers"><div class="wrap">'
@@ -632,7 +655,8 @@ class Builder:
             f"<h1>{lines(meta['heading'].split(' '), 'span')}</h1>"
             f"<div class=\"intro\"><p class=\"say\">{esc(meta['lead'])}</p>"
             '<div class="acts"><a class="btn" href="/">Take me home</a>'
-            f'</div></div>{self.stage()}</div></section>'
+            f'</div></div>{self.stage()}<div class="hint">{MOTION}</div>'
+            '</div></section>'
         )
 
     # CV
@@ -661,6 +685,11 @@ class Builder:
         def share(length):
             return f'{length / total * 100:.2f}%'
 
+        def note(item):
+            if not item.get('note'):
+                return ''
+            return f"<small>{esc(item['note'])}</small>"
+
         def job(item):
             start = self.year_of(item['startDate'])
             end = self.year_of(item['endDate'], end=True)
@@ -671,7 +700,8 @@ class Builder:
                 f'style="--from:{share(start - first)};'
                 f'--long:{share(end - start)}"></span>'
                 f"<span class=\"what\"><strong>{esc(item['position'])}"
-                f"</strong><span>{esc(item['company'])}</span></span>"
+                f"</strong><span>{esc(item['company'])}</span>"
+                f'{note(item)}</span>'
                 f'<span class="date">{when(item)}<span class="place">'
                 f"{esc(item['location'])}</span></span>{SIGN}</summary>"
                 f'<ul>{points}</ul></details>'
@@ -697,7 +727,7 @@ class Builder:
             return ''.join(parts) + '</article>'
 
         def project(entry):
-            title = esc(entry['name'])
+            title = titled(entry['name'])
             if entry.get('url'):
                 title = link(entry['url'], title)
             text = entry.get('pdf') or entry['description']
@@ -734,8 +764,8 @@ class Builder:
             '</p>',
             f'<p class="reach"><a href="mailto:{email}">{email}</a>',
             f"<span>{esc(basics['location']['address'])}</span></p>",
-            '<button type="button" class="btn" id="print">',
-            'Save as one-page PDF</button></div></section>\n',
+            f'<a class="btn" href="{CV_PDF}" download>',
+            'Download as one-page PDF</a></div></section>\n',
             '<div class="band cv"><div class="wrap">',
             '<section class="profile"><h2>Profile</h2><div class="lead">',
             f"{paragraphs(basics['summary'])}</div></section>",
@@ -777,8 +807,9 @@ class Builder:
         def job(item):
             points = each(item['pdf'], lambda n: (
                 f"<li>{esc(item['highlights'][n - 1])}</li>"))
+            note = f"<p>{esc(item['note'])}</p>" if item.get('note') else ''
             return entry(item['position'], item, item['company'],
-                         f'<ul>{points}</ul>')
+                         f'{note}<ul>{points}</ul>')
 
         def degree(item):
             return entry(item['studyType'], item, body=(
@@ -786,7 +817,7 @@ class Builder:
                 f"{esc(item['score'])}. {esc(item['pdf'])}</p>"))
 
         def project(item):
-            name = esc(item['name'].split(':')[0])
+            name = titled(item['name'].split(':')[0])
             if item.get('url'):
                 name = link(item['url'], name)
             return f"<p><b>{name}.</b> {esc(item['pdf'])}</p>"
@@ -810,6 +841,8 @@ class Builder:
             f"<p><b>{esc(basics['label'].split(' | ')[0])}</b></p>",
             f'<p><a href="mailto:{email}">{email}</a> · ',
             f'{link(website, esc(host(website)))} · ',
+            *(f"{link(s['url'], esc(s['label']))} · "
+              for s in self.site['social'] if s['label'] != 'Bluesky'),
             f"{esc(basics['location']['address'])}</p></header>",
             f"<p>{esc(basics['pdfSummary'])}</p>",
             part('work', each(chosen('work'), job)),

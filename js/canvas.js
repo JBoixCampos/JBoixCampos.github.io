@@ -1,7 +1,11 @@
 /* What the figures share: theme, animation loop, sizing and easing. */
 
 export const root = document.documentElement;
-export const still = matchMedia('(prefers-reduced-motion: reduce)');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+/* Whether to stay still: the system asks for it, or a pause button was used. */
+export const still = {
+  get matches() { return calm.matches || root.dataset.motion === 'off'; },
+};
 const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
 export const isDark = () => (
@@ -14,13 +18,19 @@ export function onTheme(run) {
   watch.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 }
 
-/* Runs tick(dt) while the element is on screen. */
+/* Calls run whenever a pause button is used. */
+export function onMotion(run) {
+  const watch = new MutationObserver(run);
+  watch.observe(root, { attributes: true, attributeFilter: ['data-motion'] });
+}
+
+/* Runs tick(dt) while the element is on screen and nothing asks for calm. */
 export function loop(el, tick) {
-  let on = false;
+  let seen = false;
   let running = false;
   let last = 0;
   function frame(now) {
-    if (!on) {
+    if (!seen || still.matches) {
       running = false;
       return;
     }
@@ -28,15 +38,18 @@ export function loop(el, tick) {
     last = now;
     requestAnimationFrame(frame);
   }
+  const start = () => {
+    if (!seen || running || still.matches) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  };
   const watch = new IntersectionObserver((e) => {
-    on = e[e.length - 1].isIntersecting && !still.matches;
-    if (on && !running) {
-      running = true;
-      last = performance.now();
-      requestAnimationFrame(frame);
-    }
+    seen = e[e.length - 1].isIntersecting;
+    start();
   });
   watch.observe(el);
+  onMotion(start);
 }
 
 export function fit(canvas, draw) {

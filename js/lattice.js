@@ -294,12 +294,9 @@ export function startLattice(canvas) {
     draw();
   });
   canvas.addEventListener('click', (e) => {
+    if (still.matches) return;
     const box = canvas.getBoundingClientRect();
     release(e.clientX - box.left, e.clientY - box.top);
-    if (still.matches) {
-      for (let i = 0; i < 300; i++) step(1 / 60);
-      draw();
-    }
   });
   onTheme(() => {
     tones();

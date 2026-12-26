@@ -1,4 +1,4 @@
-# Rebuilds the pages, llms.txt and sitemap.xml when their sources change on
+# Rebuilds the pages, the CV in PDF, llms.txt and sitemap.xml when their sources change on
 # main, and commits the result. It also runs once a month, because the CV
 # timeline and the footer year depend on the date.
 name: Build site
@@ -35,11 +35,16 @@ jobs:
       - name: Build
         run: python3 scripts/build.py
 
+      # If this fails, the pages are still updated and the old PDF stays.
+      - name: Print the CV
+        continue-on-error: true
+        run: python3 scripts/cv_pdf.py
+
       - name: Commit if anything changed
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- *.html llms.txt sitemap.xml
+          git add -- *.html *.pdf llms.txt sitemap.xml
           if git diff --cached --quiet; then
             echo 'Everything is up to date.'
           else

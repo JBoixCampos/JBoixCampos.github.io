@@ -1,9 +1,9 @@
 /*
  * The pages are complete without this file. It adds the theme button, the
- * project filters, the PDF button, the cookie question and the living figures,
+ * project filters, the pause buttons, the cookie question and the living figures,
  * and it loads each figure only when it is about to be seen.
  */
-import { isDark, root } from './canvas.js';
+import { isDark, root, still } from './canvas.js';
 import { setUpConsent } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -20,7 +20,10 @@ function rearrange(change, active) {
     return;
   }
   root.classList.add('moving');
-  if (active) active.style.viewTransitionName = 'active';
+  if (active) {
+    active.style.viewTransitionName = 'active';
+    root.style.setProperty('--active', getComputedStyle(active).backgroundColor);
+  }
   const { finished } = document.startViewTransition(change);
   finished.finally(() => {
     root.classList.remove('moving');
@@ -62,7 +65,7 @@ function whenNear(element, run) {
 
 /* The header is clear at the top of the page and blurs what passes under it. */
 function setUpHeader() {
-  const update = () => root.classList.toggle('scrolled', scrollY > 12);
+  const update = () => root.style.setProperty('--veil', Math.max(0, Math.min(1, scrollY / 90)));
   window.addEventListener('scroll', update, { passive: true });
   update();
 }
@@ -86,6 +89,7 @@ function setUpFigures() {
       $('size').textContent = size;
       press.value = Math.round(k * 100);
       press.style.setProperty('--k', k);
+      press.setAttribute('aria-valuetext', `${size} MB`);
     });
     press.oninput = () => blocks.set(press.value / 100);
   });
@@ -98,12 +102,41 @@ function setUpFigures() {
   if ($('stage')) afterLoad(() => idle(wake));
 }
 
-/* Posters only move while they are on screen. */
+/* The buttons that pause everything. The choice lasts for the visit. */
+function setUpMotion() {
+  const buttons = document.querySelectorAll('.motion');
+  const show = () => buttons.forEach((b) => b.setAttribute('aria-pressed', root.dataset.motion === 'off'));
+  try {
+    if (sessionStorage.getItem('motion') === 'off') root.dataset.motion = 'off';
+  } catch { /* private mode */ }
+  buttons.forEach((b) => {
+    b.hidden = calm.matches;
+    b.onclick = () => {
+      root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
+      try { sessionStorage.setItem('motion', root.dataset.motion); } catch { /* private mode */ }
+      show();
+    };
+  });
+  show();
+}
+
+/* Moves a picture for four seconds, the time after which all of them rest. */
+function play(poster) {
+  if (still.matches || poster.classList.contains('playing')) return;
+  poster.classList.add('playing');
+  setTimeout(() => poster.classList.remove('playing'), 4000);
+}
+
+/* Pictures play when they come into view, and again under the mouse. */
 function setUpPosters() {
   const watch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => e.target.classList.toggle('playing', e.isIntersecting));
-  });
+    entries.forEach((e) => { if (e.isIntersecting) play(e.target); });
+  }, { threshold: 0.4 });
   document.querySelectorAll('.live .poster').forEach((p) => watch.observe(p));
+  document.querySelectorAll('.poster, .card').forEach((p) => {
+    p.addEventListener('pointerenter', () => play(p));
+    p.addEventListener('focusin', () => play(p));
+  });
 }
 
 function setUpProjects() {
@@ -113,7 +146,15 @@ function setUpProjects() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.group === group));
     cards.forEach((c) => { c.hidden = group !== '' && c.dataset.group !== group; });
   };
-  buttons.forEach((b) => { b.onclick = () => rearrange(() => show(b.dataset.group)); });
+  buttons.forEach((b) => {
+    b.onclick = () => {
+      const { group } = b.dataset;
+      rearrange(() => show(group));
+      // In the address, so that coming back finds the same filter.
+      history.replaceState(null, '', group ? `#${group}` : location.pathname);
+    };
+  });
+  const places = new Map();   // where the page was when each card opened
   cards.forEach((card) => {
     card.firstElementChild.onclick = (e) => {
       e.preventDefault();
@@ -121,7 +162,12 @@ function setUpProjects() {
         unfold(card);
         return;
       }
-      rearrange(() => { card.open = !card.open; }, card);
+      const opening = !card.open;
+      if (opening) places.set(card, scrollY);
+      rearrange(() => {
+        card.open = opening;
+        if (!opening && places.has(card)) scrollTo(0, places.get(card));
+      }, card);
     };
   });
   // A hash names a group (#software) or one project (#vivum).
@@ -139,14 +185,6 @@ function setUpProjects() {
   window.addEventListener('beforeprint', () => cards.forEach((c) => { c.open = true; }));
 }
 
-function setUpCv() {
-  $('print').onclick = () => window.print();
-  // Browsers name the PDF after the page title.
-  const { title } = document;
-  window.addEventListener('beforeprint', () => { document.title = 'Javier Boix Campos CV'; });
-  window.addEventListener('afterprint', () => { document.title = title; });
-}
-
 function afterLoad(run) {
   if (document.readyState === 'complete') run();
   else window.addEventListener('load', run, { once: true });
@@ -154,8 +192,8 @@ function afterLoad(run) {
 
 setUpTheme();
 setUpHeader();
+setUpMotion();
 setUpFigures();
 setUpPosters();
 if (page === 'projects') setUpProjects();
-if (page === 'cv') setUpCv();
 setUpConsent();

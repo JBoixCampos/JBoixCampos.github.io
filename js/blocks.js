@@ -97,7 +97,10 @@ export function startBlocks(canvas, onChange) {
     if (e[e.length - 1].isIntersecting) {
       goal = 1;
       seen.disconnect();
-      if (still.matches) draw();
+      if (still.matches) {
+        k = 1;
+        draw();
+      }
     }
   }, { threshold: 0.7 });
   seen.observe(canvas);

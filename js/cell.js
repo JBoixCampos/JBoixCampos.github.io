@@ -9,7 +9,7 @@
  * `stage`, and replaces the still image there once its first frame is ready.
  * Without WebGL2 the image stays. With reduced motion one frame is drawn.
  */
-import { isDark, onTheme, still } from './canvas.js';
+import { isDark, onMotion, onTheme, still } from './canvas.js';
 
 const LOBES = 5;
 const MITO = 10;
@@ -506,6 +506,7 @@ export async function startCell(hero, stage) {
     if (visible) run();
   });
   viewWatch.observe(hero);
+  onMotion(run);
   onTheme(() => {
     colours();
     draw();
@@ -519,11 +520,10 @@ export async function startCell(hero, stage) {
   });
   hero.addEventListener('pointerleave', () => { look = null; });
   hero.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;
+    if (still.matches || e.target.closest('a, button')) return;
     const h = hero.getBoundingClientRect();
     if (drops[0] && gap(drops[0].x, drops[0].y) < 0.12) swallow();
     drops.length = 0;
     feed((e.clientX - h.left - org[0]) / unit, (e.clientY - h.top - org[1]) / unit);
-    if (still.matches) draw();
   });
 }

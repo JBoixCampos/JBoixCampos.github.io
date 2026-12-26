@@ -28,7 +28,7 @@
       "startDate": "2026",
       "endDate": null,
       "url": "https://tailored-gs.vercel.app/en",
-      "description": "AIwareness showed there is a real need for people to tell AI-generated content from real content. TAIlored is the answer to that need: a tool that helps you train yourself against it. AI can now write a convincing fake for every age, city and interest, so the game turns that trick around. Designed and built for the Valencia Hub.\n\nIn its first month, players in over 16 countries judged more than 1,000 headlines, and Global Shapers shared it on its official Instagram (77,000+ followers).\n\nIt mixes real headlines from the last few days with fakes written for your profile, and after each answer shows the manipulation technique, why it was aimed at you and the cues that give it away.\n\nIt is built on psychological inoculation, or prebunking, and personalises the dose. Players choose an age group, a region and a few interests, with no account, name or email. There is a Daily Edition of five headlines, a Tailored Training mode and a Sudden Death mode, and a guide to the eight techniques. Short, regular play is the point, because inoculation fades without boosters.",
+      "description": "AIwareness showed there is a real need for people to tell AI-generated content from real content. TAIlored is the answer to that need: a tool that helps you train yourself against it. AI can now write a convincing fake for every age, city and interest, so the game turns that trick around. Designed and built for the Valencia Hub.\n\nIn its first month, players in over 16 countries judged more than 1,000 headlines, and Global Shapers shared it on its official Instagram (77,000+ followers).\n\nIt mixes real headlines from the last few days with fakes written for your profile, and after each answer shows the manipulation technique, why it was aimed at you and the cues that give it away.\n\nIt is built on psychological inoculation, or prebunking, and personalizes the dose. Players choose an age group, a region and a few interests, with no account, name or email. There is a Daily Edition of five headlines, a Tailored Training mode and a Sudden Death mode, and a guide to the eight techniques. Short, regular play is the point, because inoculation fades without boosters.",
       "details": "Five headlines, one minute, no sign-up. Every fake is stamped FAKE the moment you answer, and none of them ever puts invented words on a real person. No ads, no tracking.",
       "links": [
         {
@@ -105,7 +105,8 @@
     {
       "name": "Size of Pain",
       "art": "scale",
-      "tagline": "Helps visualise the scale of Auschwitz-Birkenau",
+      "tint": "ash",
+      "tagline": "Helps visualize the scale of Auschwitz-Birkenau",
       "organization": "Global Shapers Valencia",
       "category": "Global Shapers",
       "status": "active",
@@ -116,7 +117,7 @@
       "keywords": [
         "History",
         "Education",
-        "Visualisation",
+        "Visualization",
         "Global Shapers"
       ]
     },
@@ -264,7 +265,7 @@
       "startDate": "2024",
       "endDate": "2024",
       "url": null,
-      "description": "Applied metaheuristics to find the route that visits all the Fallas de Especial, the top category of Valencia's Fallas festival, in the shortest time, on foot, by bike and by public transport.\n\nBuilt with classmates from the Master's in Data Analysis Engineering at UPV. The project attracted local media coverage and demonstrated how combinatorial optimisation applies to real-world civic problems.",
+      "description": "Applied metaheuristics to find the route that visits all the Fallas de Especial, the top category of Valencia's Fallas festival, in the shortest time, on foot, by bike and by public transport.\n\nBuilt with classmates from the Master's in Data Analysis Engineering at UPV. The project attracted local media coverage and demonstrated how combinatorial optimization applies to real-world civic problems.",
       "press": [
         {
           "outlet": "El País",
@@ -293,7 +294,7 @@
       ],
       "keywords": [
         "Python",
-        "Optimisation",
+        "Optimization",
         "VBA",
         "Metaheuristics"
       ]

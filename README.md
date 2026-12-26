@@ -11,8 +11,9 @@ download is finished HTML.
 | Page structure | `scripts/pages.py` |
 | Interactive figures | `js/` |
 
-Do not edit the `.html` files, `llms.txt` or `sitemap.xml`: they are generated.
+Do not edit the `.html` files, the PDF, `llms.txt` or `sitemap.xml`: they are generated.
 On `main`, a GitHub Action rebuilds them. To see a change locally (Python 3.12):
 
     python3 scripts/build.py
+    python3 scripts/cv_pdf.py      # only if the CV changed; needs Chrome
     python3 -m http.server

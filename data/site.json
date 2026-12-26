@@ -58,6 +58,7 @@
     }
   ],
   "hero": {
+    "role": "ML Engineer & Biotechnologist",
     "statement": [
       "I studied biotechnology to understand how life works.",
       "I became an engineer to do something with it."
@@ -76,7 +77,7 @@
         "url": "/cv.html"
       }
     ],
-    "hint": "Tap anywhere to feed the cell."
+    "hint": "Click or tap to feed the cell."
   },
   "research": {
     "title": "Understanding",
@@ -87,7 +88,7 @@
       "It cut manual analysis by more than 95%."
     ],
     "paperDoi": "10.1126/sciadv.ads2734",
-    "hint": "Tap to release a signal.",
+    "hint": "Click or tap to release a signal.",
     "caption": "Illustration, not experimental data.",
     "link": {
       "label": "All papers and talks",
@@ -117,11 +118,11 @@
       },
       {
         "value": "0.97",
-        "label": "SSIM, validated on 20,780 samples"
+        "label": "image similarity on 20,780 samples (SSIM, 1 is identical)"
       }
     ],
     "link": {
-      "label": "Read the paper",
+      "label": "Read the article",
       "url": "https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question"
     }
   },
@@ -130,7 +131,7 @@
     "subtitle": "Free tools anyone can use",
     "body": [
       "Spot a fake, find a scholarship, take part in a talk.",
-      "I designed and built these myself, and all you need is a phone."
+      "I designed and built these myself, and a phone is all it takes to join in."
     ],
     "featured": [
       "TAIlored",
@@ -158,6 +159,10 @@
     "after": ", and it tells me which pages people visit.",
     "yes": "Feed it",
     "no": "No cookies",
-    "settings": "Cookies"
+    "settings": "Cookies",
+    "now": {
+      "yes": "Last time, you fed it.",
+      "no": "Last time, you said no."
+    }
   }
 }

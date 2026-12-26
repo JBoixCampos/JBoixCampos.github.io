@@ -41,8 +41,17 @@ function forget() {
 }
 
 function ask() {
+  const past = card.querySelector('.past');
+  past.textContent = past.dataset[answer()] ?? '';
   card.className = '';
   card.hidden = false;
+}
+
+/* Hides the card. Focus goes back to the footer if it was inside. */
+function close() {
+  const inside = card.contains(document.activeElement);
+  card.hidden = true;
+  if (inside) document.getElementById('cookie-settings').focus({ preventScroll: true });
 }
 
 /* On a phone the card would hide the first buttons, so it waits for a scroll. */
@@ -61,7 +70,7 @@ function choose(yes) {
   else forget();
   card.className = yes ? 'fed' : 'unfed';
   setTimeout(() => card.classList.add('gone'), 1000);
-  setTimeout(() => { card.hidden = true; }, 1300);
+  setTimeout(close, 1300);
 }
 
 export function setUpConsent() {
@@ -69,6 +78,7 @@ export function setUpConsent() {
   const [yes, no] = card.querySelectorAll('button');
   yes.onclick = () => choose(true);
   no.onclick = () => choose(false);
+  card.onkeydown = (e) => { if (e.key === 'Escape') close(); };
   const again = document.getElementById('cookie-settings');
   again.hidden = false;
   again.onclick = () => {
