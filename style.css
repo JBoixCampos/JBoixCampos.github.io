@@ -26,9 +26,11 @@
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #14131a);
   --peach: light-dark(#ffd3bf, #3a170c);
-  --glow: light-dark(#ffeae0, #5c2613);
+  --glow: light-dark(#fff3ec, #7a3318);
+  --ember: light-dark(#ffb596, #260d05);
   --slate: light-dark(#d2ddf0, #1c263f);
-  --shine: light-dark(#e9effa, #2b3a60);
+  --shine: light-dark(#f4f7fd, #364a7c);
+  --deep: light-dark(#b4c7ea, #111930);
   --line: light-dark(#d8dae2, #3a3945);
   --ink: light-dark(#111827, #f6f0ec);
   --soft: light-dark(#4a5164, #c2bcc0);
@@ -160,7 +162,7 @@ a:hover > .arrow { translate: 4px 0; }
 #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
 
 /* Hero: the name across the top, the cell reaching up behind it. */
-.hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent) var(--peach); }
+.hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .wrap {
   position: relative;
@@ -198,7 +200,7 @@ figcaption { font-size: 14px; }
 .lattice figcaption { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
 
 /* Compression */
-.shrink { background: radial-gradient(70vmax 60vmax at 80% 45%, var(--shine), transparent) var(--slate); }
+.shrink { background: radial-gradient(70vmax 60vmax at 80% 45%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
 .shrink .wrap { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
 .shrink figure { grid-area: 1 / 2 / 3 / 3; }
 .also { color: var(--soft); font-size: 16px; }
@@ -268,7 +270,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
 /* Footer: the same field as the hero, so the page closes as it opened */
-.foot { position: relative; overflow: clip; background: radial-gradient(70vmax 60vmax at 82% 20%, var(--glow), transparent) var(--peach); }
+.foot { position: relative; overflow: clip; background: radial-gradient(70vmax 60vmax at 82% 20%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .foot .wrap { position: relative; }
 /* The rings lean towards the mouse, the inner ones further: js/site.js gives
    --x and --y, from -1 to 1. */
@@ -312,8 +314,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .head .wrap { position: relative; z-index: 1; }
 .head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
 .head + .band { padding-top: clamp(32px, 4vw, 56px); }
-.head.projects { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--shine), transparent) var(--slate); }
-.cv-head { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--glow), transparent) var(--peach); }
+.head.projects { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
+.cv-head { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .head.research { --channel: var(--glow); --raise: var(--peach); }
 .head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px); }
 .head.research .wrap { pointer-events: none; }
@@ -426,7 +428,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .acts { margin-top: 20px; }
   .stage { grid-area: 3 / 1; margin: -28px -8px 0; }
   .hint { grid-area: 4 / 1; justify-self: center; }
-  .hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent) var(--peach); }
+  .hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent), radial-gradient(130vw 110vw at 0% 0%, var(--ember), transparent) var(--peach); }
   .lattice { padding-bottom: 0; }
   .lattice .wrap, .shrink .wrap { grid-template: none / minmax(0, 1fr); }
   .lattice .text { padding: 0; }
