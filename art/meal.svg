@@ -4,7 +4,7 @@
 <path d="M160 126V74a52 52 0 0 1 50 38z" fill="var(--art-hot)"/>
 <path d="M156 132L110 154a52 52 0 0 1 40-79z" fill="var(--art-soft)"/>
 <path d="M163 133l48-14a52 52 0 0 1-94 42z" fill="var(--art-ink)"/>
-<g fill="none" stroke="var(--art-ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+<g fill="none" stroke="var(--art-line)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
 <path d="M52 62V34H80M240 34H268V62M268 190V218H240M80 218H52V190"/>
 </g>
 <rect x="66" y="122" width="188" height="5" rx="2.5" fill="var(--art-hot)" class="a-scan"/>

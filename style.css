@@ -42,13 +42,16 @@
   --rings: light-dark(#f2ab8d, #5d4a78);
   --raise: var(--bg);
   /* Behind the posters, dealt at random by scripts/colours.js. */
-  --card-peach: light-dark(#ffd3bf, #ecbda8);
-  --card-slate: light-dark(#d2ddf0, #b9c6de);
-  --card-sand: light-dark(#e6e1d3, #d3cdbd);
+  --card-peach: light-dark(#ffd3bf, #4d2012);
+  --card-slate: light-dark(#d2ddf0, #1f3263);
+  --card-sand: light-dark(#e6e1d3, #432745);
   /* Always the same, for a project that asks for sobriety. */
-  --card-ash: light-dark(#cdd0d7, #b2b6bf);
+  --card-ash: light-dark(#cdd0d7, #262b38);
   /* Posters keep the same picture in both themes. */
   --art-ink: #111827;
+  /* Strokes drawn straight on a card, and what lies behind them. */
+  --art-line: light-dark(#111827, #f7f3f0);
+  --art-back: light-dark(#ffffff, #111827);
   --art-soft: #f3ab90;
   --art-grey: #aab3c4;
   --art-hot: #e8512c;
@@ -228,7 +231,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 
 /* Posters, on the home page and on the project cards */
 .posters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; width: min(1240px, 100% - 2 * var(--gutter)); margin: 44px auto 0; }
-.poster, .card { overflow: hidden; border-radius: var(--round); background: var(--c); color: var(--art-ink); view-transition-name: var(--name); }
+.poster, .card { overflow: hidden; border-radius: var(--round); background: var(--c); color: var(--ink); view-transition-name: var(--name); }
 .poster { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; }
 .poster:nth-child(-n + 2) { grid-column: span 3; }
 .art { display: block; overflow: hidden; background: var(--c); }
@@ -239,9 +242,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 
 /* An I next to an l needs telling apart: TAIlored, AIwareness. */
-.ai { color: #b3300c; }
-.cv .ai { color: var(--mark); }
-.result { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--art-ink); }
+.ai { color: var(--mark); }
+.result { margin-top: 10px; padding-top: 12px; border-top: 1px solid; }
 .result b { font-size: 1.35em; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
 
 /* The pictures hold still until .playing or a hover sets them going. */
@@ -354,7 +356,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .card .sign { position: absolute; right: 16px; bottom: 22px; }
 .body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px 64px; padding: 36px 40px 40px; }
 .body p + p { margin-top: 14px; }
-.body .btn { --ink: var(--art-ink); --bg: #fff; margin-top: 24px; overflow-wrap: anywhere; }
+.body .btn { margin-top: 24px; overflow-wrap: anywhere; }
 .body dt { font-weight: 750; }
 .body dd { margin-bottom: 14px; }
 @media (pointer: coarse) { .body dd a { display: inline-block; padding-block: 10px; } }

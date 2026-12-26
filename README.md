@@ -24,7 +24,7 @@ The rest is optional:
 | --- | --- |
 | `startDate`, `endDate` | Years shown on the card |
 | `url`, `links`, `press` | Button and links inside the card |
-| `art` | Picture: `"art": "map"` uses `art/map.svg`, 320 by 260. Without it, some cells are drawn |
+| `art` | Picture: `"art": "map"` uses `art/map.svg`, 320 by 260. Draw what sits straight on the card in `var(--art-line)`, which turns light in dark mode. Without it, some cells are drawn |
 | `result` | A line for the home page, with the figure in `**bold**` |
 | `tint` | A fixed colour. Without it, the colour is random |
 

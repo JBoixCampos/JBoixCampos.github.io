@@ -17,7 +17,7 @@
 <circle cx="276" cy="164" r="12" fill="var(--art-ink)" class="a-pop" style="--i:7"/>
 <circle cx="276" cy="164" r="5" fill="var(--art-soft)"/>
 <g class="a-flame">
-<path d="M240 100C190 86 218 50 226 22 238 36 240 40 244 48 250 34 250 26 248 12 276 36 292 84 240 100z" fill="var(--art-ink)"/>
+<path d="M240 100C190 86 218 50 226 22 238 36 240 40 244 48 250 34 250 26 248 12 276 36 292 84 240 100z" fill="var(--art-line)"/>
 <path d="M241 96C216 86 230 66 238 54 254 70 264 86 241 96z" fill="var(--art-soft)"/>
 </g>
 </svg>
