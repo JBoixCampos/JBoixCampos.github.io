@@ -71,8 +71,11 @@ color-scheme: light dark;
 .moving::view-transition-new(*):only-child { animation: fade .3s reverse both; }
 @keyframes fade { to { opacity: 0; } }
 .moving::view-transition-group(active) { z-index: 1; }
+.moving .top { view-transition-name: top; }
+.moving::view-transition-group(top) { z-index: 2; border-radius: 0; }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+::selection { background: #f5794f; color: #111827; }
+html { scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
 body {
 margin: 0;
 background: var(--bg);
@@ -123,7 +126,11 @@ transition: background .2s, color .2s;
 .btn + .btn { background: none; color: var(--ink); }
 .btn + .btn:hover { background: var(--ink); color: var(--bg); }
 .more { display: inline-block; margin-top: 20px; padding-block: 9px; font-weight: 650; }
-.top { position: absolute; inset: 0 0 auto; z-index: 3; }
+.top { position: fixed; inset: 0 0 auto; z-index: 4; pointer-events: none; }
+.top a, .top button { pointer-events: auto; }
+.top::before, .top::after { content: ''; position: absolute; inset: 0 0 -32px; z-index: -1; opacity: 0; transition: opacity .25s; }
+.scrolled .top::before { opacity: 1; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.scrolled .top::after { opacity: 1; background: linear-gradient(color-mix(in srgb, var(--bg) 78%, transparent) 45%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); -webkit-mask-image: linear-gradient(#000 45%, transparent 85%); mask-image: linear-gradient(#000 45%, transparent 85%); }
 .top .wrap { display: flex; align-items: center; gap: clamp(2px, 2vw, 20px); height: 80px; }
 .home { margin-right: auto; padding-block: 10px; }
 .mark { width: 74px; height: auto; }
@@ -268,7 +275,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .filters button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
 .filters span { font-weight: 400; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
-.card { scroll-margin-block: 20px; }
+.card { scroll-margin-block: 0 20px; }
 .card summary { position: relative; display: flex; flex-direction: column; height: 100%; outline-offset: -6px; border-radius: var(--round); }
 .card .label { flex: 1; grid-template-rows: auto 1fr auto; padding: 16px 48px 20px 22px; font-size: 16px; }
 .card .label strong { font-size: 23px; }
@@ -305,7 +312,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .papers .authors p { margin: 0; }
 .talks { padding-top: 0; }
 .talks section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 40px; margin-top: 40px; border-top: 3px solid var(--ink); }
-.talks h3 { position: sticky; top: 20px; align-self: start; padding-top: 18px; font-size: clamp(40px, 5vw, 64px); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.04em; }
+.talks h3 { position: sticky; top: 84px; align-self: start; padding-top: 18px; font-size: clamp(40px, 5vw, 64px); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.04em; }
 .talks li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 6px 32px; padding-block: 20px; }
 .talks li + li { border-top: 1px solid var(--line); }
 .talks h4 { font-size: 19px; font-weight: 700; line-height: 1.3; }
@@ -317,7 +324,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .head .btn { margin-top: 28px; }
 .cv .wrap { display: grid; gap: clamp(56px, 7vw, 88px); }
 .cv .wrap > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 40px; }
-.cv h2 { position: sticky; top: 28px; align-self: start; font-size: clamp(27px, 2.7vw, 34px); line-height: 1.08; }
+.cv h2 { position: sticky; top: 104px; align-self: start; font-size: clamp(27px, 2.7vw, 34px); line-height: 1.08; }
 .cv h3 { text-wrap: balance; }
 .cv .sub { font-weight: 600; }
 .cv .date { color: var(--soft); }

@@ -60,6 +60,13 @@ function whenNear(element, run) {
   watch.observe(element);
 }
 
+/* The header is clear at the top of the page and blurs what passes under it. */
+function setUpHeader() {
+  const update = () => root.classList.toggle('scrolled', scrollY > 12);
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
 function setUpTheme() {
   $('theme').onclick = () => {
     root.dataset.theme = isDark() ? 'light' : 'dark';
@@ -146,6 +153,7 @@ function afterLoad(run) {
 }
 
 setUpTheme();
+setUpHeader();
 setUpFigures();
 setUpPosters();
 if (page === 'projects') setUpProjects();
