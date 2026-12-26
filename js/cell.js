@@ -421,21 +421,28 @@ export async function startCell(hero, stage) {
     if (!h.width || !s.width) return;
     // Cap the pixels shaded per frame to keep phones cool.
     scale = detail * Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.2e6 / (h.width * h.height)));
-    canvas.width = Math.round(h.width * scale);
-    canvas.height = Math.round(h.height * scale);
+    const wide = Math.round(h.width * scale);
+    const high = Math.round(h.height * scale);
+    if (canvas.width !== wide) canvas.width = wide;
+    if (canvas.height !== high) canvas.height = high;
     gl.viewport(0, 0, canvas.width, canvas.height);
     unit = Math.max(230, Math.min(660, Math.min(s.width, s.height) * 0.95)); // as in style.css
     org = [s.left - h.left + s.width / 2, s.top - h.top + s.height / 2];
     half = [s.width / 2 / unit, s.height / 2 / unit];
-    if (still.matches) draw();
+    draw();                 // a new size empties the canvas
   }
 
   spread();
   colours();
   resize();
-  feed(-half[0] * 0.8, half[1] * 0.35);
+  // The first frame is the same on every screen: it is the one in art/cell.webp,
+  // so nothing jumps when the canvas takes over from the image.
+  const room = half;
+  half = [0.53, 0.53];
+  feed(-0.42, 0.19);
   // Run ahead so that the first frame already shows a stretched cell.
   for (let i = 0; i < 70; i++) step(1 / 60);
+  half = room;
   draw();
 
   hero.classList.add('awake');

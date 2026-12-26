@@ -40,11 +40,13 @@ color-scheme: light dark;
 --art-soft: #f3ab90;
 --art-grey: #aab3c4;
 --art-hot: #e8512c;
+--cell: url('/art/cell.webp');
 --gutter: max(20px, 4vw);
 --round: 28px;
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='dark'] { color-scheme: dark; --cell: url('/art/cell-dark.webp'); }
 .c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
 .c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
 .c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
@@ -124,8 +126,7 @@ text-underline-offset: .4em;
 }
 #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
 .hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent) var(--peach); }
-.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: wake .5s; }
-@keyframes wake { from { opacity: 0; } }
+.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .wrap {
 position: relative;
 display: grid;
@@ -140,9 +141,9 @@ padding-block: 112px 28px;
 .say span + span { margin-top: .4em; }
 .now { max-width: 30em; margin-top: 20px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; margin: 40px -3vw 0 0; }
-.stage img { --unit: clamp(230px, 95cqmin, 660px); position: relative; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); height: auto; max-width: none; translate: -50% -50%; }
-.awake .stage img { visibility: hidden; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: 40px -3vw 0 0; }
+.stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
+.awake .stage::before { visibility: hidden; }
 .hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
 .lost h1 { font-size: min(13vw, 160px); }
 .lattice { position: relative; overflow: clip; }
@@ -177,11 +178,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .poster { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; }
 .poster:nth-child(-n + 2) { grid-column: span 3; }
 .art { display: block; overflow: hidden; background: var(--c); }
-.art svg { width: 100%; aspect-ratio: 320 / 250; transition: scale .6s cubic-bezier(.2, .8, .3, 1); }
-.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); aspect-ratio: 320 / 260; margin-inline: auto; }
-@media (hover: hover) {
-.poster:hover svg, .card summary:hover .art svg { scale: 1.05; }
-}
+.art svg { width: 100%; aspect-ratio: 320 / 260; }
+.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); margin-inline: auto; }
 .label { display: grid; align-content: start; gap: 5px; padding: 18px 26px 26px; line-height: 1.35; }
 .label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .art :is(g, rect, circle) { transform-box: fill-box; }
@@ -338,7 +336,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .shrink figure { grid-area: auto; }
 .posters { display: flex; width: auto; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; scrollbar-width: none; }
 .poster { flex: none; width: min(78vw, 340px); scroll-snap-align: start; }
-.poster:nth-child(-n + 2) svg { width: 100%; height: auto; aspect-ratio: 320 / 250; }
+.poster:nth-child(-n + 2) svg { width: 100%; height: auto; }
 .body { grid-template-columns: minmax(0, 1fr); }
 .papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
 .cv h2, .talks h3 { position: static; }
@@ -349,9 +347,9 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .lattice figcaption { left: var(--gutter); right: var(--gutter); }
 .cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
 .cards { gap: 14px; }
-.card summary { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
-.card .art svg { height: 100%; min-height: 128px; aspect-ratio: auto; }
-.card .label { padding: 16px 48px 16px 18px; }
+.card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
+.card .art { align-self: start; margin: 14px 0 14px 14px; border-radius: 16px; }
+.card .label { padding: 16px 44px 16px 16px; }
 .card .label span { font-size: 15px; }
 .card .date { margin-top: 2px; }
 .card .sign { right: 12px; bottom: auto; top: 18px; }
@@ -408,7 +406,7 @@ h3 { font-size: 11pt; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="home" href="/" aria-label="Javier Boix Campos, home"><svg class="mark" viewBox="2 4 198 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><g class="dots"><circle cx="167" cy="12" r="6"/><circle cx="182" cy="12" r="5"/><circle cx="195" cy="12" r="4"/></g></svg></a><nav aria-label="Main"><a href="/projects.html">Projects</a><a href="/research.html">Research</a><a href="/cv.html">CV</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <main id="main">
-<section class="hero lost" id="hero"><div class="wrap"><h1><span>Don’t</span> <span>panic</span></h1><div class="intro"><p class="say">This page is mostly harmless, and mostly absent. The cell got lost too.</p><div class="acts"><a class="btn" href="/">Take me home</a></div></div><div class="stage" id="stage"><img src="/art/cell.webp" alt="" width="560" height="560"></div></div></section>
+<section class="hero lost" id="hero"><div class="wrap"><h1><span>Don’t</span> <span>panic</span></h1><div class="intro"><p class="say">This page is mostly harmless, and mostly absent. The cell got lost too.</p><div class="acts"><a class="btn" href="/">Take me home</a></div></div><div class="stage" id="stage"></div></div></section>
 </main>
 <footer class="band foot"><div class="wrap"><h2>Let’s talk.</h2><p>Have a project, a question or an idea? My inbox is open.</p><a class="mail" href="mailto:javierboixcampos@gmail.com">javierboixcampos<wbr>@gmail.com</a><div class="ends"><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a><a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav><p>© 2026 Javier Boix Campos</p></div></div></footer>
 </body>

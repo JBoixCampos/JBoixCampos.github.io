@@ -13,6 +13,8 @@ import math
 import re
 import unicodedata
 
+# Apps remember this picture by its address: add ?v=2 if it changes.
+SHARE_IMAGE = '/og-image.jpg'
 ANALYTICS_ID = 'G-8LLYJS2P0W'
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
 ME = re.compile(r'Boix[- ]Campos J')
@@ -234,7 +236,7 @@ class Builder:
         else:
             text = esc(meta['description'])
             url = site['url'] + ('/' if name == 'index' else f'/{name}.html')
-            image = f"{site['url']}/og-image.png"
+            image = f"{site['url']}{SHARE_IMAGE}"
             alt = f"{site['name']}, ML engineer and biotechnologist"
             graph = {
                 'title': title, 'description': text, 'url': url,
@@ -278,7 +280,7 @@ class Builder:
             'name': site['name'],
             'jobTitle': 'ML Engineer',
             'url': site['url'],
-            'image': f"{site['url']}/og-image.png",
+            'image': f"{site['url']}{SHARE_IMAGE}",
             'email': f"mailto:{site['email']}",
             'worksFor': {
                 '@type': 'Organization',
@@ -356,11 +358,8 @@ class Builder:
 
     @staticmethod
     def stage():
-        """Return where the cell lives. The image shows until it wakes."""
-        return (
-            '<div class="stage" id="stage"><img src="/art/cell.webp" alt="" '
-            'width="560" height="560"></div>'
-        )
+        """Return where the cell lives. style.css gives its still image."""
+        return '<div class="stage" id="stage"></div>'
 
     # Pages
 

@@ -10,7 +10,7 @@
 <meta property="og:description" content="ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers.">
 <meta property="og:url" content="https://jboixcampos.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
+<meta property="og:image" content="https://jboixcampos.github.io/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
@@ -51,11 +51,13 @@ color-scheme: light dark;
 --art-soft: #f3ab90;
 --art-grey: #aab3c4;
 --art-hot: #e8512c;
+--cell: url('/art/cell.webp');
 --gutter: max(20px, 4vw);
 --round: 28px;
 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='dark'] { color-scheme: dark; --cell: url('/art/cell-dark.webp'); }
 .c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
 .c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
 .c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
@@ -135,8 +137,7 @@ text-underline-offset: .4em;
 }
 #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
 .hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent) var(--peach); }
-.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: wake .5s; }
-@keyframes wake { from { opacity: 0; } }
+.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .wrap {
 position: relative;
 display: grid;
@@ -151,9 +152,9 @@ padding-block: 112px 28px;
 .say span + span { margin-top: .4em; }
 .now { max-width: 30em; margin-top: 20px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; margin: 40px -3vw 0 0; }
-.stage img { --unit: clamp(230px, 95cqmin, 660px); position: relative; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); height: auto; max-width: none; translate: -50% -50%; }
-.awake .stage img { visibility: hidden; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: 40px -3vw 0 0; }
+.stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
+.awake .stage::before { visibility: hidden; }
 .hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
 .lost h1 { font-size: min(13vw, 160px); }
 .lattice { position: relative; overflow: clip; }
@@ -188,11 +189,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .poster { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; }
 .poster:nth-child(-n + 2) { grid-column: span 3; }
 .art { display: block; overflow: hidden; background: var(--c); }
-.art svg { width: 100%; aspect-ratio: 320 / 250; transition: scale .6s cubic-bezier(.2, .8, .3, 1); }
-.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); aspect-ratio: 320 / 260; margin-inline: auto; }
-@media (hover: hover) {
-.poster:hover svg, .card summary:hover .art svg { scale: 1.05; }
-}
+.art svg { width: 100%; aspect-ratio: 320 / 260; }
+.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); margin-inline: auto; }
 .label { display: grid; align-content: start; gap: 5px; padding: 18px 26px 26px; line-height: 1.35; }
 .label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
 .art :is(g, rect, circle) { transform-box: fill-box; }
@@ -349,7 +347,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .shrink figure { grid-area: auto; }
 .posters { display: flex; width: auto; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; scrollbar-width: none; }
 .poster { flex: none; width: min(78vw, 340px); scroll-snap-align: start; }
-.poster:nth-child(-n + 2) svg { width: 100%; height: auto; aspect-ratio: 320 / 250; }
+.poster:nth-child(-n + 2) svg { width: 100%; height: auto; }
 .body { grid-template-columns: minmax(0, 1fr); }
 .papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
 .cv h2, .talks h3 { position: static; }
@@ -360,9 +358,9 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .lattice figcaption { left: var(--gutter); right: var(--gutter); }
 .cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
 .cards { gap: 14px; }
-.card summary { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
-.card .art svg { height: 100%; min-height: 128px; aspect-ratio: auto; }
-.card .label { padding: 16px 48px 16px 18px; }
+.card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
+.card .art { align-self: start; margin: 14px 0 14px 14px; border-radius: 16px; }
+.card .label { padding: 16px 44px 16px 16px; }
 .card .label span { font-size: 15px; }
 .card .date { margin-top: 2px; }
 .card .sign { right: 12px; bottom: auto; top: 18px; }
@@ -415,13 +413,13 @@ h3 { font-size: 11pt; }
 <script type="module" src="/js/site.js"></script>
 <script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 <meta name="analytics" content="G-8LLYJS2P0W">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jboixcampos.github.io/#person", "name": "Javier Boix Campos", "jobTitle": "ML Engineer", "url": "https://jboixcampos.github.io", "image": "https://jboixcampos.github.io/og-image.png", "email": "mailto:javierboixcampos@gmail.com", "worksFor": {"@type": "Organization", "name": "Multiverse Computing", "url": "https://multiversecomputing.com"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València"}, "sameAs": ["https://www.linkedin.com/in/javier-boix-campos", "https://github.com/JBoixCampos", "https://bsky.app/profile/jboixcampos.bsky.social"]}, {"@type": "ScholarlyArticle", "headline": "Trade-off between branching and polarity controls decision-making during cell migration", "datePublished": "2026-01-02", "isPartOf": {"@type": "Periodical", "name": "Science Advances"}, "sameAs": "https://doi.org/10.1126/sciadv.ads2734", "url": "https://www.science.org/doi/10.1126/sciadv.ads2734", "author": {"@id": "https://jboixcampos.github.io/#person"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jboixcampos.github.io/#person", "name": "Javier Boix Campos", "jobTitle": "ML Engineer", "url": "https://jboixcampos.github.io", "image": "https://jboixcampos.github.io/og-image.jpg", "email": "mailto:javierboixcampos@gmail.com", "worksFor": {"@type": "Organization", "name": "Multiverse Computing", "url": "https://multiversecomputing.com"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València"}, "sameAs": ["https://www.linkedin.com/in/javier-boix-campos", "https://github.com/JBoixCampos", "https://bsky.app/profile/jboixcampos.bsky.social"]}, {"@type": "ScholarlyArticle", "headline": "Trade-off between branching and polarity controls decision-making during cell migration", "datePublished": "2026-01-02", "isPartOf": {"@type": "Periodical", "name": "Science Advances"}, "sameAs": "https://doi.org/10.1126/sciadv.ads2734", "url": "https://www.science.org/doi/10.1126/sciadv.ads2734", "author": {"@id": "https://jboixcampos.github.io/#person"}}]}</script>
 </head>
 <body data-page="index">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap"><a class="home" href="/" aria-label="Javier Boix Campos, home"><svg class="mark" viewBox="2 4 198 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><g class="dots"><circle cx="167" cy="12" r="6"/><circle cx="182" cy="12" r="5"/><circle cx="195" cy="12" r="4"/></g></svg></a><nav aria-label="Main"><a href="/projects.html">Projects</a><a href="/research.html">Research</a><a href="/cv.html">CV</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <main id="main">
-<section class="hero" id="hero"><div class="wrap"><h1><span>Javier</span> <span>Boix</span> <span>Campos</span></h1><div class="intro"><p class="say"><span>I studied biotechnology to understand how life works.</span> <span>I became an engineer to do something with it.</span></p><p class="now"><span>Today I lead ML projects at Multiverse Computing,</span> <span>and I also coordinate the Global Shapers hub in Valencia.</span></p><div class="acts"><a href="/projects.html" class="btn">See what I build</a><a href="/cv.html" class="btn">Read my CV</a></div></div><div class="stage" id="stage"><img src="/art/cell.webp" alt="" width="560" height="560"></div><p class="hint">Tap anywhere to feed the cell.</p></div></section>
+<section class="hero" id="hero"><div class="wrap"><h1><span>Javier</span> <span>Boix</span> <span>Campos</span></h1><div class="intro"><p class="say"><span>I studied biotechnology to understand how life works.</span> <span>I became an engineer to do something with it.</span></p><p class="now"><span>Today I lead ML projects at Multiverse Computing,</span> <span>and I also coordinate the Global Shapers hub in Valencia.</span></p><div class="acts"><a href="/projects.html" class="btn">See what I build</a><a href="/cv.html" class="btn">Read my CV</a></div></div><div class="stage" id="stage"></div><p class="hint">Tap anywhere to feed the cell.</p></div></section>
 <section class="band lattice"><div class="wrap"><div class="text"><h2>Understanding</h2><p>How does a cell choose its way? It stretches an arm into every branch until one wins.</p> <p>At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.</p> <p>It cut manual analysis by more than 95%.</p><article class="paper"><h3><a href="https://doi.org/10.1126/sciadv.ads2734" target="_blank" rel="noopener">Trade-off between branching and polarity controls decision-making during cell migration</a></h3><p>Liu J, <strong>Boix-Campos J</strong>, Ron JE, Kux JM, Oremek MEM, Rossi AG, Gov NS, Sáez PJ</p><p><em>Science Advances</em> 12(1), eads2734, 2026</p></article><a href="/research.html" class="more">All papers and talks<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><canvas id="lattice" role="img" aria-label="Illustration, not experimental data."></canvas><figcaption><strong>Tap to release a signal.</strong> Illustration, not experimental data.</figcaption></figure></div></section>
 <section class="band shrink"><div class="wrap"><div class="text"><h2>Doing</h2><p>At Multiverse Computing, I lead ML projects from proposal to production.</p> <p>In one, a vision model went from 258 MB to 8, a month ahead of schedule.</p><p class="also">Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.</p><a href="https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question" class="more" target="_blank" rel="noopener">Read the paper<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><p class="read"><b id="size">258</b> MB</p><canvas id="blocks" data-from="258" data-to="8" role="img" aria-label="258 hexagons shrink to 8"></canvas><input type="range" id="press" min="0" max="100" value="0" aria-label="Compression"><figcaption>One hexagon is one megabyte. Drag to compress it yourself.</figcaption></figure><dl><div><dt>the throughput</dt><dd>1.91×</dd></div><div><dt>less energy per inference</dt><dd>49%</dd></div><div><dt>SSIM, validated on 20,780 samples</dt><dd>0.97</dd></div></dl></div></section>
 <section class="band built"><div class="wrap text"><h2>Sharing</h2><p>Spot a fake, find a scholarship, take part in a talk.</p> <p>I designed and built these myself, and all you need is a phone.</p></div><div class="posters live"><a class="poster c-sand" href="/projects.html#tailored" style="--name:tailored"><span class="art c-sand"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
