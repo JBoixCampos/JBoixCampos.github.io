@@ -27,8 +27,8 @@ uniform vec2 body; uniform vec2 nuc;
 uniform vec2 mid[${LOBES}]; uniform vec2 tip[${LOBES}];
 uniform float grow[${LOBES}];
 uniform vec3 mito[${MITO}];
-uniform vec3 drop[${DROPS}];
-uniform vec3 meal; uniform float gulp;
+uniform vec4 drop[${DROPS}]; // x, y, age, strength of its rings
+uniform vec3 meal;
 uniform vec3 cEdge, cRim, cWet, cBase, cDeep, cLight, cNuc, cGlow, cMito, cShade, cFood;
 uniform float shade;
 
@@ -65,6 +65,12 @@ float shape(vec2 p) {
   }
   return d + noise(p * 7. + t * .3) * .014;
 }
+// Food seen through the gel, in a pale bubble. k goes from 1 to 0 as it melts.
+vec3 inside(vec3 c, vec3 pale, vec3 food, float r, float k, float aa) {
+  float bubble = .036 * (.35 + .65 * k);
+  c = mix(c, pale, smoothstep(aa, -aa, r - bubble) * .55 * smoothstep(0., .4, k));
+  return mix(c, food, smoothstep(aa, -aa, r - .02 * k) * smoothstep(0., .5, k) * .92);
+}
 vec4 over(vec4 under, vec3 c, float a) { return vec4(c * a, a) + under * (1. - a); }
 
 void main() {
@@ -79,7 +85,7 @@ void main() {
     for (int k = 0; k < 2; k++) {
       float w = fract(age * .4 + float(k) * .5);
       float on = step(float(k) * .5, age * .4);
-      col = over(col, cFood, on * smoothstep(aa * 2., 0., abs(r - .03 - w * .19)) * (1. - w) * (1. - w) * .5);
+      col = over(col, cFood, on * drop[i].w * smoothstep(aa * 2., 0., abs(r - .03 - w * .19)) * (1. - w) * (1. - w) * .5);
     }
     col = over(col, cFood, smoothstep(aa, -aa, r - .02 * min(1., age * 5.)));
   }
@@ -152,9 +158,12 @@ void main() {
         c = mix(c, mc, on * .92);
       }
 
-      // Swallowed food sinks towards the nucleus.
-      if (meal.z >= 0.)
-        c = mix(c, cFood, smoothstep(aa, -aa, length(p - meal.xy) - .02 * (1. - meal.z)) * (1. - meal.z));
+      // Food stays in sight all along: the cell flows over it, then melts it.
+      for (int i = 0; i < ${DROPS}; i++) {
+        if (drop[i].z >= 0.)
+          c = inside(c, cLight, cFood, length(p - drop[i].xy), min(1., drop[i].z * 5.), aa);
+      }
+      if (meal.z >= 0.) c = inside(c, cLight, cFood, length(p - meal.xy), 1. - meal.z, aa);
 
       c = mix(c, cDeep, smoothstep(.035, -.01, nd - .004) * .4);
       float na = smoothstep(aa, -aa, nd);
@@ -177,7 +186,6 @@ void main() {
       float wet = pow(max(dot(n, normalize(sun + vec3(0., 0., 1.))), 0.), 46.);
       c = mix(c, cWet, wet * .3 * smoothstep(0., .3, h) * (1. - h));
       c = mix(c, cRim, smoothstep(.011, .002, abs(d + .005)) * .7);
-      c += cLight * gulp * .22 * smoothstep(.05, .0, abs(far - (1. - gulp) * .42));
 
       float a = smoothstep(aa, -aa, d) * mix(.86, 1., smoothstep(.1, .6, h));
       col = over(col, clamp(c, 0., 1.), a);
@@ -243,7 +251,6 @@ export async function startCell(hero, stage) {
   let half = [1, 1];        // half size of the stage, units
   let scale = 1;
   let detail = 1;           // lowered when frames take too long
-  let gulp = 0;             // 1 just after eating, then fades
   let meal = null;          // the food being swallowed
   let time = 0;
   let idle = 1.2;           // seconds until the next self-made drop
@@ -265,15 +272,42 @@ export async function startCell(hero, stage) {
     for (let i = 0; i < LOBES; i++) lobes[i].a = -0.6 + ((i + 0.22 * Math.sin(i * 2.4)) / LOBES) * Math.PI * 2;
   }
 
+  /* Distance from a point to the nearest arm of the cell. */
+  function gap(x, y) {
+    return Math.min(...lobes.map((m) => {
+      const ax = m.tx - body.x;
+      const ay = m.ty - body.y;
+      const along = ((x - body.x) * ax + (y - body.y) * ay) / (ax * ax + ay * ay || 1);
+      const f = Math.max(0, Math.min(1, along));
+      return Math.hypot(x - body.x - ax * f, y - body.y - ay * f);
+    }));
+  }
+
+  /* The first drop starts to melt, from the place where it is. */
+  function swallow() {
+    const d = drops.shift();
+    meal = { dx: body.x - d.x, dy: body.y - d.y, age: 0 };
+  }
+
   function step(dt) {
     time += dt;
-    drops.forEach((d) => { d.age += dt; });
+    drops.forEach((d) => {
+      d.age += dt;
+      // Its rings die out as the first lobe reaches it.
+      const reached = Math.hypot(d.x - body.x, d.y - body.y) < 0.42;
+      d.rings = Math.max(0, Math.min(1, d.rings + (reached ? -dt : dt) / 0.4));
+    });
     const goal = drops[0] || look;
     if (!goal) {
       idle -= dt;
       if (idle <= 0) {
-        feed((Math.random() * 1.5 - 0.75) * half[0], (Math.random() * 1.5 - 0.75) * half[1]);
-        idle = 1.5;
+        const x = (Math.random() * 1.6 - 0.8) * half[0];
+        const y = (Math.random() * 1.6 - 0.8) * half[1];
+        // Never under the cell. If this spot is taken, the next frame tries another.
+        if (gap(x, y) > 0.24) {
+          feed(x, y);
+          idle = 1.5;
+        }
       }
     }
     const dx = goal ? goal.x - body.x : 0;
@@ -321,16 +355,15 @@ export async function startCell(hero, stage) {
     body.y = clamp(body.y + body.vy * dt, Math.max(0.02, half[1] - 0.26));
     nuc.x += (body.x - body.vx * 0.18 - nuc.x) * Math.min(1, dt * 5);
     nuc.y += (body.y - body.vy * 0.18 - nuc.y) * Math.min(1, dt * 5);
-    gulp = Math.max(0, gulp - dt / 1.3);
     if (meal) {
-      meal.age += dt / 1.1;
+      meal.age += dt / 1.8;
       if (meal.age >= 1) meal = null;
     }
-    if (drops[0] && dist < 0.17) {
-      meal = { dx: -dx, dy: -dy, age: 0 };
-      gulp = 1;
-      drops.shift();
-    } else if (drops[0] && goal.age > 14) drops.shift();
+    // A drop born in this very step has not been a goal yet.
+    if (goal && goal === drops[0]) {
+      if (dist < 0.21) swallow();
+      else if (goal.age > 14) drops.shift();
+    }
   }
 
   function feed(x, y) {
@@ -338,6 +371,7 @@ export async function startCell(hero, stage) {
       x: clamp(x, Math.max(0.02, half[0] - 0.12)),
       y: clamp(y, Math.max(0.02, half[1] - 0.12)),
       age: 0,
+      rings: 1,
     });
     if (drops.length > DROPS) drops.shift();
   }
@@ -353,7 +387,6 @@ export async function startCell(hero, stage) {
     gl.uniform2f(u('org'), org[0] * scale, org[1] * scale);
     gl.uniform1f(u('unit'), unit * scale);
     gl.uniform1f(u('t'), time);
-    gl.uniform1f(u('gulp'), gulp);
     const left = meal ? 1 - meal.age ** 2 * 0.6 : 0;
     gl.uniform3f(u('meal'), meal ? body.x - meal.dx * left : 0,
       meal ? body.y - meal.dy * left : 0, meal ? meal.age : -1);
@@ -389,9 +422,9 @@ export async function startCell(hero, stage) {
     const dr = [];
     for (let i = 0; i < DROPS; i++) {
       const d = drops[i];
-      dr.push(d ? d.x : 0, d ? d.y : 0, d ? d.age : -1);
+      dr.push(d ? d.x : 0, d ? d.y : 0, d ? d.age : -1, d ? d.rings : 0);
     }
-    gl.uniform3fv(u('drop'), dr);
+    gl.uniform4fv(u('drop'), dr);
     paint();
   }
 
@@ -443,6 +476,9 @@ export async function startCell(hero, stage) {
   // Run ahead so that the first frame already shows a stretched cell.
   for (let i = 0; i < 70; i++) step(1 / 60);
   half = room;
+  drops.length = 0;
+  meal = null;
+  idle = 0.5;
   draw();
 
   hero.classList.add('awake');
@@ -496,6 +532,7 @@ export async function startCell(hero, stage) {
   hero.addEventListener('click', (e) => {
     if (e.target.closest('a, button')) return;
     const h = hero.getBoundingClientRect();
+    if (drops[0] && gap(drops[0].x, drops[0].y) < 0.12) swallow();
     drops.length = 0;
     feed((e.clientX - h.left - org[0]) / unit, (e.clientY - h.top - org[1]) / unit);
     if (still.matches) draw();
