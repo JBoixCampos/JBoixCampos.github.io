@@ -406,7 +406,6 @@ class Builder:
             f"{email.replace('@', '<wbr>@')}</a>"
             f'<div class="ends"><nav aria-label="Elsewhere">{social}</nav>'
             f"<p>© {self.today.year} {esc(site['name'])}</p>"
-            f"<a href=\"/llms.txt\">{esc(site['machines'])}</a>"
             '<button type="button" id="cookie-settings" hidden>'
             f"{esc(site['cookies']['settings'])}</button>"
             '</div></div></footer>'
