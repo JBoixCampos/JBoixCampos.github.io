@@ -260,7 +260,12 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
 
 /* Footer: the same field as the hero, so the page closes as it opened */
-.foot { background: radial-gradient(70vmax 60vmax at 82% 100%, var(--glow), transparent) var(--peach); }
+.foot { position: relative; overflow: clip; background: radial-gradient(70vmax 60vmax at 82% 20%, var(--glow), transparent) var(--peach); }
+.foot .wrap { position: relative; }
+/* The rings lean towards the mouse, the inner ones further: js/site.js gives
+   --x and --y, from -1 to 1. */
+.contours { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: light-dark(#f2ab8d, #74371f); stroke-width: 2; -webkit-mask-image: radial-gradient(62% 100% at 82% 12%, #000 25%, #0000); mask-image: radial-gradient(62% 100% at 82% 12%, #000 25%, #0000); }
+.contours path { transform: translate(calc(var(--x, 0) * var(--lean) * 13px), calc(var(--y, 0) * var(--lean) * 13px)); transition: transform .9s cubic-bezier(.2, .8, .3, 1); }
 .foot p { margin-top: 12px; }
 .mail { display: block; margin-block: 40px 64px; font-size: clamp(18px, 5.9vw, 88px); font-weight: 800; font-stretch: 100%; line-height: 1.05; letter-spacing: -.04em; text-decoration-thickness: .05em; text-decoration-color: var(--accent); }
 .mail:hover { text-decoration-thickness: .1em; }
@@ -424,6 +429,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .body { grid-template-columns: minmax(0, 1fr); }
   .papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
   .cv h2, .talks h3 { position: static; }
+  .ends p { order: 1; flex-basis: 100%; }
   .head.research #lattice { display: none; }
 }
 @media (max-width: 600px) {
@@ -441,6 +447,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .body { padding: 20px 20px 24px; }
   .filters { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .filters button { flex: none; }
+  /* The rings stay in the corner, clear of the text. */
+  .contours { inset: 0 -76px auto auto; width: 600px; height: 233px; stroke-width: 3.6; -webkit-mask-image: radial-gradient(38% 72% at 82% 18%, #000 30%, #0000); mask-image: radial-gradient(38% 72% at 82% 18%, #000 30%, #0000); }
   .pair { gap: 24px; }
   .axis span:nth-child(even) { display: none; }
   .job summary { grid-template-columns: minmax(0, 1fr) 28px; gap: 4px 14px; }

@@ -205,6 +205,32 @@ def cluster(seed):
     return ''.join(cells)
 
 
+def contours(rings=9, points=36):
+    """Draw the lines of the footer: a cell as a map would show a hill."""
+    paths = []
+    for ring in range(rings):
+        bend = .45 + ring * .09     # outer rings wander more
+        dots = []
+        for i in range(points):
+            a = i / points * math.tau
+            r = (48 + ring * 50) * (1 + bend * (
+                .16 * math.sin(2 * a + 1.2) + .13 * math.sin(3 * a + 1.6)
+                + .07 * math.sin(5 * a + 2.5)))
+            dots.append((1170 + 1.25 * r * math.cos(a), 120 + r * math.sin(a)))
+        # Curves through the middle of every two points join without corners.
+        path = ''
+        for (x, y), (x2, y2) in zip(dots, dots[1:] + dots[:1]):
+            path += f'Q{x:.0f} {y:.0f} {(x + x2) / 2:.0f} {(y + y2) / 2:.0f}'
+        (x, y), (x2, y2) = dots[-1], dots[0]
+        start = f'M{(x + x2) / 2:.0f} {(y + y2) / 2:.0f}'
+        paths.append(
+            f'<path style="--lean:{rings - ring}" d="{start}{path}"/>')
+    return (
+        '<svg class="contours" viewBox="0 0 1440 560" aria-hidden="true" '
+        f'preserveAspectRatio="xMaxYMin slice">{"".join(paths)}</svg>'
+    )
+
+
 class Builder:
     """Holds the data and draws one page at a time."""
 
@@ -373,7 +399,7 @@ class Builder:
         social = each(
             site['social'], lambda s: link(s['url'], esc(s['label'])))
         return (
-            '<footer class="band foot"><div class="wrap">'
+            f'<footer class="band foot">{contours()}<div class="wrap">'
             f"<h2>{esc(site['contact']['title'])}</h2>"
             f"<p>{esc(site['contact']['body'])}</p>"
             f'<a class="mail" href="mailto:{email}">'

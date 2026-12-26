@@ -110,6 +110,21 @@ function setUpPosters() {
   document.querySelectorAll('.live .poster').forEach((p) => watch.observe(p));
 }
 
+/* The lines of the footer lean towards the mouse. */
+function setUpFooter() {
+  const foot = document.querySelector('.foot');
+  const lean = (x, y) => {
+    foot.style.setProperty('--x', x);
+    foot.style.setProperty('--y', y);
+  };
+  foot.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || calm.matches) return;
+    const box = foot.getBoundingClientRect();
+    lean((e.clientX - box.left) / box.width - 0.8, (e.clientY - box.top) / box.height - 0.2);
+  });
+  foot.addEventListener('pointerleave', () => lean(0, 0));
+}
+
 function setUpProjects() {
   const cards = [...document.querySelectorAll('.card')];
   const buttons = [...document.querySelectorAll('.filters button')];
@@ -165,5 +180,6 @@ setUpTheme();
 setUpHeader();
 setUpFigures();
 setUpPosters();
+setUpFooter();
 if (page === 'projects') setUpProjects();
 setUpConsent();
