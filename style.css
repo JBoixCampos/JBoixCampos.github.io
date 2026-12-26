@@ -159,7 +159,7 @@ a:hover > .arrow { translate: 4px 0; }
   position: relative;
   display: grid;
   grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 7fr);
-  min-height: min(100svh, 800px);
+  min-height: min(100svh, 710px);
   padding-block: 112px 28px;
 }
 .hero h1 { grid-area: 1 / 1 / 2 / 3; font-size: min(9.1vw, 122px); white-space: nowrap; }
@@ -169,9 +169,9 @@ a:hover > .arrow { translate: 4px 0; }
 .say { font-size: clamp(20px, 2vw, 28px); font-weight: 650; line-height: 1.22; letter-spacing: -.015em; }
 .say span, .now span, .role span { display: block; text-wrap: balance; }
 .say span + span { margin-top: .4em; }
-.now { max-width: 30em; margin-top: 20px; }
-.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: -24px -5vw -88px 1vw; }
+.now { max-width: 30em; margin-top: 24px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: -44px -5vw -104px 1vw; }
 .stage::before { --unit: clamp(230px, 95cqmin, 720px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
 .awake .stage::before { visibility: hidden; }
 .hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
@@ -407,7 +407,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
-  .hero .wrap { grid-template: auto auto minmax(300px, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, 940px); padding-block: 92px 18px; }
+  .hero .wrap { grid-template: auto auto minmax(272px, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, 940px); padding-block: 92px 18px; }
   .hero h1 { grid-area: 1 / 1; font-size: clamp(50px, 16.5vw, 120px); white-space: normal; }
   .hero h1 span { display: block; }
   .hero .intro { grid-area: 2 / 1; align-self: start; margin-top: 12px; }
@@ -416,7 +416,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .now { margin-top: 14px; text-wrap: pretty; }
   .now span { display: inline; }
   .acts { margin-top: 20px; }
-  .stage { grid-area: 3 / 1; margin: 0 -8px; }
+  .stage { grid-area: 3 / 1; margin: -28px -8px 0; }
   .hint { grid-area: 4 / 1; justify-self: center; }
   .hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent) var(--peach); }
   .lattice { padding-bottom: 0; }
