@@ -30,6 +30,7 @@ color-scheme: light dark;
 --peach: light-dark(#ffd3bf, #3a170c);
 --glow: light-dark(#ffeae0, #5c2613);
 --slate: light-dark(#d2ddf0, #1c263f);
+--shine: light-dark(#e9effa, #2b3a60);
 --line: light-dark(#d8dae2, #3a3945);
 --ink: light-dark(#111827, #f6f0ec);
 --soft: light-dark(#4a5164, #c2bcc0);
@@ -170,7 +171,7 @@ padding-block: 112px 28px;
 #lattice { width: 100%; height: 100%; cursor: crosshair; }
 figcaption { font-size: 14px; }
 .lattice figcaption { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
-.shrink { background: var(--slate); }
+.shrink { background: radial-gradient(70vmax 60vmax at 80% 45%, var(--shine), transparent) var(--slate); }
 .shrink .wrap { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
 .shrink figure { grid-area: 1 / 2 / 3 / 3; }
 .also { color: var(--soft); font-size: 16px; }
@@ -231,7 +232,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @keyframes needle { from { transform: rotate(-38deg); } to { transform: rotate(46deg); } }
 @keyframes flame { from { transform: scale(1.04, .94); } to { transform: scale(.96, 1.06); } }
 @keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-.foot { background: var(--peach); }
+.foot { background: radial-gradient(70vmax 60vmax at 82% 100%, var(--glow), transparent) var(--peach); }
 .foot p { margin-top: 12px; }
 .mail { display: block; margin-block: 40px 64px; font-size: clamp(18px, 5.9vw, 88px); font-weight: 800; font-stretch: 100%; line-height: 1.05; letter-spacing: -.04em; text-decoration-thickness: .05em; text-decoration-color: var(--accent); }
 .mail:hover { text-decoration-thickness: .1em; }
@@ -265,7 +266,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .head .wrap { position: relative; z-index: 1; }
 .head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
 .head + .band { padding-top: clamp(32px, 4vw, 56px); }
-.head.projects { background: var(--slate); }
+.head.projects { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--shine), transparent) var(--slate); }
+.cv-head { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--glow), transparent) var(--peach); }
 .head.research { --channel: var(--glow); --raise: var(--peach); }
 .head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px); }
 .head.research .wrap { pointer-events: none; }
