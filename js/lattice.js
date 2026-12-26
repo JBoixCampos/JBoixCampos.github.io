@@ -294,7 +294,7 @@ export function startLattice(canvas) {
     draw();
   });
   canvas.addEventListener('click', (e) => {
-    if (still.matches) return;
+    if (still.matches || paused) return;
     const box = canvas.getBoundingClientRect();
     release(e.clientX - box.left, e.clientY - box.top);
   });
@@ -302,5 +302,16 @@ export function startLattice(canvas) {
     tones();
     draw();
   });
-  loop(canvas, (dt) => { step(dt); draw(); });
+  let paused = false;
+  const button = canvas.parentElement.querySelector('.motion');
+  button.hidden = still.matches;
+  button.onclick = () => {
+    paused = !paused;
+    button.setAttribute('aria-pressed', paused);
+  };
+  loop(canvas, (dt) => {
+    if (paused) return;
+    step(dt);
+    draw();
+  });
 }

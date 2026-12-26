@@ -56,7 +56,7 @@ THEME_ICON = (
     '<path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'
 )
 MOTION = (
-    '<button type="button" class="motion" aria-label="Pause the animations" '
+    '<button type="button" class="motion" aria-label="Pause the animation" '
     'aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" '
     'height="20" fill="currentColor" aria-hidden="true">'
     '<path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/>'
@@ -477,8 +477,7 @@ class Builder:
             f"<p class=\"say\">{lines(hero['statement'], 'span')}</p>"
             f"<p class=\"now\">{lines(hero['now'], 'span')}</p>"
             f'<div class="acts">{actions}</div></div>'
-            f"{self.stage()}<div class=\"hint\">"
-            f"<p>{esc(hero['hint'])}</p>{MOTION}</div>"
+            f"{self.stage()}<p class=\"hint\">{esc(hero['hint'])}</p>"
             '</div></section>'
         )
 
@@ -655,8 +654,7 @@ class Builder:
             f"<h1>{lines(meta['heading'].split(' '), 'span')}</h1>"
             f"<div class=\"intro\"><p class=\"say\">{esc(meta['lead'])}</p>"
             '<div class="acts"><a class="btn" href="/">Take me home</a>'
-            f'</div></div>{self.stage()}<div class="hint">{MOTION}</div>'
-            '</div></section>'
+            f'</div></div>{self.stage()}</div></section>'
         )
 
     # CV
@@ -685,11 +683,6 @@ class Builder:
         def share(length):
             return f'{length / total * 100:.2f}%'
 
-        def note(item):
-            if not item.get('note'):
-                return ''
-            return f"<small>{esc(item['note'])}</small>"
-
         def job(item):
             start = self.year_of(item['startDate'])
             end = self.year_of(item['endDate'], end=True)
@@ -700,8 +693,7 @@ class Builder:
                 f'style="--from:{share(start - first)};'
                 f'--long:{share(end - start)}"></span>'
                 f"<span class=\"what\"><strong>{esc(item['position'])}"
-                f"</strong><span>{esc(item['company'])}</span>"
-                f'{note(item)}</span>'
+                f"</strong><span>{esc(item['company'])}</span></span>"
                 f'<span class="date">{when(item)}<span class="place">'
                 f"{esc(item['location'])}</span></span>{SIGN}</summary>"
                 f'<ul>{points}</ul></details>'
@@ -807,9 +799,8 @@ class Builder:
         def job(item):
             points = each(item['pdf'], lambda n: (
                 f"<li>{esc(item['highlights'][n - 1])}</li>"))
-            note = f"<p>{esc(item['note'])}</p>" if item.get('note') else ''
             return entry(item['position'], item, item['company'],
-                         f'{note}<ul>{points}</ul>')
+                         f'<ul>{points}</ul>')
 
         def degree(item):
             return entry(item['studyType'], item, body=(

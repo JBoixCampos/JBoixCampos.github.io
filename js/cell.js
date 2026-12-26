@@ -9,7 +9,7 @@
  * `stage`, and replaces the still image there once its first frame is ready.
  * Without WebGL2 the image stays. With reduced motion one frame is drawn.
  */
-import { isDark, onMotion, onTheme, still } from './canvas.js';
+import { isDark, onTheme, still } from './canvas.js';
 
 const LOBES = 5;
 const MITO = 10;
@@ -506,7 +506,6 @@ export async function startCell(hero, stage) {
     if (visible) run();
   });
   viewWatch.observe(hero);
-  onMotion(run);
   onTheme(() => {
     colours();
     draw();

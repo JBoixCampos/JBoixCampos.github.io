@@ -158,14 +158,12 @@ padding-block: 112px 28px;
 .stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: 40px -3vw 0 0; }
 .stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
 .awake .stage::before { visibility: hidden; }
-.hint { grid-area: 3 / 2; justify-self: end; display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; font-size: 15px; }
+.hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
 .motion { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); }
 .motion[hidden], .motion .play, .motion[aria-pressed='true'] .pause { display: none; }
 .motion[aria-pressed='true'] .play { display: block; }
 .motion:hover { background: var(--ink); color: var(--bg); }
 :is(.lattice figure, .head) .motion { position: absolute; right: 20px; bottom: 20px; }
-[data-motion='off'] :is(.hint p, .lattice figcaption strong) { display: none; }
-[data-motion='off'] :is(.hero, #lattice) { cursor: auto; }
 .lost h1 { font-size: min(13vw, 160px); }
 .lattice { position: relative; overflow: clip; }
 .lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -209,7 +207,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .result b { font-size: 1.35em; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
 .art :is(g, rect, circle) { transform-box: fill-box; }
 .art svg [class] { animation-play-state: paused; }
-.playing .art svg [class] { animation-play-state: running; }
+:is(.playing, summary:hover, summary:focus-visible, [open] > summary) .art svg [class] { animation-play-state: running; }
 .a-bar { transform-origin: 50% 100%; animation: bar 3.6s ease-in-out calc(var(--i) * -.7s - 1.8s) infinite alternate; }
 .a-bob { animation: bob 4s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
 .a-pop { transform-origin: 50% 50%; animation: pop 4s ease-in-out calc(var(--i) * .22s) infinite; }
@@ -348,7 +346,6 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .job[open] .track, .job summary:hover .track { background: var(--accent); }
 .job summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 24px; padding-block: 22px 20px; }
 .what { display: grid; gap: 4px; }
-.what small { max-width: 40em; font-size: 15px; color: var(--soft); }
 .what strong { font-size: clamp(20px, 2vw, 25px); font-weight: 750; font-stretch: 110%; line-height: 1.15; letter-spacing: -.02em; }
 .job .date { text-align: right; line-height: 1.45; }
 .place { display: block; }
@@ -423,7 +420,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 }
 @media (prefers-reduced-motion: reduce) {
 *, *::before, *::after { animation: none !important; transition: none !important; }
-.hint p, .lattice figcaption strong { display: none; }
+.hint, .lattice figcaption strong { display: none; }
 .hero, #lattice { cursor: auto; }
 }
 @page { size: A4; margin: 9mm 13mm; }
@@ -465,7 +462,7 @@ h3 { font-size: 11pt; }
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="veil"><i></i><i></i><i></i><i></i></div><div class="wrap"><a class="home" href="/" aria-label="Javier Boix Campos, home"><svg class="mark" viewBox="2 4 198 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><g class="dots"><circle cx="167" cy="12" r="6"/><circle cx="182" cy="12" r="5"/><circle cx="195" cy="12" r="4"/></g></svg></a><nav aria-label="Main"><a href="/projects.html">Projects</a><a href="/research.html">Research</a><a href="/cv.html">CV</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
 <main id="main">
-<section class="hero lost" id="hero"><div class="wrap"><h1><span>Don’t</span> <span>panic</span></h1><div class="intro"><p class="say">This page is mostly harmless, and mostly absent. The cell got lost too.</p><div class="acts"><a class="btn" href="/">Take me home</a></div></div><div class="stage" id="stage"></div><div class="hint"><button type="button" class="motion" aria-label="Pause the animations" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path class="pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play" d="M7 3.5v17L20 12z"/></svg></button></div></div></section>
+<section class="hero lost" id="hero"><div class="wrap"><h1><span>Don’t</span> <span>panic</span></h1><div class="intro"><p class="say">This page is mostly harmless, and mostly absent. The cell got lost too.</p><div class="acts"><a class="btn" href="/">Take me home</a></div></div><div class="stage" id="stage"></div></div></section>
 </main>
 <footer class="band foot"><div class="wrap"><h2>Let’s talk.</h2><p>Have a project, a question or an idea? My inbox is open.</p><a class="mail" href="mailto:javierboixcampos@gmail.com">javierboixcampos<wbr>@gmail.com</a><div class="ends"><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a><a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav><p>© 2026 Javier Boix Campos</p><button type="button" id="cookie-settings" hidden>Cookies</button></div></div></footer>
 <aside id="cookies" data-analytics="G-8LLYJS2P0W" aria-label="Cookies" hidden><div class="mini" aria-hidden="true"><i class="cell"></i><i class="cookie"></i></div><p><strong>This cell runs on cookies.</strong> May it have one? It’s from <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google Analytics</a>, and it tells me which pages people visit.<span class="past" data-yes="Last time, you fed it." data-no="Last time, you said no."></span></p><div class="choice"><button type="button">Feed it</button><button type="button">No cookies</button></div></aside>

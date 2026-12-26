@@ -173,15 +173,13 @@ a:hover > .arrow { translate: 4px 0; }
 .stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: 40px -3vw 0 0; }
 .stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
 .awake .stage::before { visibility: hidden; }
-.hint { grid-area: 3 / 2; justify-self: end; display: flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 12px; font-size: 15px; }
-/* Stops everything that moves by itself. */
+.hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
+/* Pauses the figure it sits on. */
 .motion { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); }
 .motion[hidden], .motion .play, .motion[aria-pressed='true'] .pause { display: none; }
 .motion[aria-pressed='true'] .play { display: block; }
 .motion:hover { background: var(--ink); color: var(--bg); }
 :is(.lattice figure, .head) .motion { position: absolute; right: 20px; bottom: 20px; }
-[data-motion='off'] :is(.hint p, .lattice figcaption strong) { display: none; }
-[data-motion='off'] :is(.hero, #lattice) { cursor: auto; }
 .lost h1 { font-size: min(13vw, 160px); }
 
 /* Research on the home page: the pattern fills half of the screen. */
@@ -233,11 +231,10 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .result { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--art-ink); }
 .result b { font-size: 1.35em; font-weight: 800; font-stretch: 112%; letter-spacing: -.03em; }
 
-/* Pictures move for four seconds, then rest: js/site.js adds and removes
-   .playing. Those that jump take four seconds too, so they stop at rest. */
+/* The pictures hold still until .playing or a hover sets them going. */
 .art :is(g, rect, circle) { transform-box: fill-box; }
 .art svg [class] { animation-play-state: paused; }
-.playing .art svg [class] { animation-play-state: running; }
+:is(.playing, summary:hover, summary:focus-visible, [open] > summary) .art svg [class] { animation-play-state: running; }
 .a-bar { transform-origin: 50% 100%; animation: bar 3.6s ease-in-out calc(var(--i) * -.7s - 1.8s) infinite alternate; }
 .a-bob { animation: bob 4s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
 .a-pop { transform-origin: 50% 50%; animation: pop 4s ease-in-out calc(var(--i) * .22s) infinite; }
@@ -389,7 +386,6 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .job[open] .track, .job summary:hover .track { background: var(--accent); }
 .job summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 24px; padding-block: 22px 20px; }
 .what { display: grid; gap: 4px; }
-.what small { max-width: 40em; font-size: 15px; color: var(--soft); }
 .what strong { font-size: clamp(20px, 2vw, 25px); font-weight: 750; font-stretch: 110%; line-height: 1.15; letter-spacing: -.02em; }
 .job .date { text-align: right; line-height: 1.45; }
 .place { display: block; }
@@ -465,7 +461,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hint p, .lattice figcaption strong { display: none; }
+  .hint, .lattice figcaption strong { display: none; }
   .hero, #lattice { cursor: auto; }
 }
 @page { size: A4; margin: 9mm 13mm; }

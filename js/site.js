@@ -1,9 +1,9 @@
 /*
  * The pages are complete without this file. It adds the theme button, the
- * project filters, the pause buttons, the cookie question and the living figures,
+ * project filters, the cookie question and the living figures,
  * and it loads each figure only when it is about to be seen.
  */
-import { isDark, root, still } from './canvas.js';
+import { isDark, root } from './canvas.js';
 import { setUpConsent } from './consent.js';
 
 const $ = (id) => document.getElementById(id);
@@ -102,41 +102,12 @@ function setUpFigures() {
   if ($('stage')) afterLoad(() => idle(wake));
 }
 
-/* The buttons that pause everything. The choice lasts for the visit. */
-function setUpMotion() {
-  const buttons = document.querySelectorAll('.motion');
-  const show = () => buttons.forEach((b) => b.setAttribute('aria-pressed', root.dataset.motion === 'off'));
-  try {
-    if (sessionStorage.getItem('motion') === 'off') root.dataset.motion = 'off';
-  } catch { /* private mode */ }
-  buttons.forEach((b) => {
-    b.hidden = calm.matches;
-    b.onclick = () => {
-      root.dataset.motion = root.dataset.motion === 'off' ? 'on' : 'off';
-      try { sessionStorage.setItem('motion', root.dataset.motion); } catch { /* private mode */ }
-      show();
-    };
-  });
-  show();
-}
-
-/* Moves a picture for four seconds, the time after which all of them rest. */
-function play(poster) {
-  if (still.matches || poster.classList.contains('playing')) return;
-  poster.classList.add('playing');
-  setTimeout(() => poster.classList.remove('playing'), 4000);
-}
-
-/* Pictures play when they come into view, and again under the mouse. */
+/* Posters only move while they are on screen. */
 function setUpPosters() {
   const watch = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) play(e.target); });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('.live .poster').forEach((p) => watch.observe(p));
-  document.querySelectorAll('.poster, .card').forEach((p) => {
-    p.addEventListener('pointerenter', () => play(p));
-    p.addEventListener('focusin', () => play(p));
+    entries.forEach((e) => e.target.classList.toggle('playing', e.isIntersecting));
   });
+  document.querySelectorAll('.live .poster').forEach((p) => watch.observe(p));
 }
 
 function setUpProjects() {
@@ -192,7 +163,6 @@ function afterLoad(run) {
 
 setUpTheme();
 setUpHeader();
-setUpMotion();
 setUpFigures();
 setUpPosters();
 if (page === 'projects') setUpProjects();
