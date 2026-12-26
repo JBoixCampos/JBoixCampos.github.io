@@ -100,7 +100,7 @@
     "subtitle": "Machine learning in production, at Multiverse Computing",
     "body": [
       "At Multiverse Computing, I lead ML projects from proposal to production.",
-      "In one, a vision model went from 258 MB to 8, a month ahead of schedule. It made the company blog, and it now helps sell the technology."
+      "In one, a vision model went from 258 MB to 8, a month ahead of schedule. The result was so striking that the company featured it on its blog, and it now helps sell the technology."
     ],
     "also": "Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.",
     "from": 258,

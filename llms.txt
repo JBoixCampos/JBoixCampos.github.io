@@ -22,7 +22,7 @@ This is the whole content of https://jboixcampos.github.io as plain text, for AI
 I studied biotechnology to understand how life works. I became an engineer to do something with it. Today I lead ML projects at Multiverse Computing, and I also coordinate the Global Shapers hub in Valencia.
 
 1. **Understanding.** How does a cell choose its way? It stretches an arm into every branch until one wins. At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images. It cut manual analysis by more than 95%. https://doi.org/10.1126/sciadv.ads2734
-2. **Doing.** At Multiverse Computing, I lead ML projects from proposal to production. In one, a vision model went from 258 MB to 8, a month ahead of schedule. It made the company blog, and it now helps sell the technology. 1.91× the throughput; 49% less energy per inference; 0.97 image similarity on 20,780 samples (SSIM, 1 is identical). Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
+2. **Doing.** At Multiverse Computing, I lead ML projects from proposal to production. In one, a vision model went from 258 MB to 8, a month ahead of schedule. The result was so striking that the company featured it on its blog, and it now helps sell the technology. 1.91× the throughput; 49% less energy per inference; 0.97 image similarity on 20,780 samples (SSIM, 1 is identical). Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents. https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question
 3. **Sharing.** Some things are too useful to keep to yourself: how to spot a fake, where to find a scholarship, how to get a whole room talking. So I turn them into tools that anyone can open. Featured: TAIlored, Quorum, AIwareness, Camí, Corrillo.
 
 ---
@@ -169,7 +169,7 @@ An interactive web app about how hard it has become to tell AI-generated content
 ### Camí · University admission programmes and scholarships for Palestinian students
 **Status:** Active (2026–)
 **Category:** Global Shapers (Global Shapers Valencia and Ramallah)
-**URL:** https://cami-g.vercel.app
+**URL:** https://cami-gs.vercel.app
 Part of Bridging Futures, a Ramallah Hub initiative that supports Palestinian students and recent graduates with training, mentoring and access to opportunities.
 
 Camí is its shared directory of university admission programmes and scholarships worldwide: what each one covers, who can apply, which documents it asks for and its deadlines, with a link to the official source. Built in Valencia, where the team also reviews every submission before it goes live. Shapers from any hub can add programmes. Camí means path in Valencian.
