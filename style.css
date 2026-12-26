@@ -56,7 +56,7 @@
   --round: 28px;
   /* Coloured areas melt into the page instead of ending at a line. Two layers
      make the start of the fade as soft as its end. */
-  --melt: clamp(90px, 13vw, 190px);
+  --melt: clamp(36px, 4.5vw, 64px);
   --melt-top: linear-gradient(var(--bg), transparent) top / 100% var(--melt) no-repeat, linear-gradient(var(--bg), transparent) top / 100% calc(var(--melt) * .55) no-repeat;
   --melt-bottom: linear-gradient(transparent, var(--bg)) bottom / 100% var(--melt) no-repeat, linear-gradient(transparent, var(--bg)) bottom / 100% calc(var(--melt) * .55) no-repeat;
 }
@@ -196,7 +196,9 @@ a:hover > .arrow { translate: 4px 0; }
 .lattice { position: relative; overflow: clip; }
 .lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .lattice .text { padding-right: 32px; }
-.paper { margin-top: 32px; padding: 24px 28px 26px; border-radius: var(--round); background: var(--peach); }
+.paper { margin-top: 32px; padding: 24px 28px 26px; border-radius: var(--round); }
+/* The main paper stays peach in both themes. */
+.paper, .papers article:first-of-type { --ink: var(--art-ink); --accent: var(--art-hot); background: var(--card-peach); color: var(--ink); }
 .paper h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 .paper p { margin-top: 10px; font-size: 15px; }
 .lattice figure { position: absolute; inset: 0 0 0 52%; }
@@ -321,13 +323,13 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .head::after, .foot::after, .lattice figure::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
 .head::after { background: var(--melt-bottom); }
 .foot::after { background: var(--melt-top); }
-.lattice figure::after { background: var(--melt-top), var(--melt-bottom), linear-gradient(90deg, var(--bg), transparent) left / 90px 100% no-repeat; }
+.lattice figure::after { background: var(--melt-top), var(--melt-bottom), linear-gradient(90deg, var(--bg), transparent) left / var(--melt) 100% no-repeat; }
 .head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
 .head + .band { padding-top: clamp(32px, 4vw, 56px); }
 .head.projects { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
 .cv-head { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .head.research { --channel: var(--glow); --raise: var(--peach); }
-.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px), linear-gradient(90deg, transparent, #000 140px); mask-composite: intersect; }
+.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px), linear-gradient(90deg, transparent, #000 64px); mask-composite: intersect; }
 .head.research .wrap { pointer-events: none; }
 
 /* Projects */
@@ -364,8 +366,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 }
 
 /* Research */
-.papers article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 40px; margin-top: 32px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--round); background: var(--peach); }
-.papers article + article { margin-top: 20px; background: var(--slate); }
+.papers article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 40px; margin-top: 32px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--round); background: var(--slate); }
+.papers article + article { margin-top: 20px; }
 .papers h3 { font-size: clamp(25px, 3.1vw, 42px); font-weight: 750; font-stretch: 106%; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
 .papers h3 a { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
 .papers article p { margin-top: 16px; font-size: 16px; overflow-wrap: anywhere; }
@@ -456,7 +458,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .top nav a { font-size: 15px; }
   .mark { width: 62px; }
   .lattice figcaption { left: var(--gutter); right: var(--gutter); padding-inline: 0; background: none; }
-  .lattice figure { --melt-bottom: linear-gradient(transparent, var(--bg) 60%) bottom / 100% 150px no-repeat; }
+  .lattice figure { --melt-bottom: linear-gradient(transparent, var(--bg) 50%) bottom / 100% 110px no-repeat; }
   .cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
   .cards { gap: 14px; }
   .card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
