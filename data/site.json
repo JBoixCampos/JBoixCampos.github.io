@@ -100,7 +100,7 @@
     "subtitle": "Machine learning in production, at Multiverse Computing",
     "body": [
       "At Multiverse Computing, I lead ML projects from proposal to production.",
-      "In one, a vision model went from 258 MB to 8, a month ahead of schedule."
+      "In one, a vision model went from 258 MB to 8, a month ahead of schedule. It made the company blog, and it now helps sell the technology."
     ],
     "also": "Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.",
     "from": 258,
@@ -122,16 +122,16 @@
       }
     ],
     "link": {
-      "label": "Read the article",
+      "label": "Read the blog post",
       "url": "https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question"
     }
   },
   "projects": {
     "title": "Sharing",
-    "subtitle": "Free tools anyone can use",
+    "subtitle": "Free tools, made to be used",
     "body": [
-      "Spot a fake, find a scholarship, take part in a talk.",
-      "I designed and built these myself, and a phone is all it takes to join in."
+      "Some things are too useful to keep to yourself: how to spot a fake, where to find a scholarship, how to get a whole room talking.",
+      "So I turn them into tools that anyone can open."
     ],
     "featured": [
       "TAIlored",
