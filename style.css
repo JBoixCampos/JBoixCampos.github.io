@@ -26,6 +26,7 @@
   color-scheme: light dark;
   --bg: light-dark(#ffffff, #0d1220);
   --peach: light-dark(#ffd3bf, #1a2139);
+  --paper: light-dark(#ffd3bf, #3a170c);
   --glow: light-dark(#fff3ec, #653353);
   --ember: light-dark(#ffb596, #0b101d);
   --slate: light-dark(#d2ddf0, #17223d);
@@ -56,7 +57,7 @@
   --round: 28px;
   /* Coloured areas melt into the page instead of ending at a line. Two layers
      make the start of the fade as soft as its end. */
-  --melt: clamp(36px, 4.5vw, 64px);
+  --melt: clamp(67px, 54.6px + 3.2vw, 100px);
   --melt-top: linear-gradient(var(--bg), transparent) top / 100% var(--melt) no-repeat, linear-gradient(var(--bg), transparent) top / 100% calc(var(--melt) * .55) no-repeat;
   --melt-bottom: linear-gradient(transparent, var(--bg)) bottom / 100% var(--melt) no-repeat, linear-gradient(transparent, var(--bg)) bottom / 100% calc(var(--melt) * .55) no-repeat;
 }
@@ -197,8 +198,8 @@ a:hover > .arrow { translate: 4px 0; }
 .lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .lattice .text { padding-right: 32px; }
 .paper { margin-top: 32px; padding: 24px 28px 26px; border-radius: var(--round); }
-/* The main paper stays peach in both themes. */
-.paper, .papers article:first-of-type { --ink: var(--art-ink); --accent: var(--art-hot); background: var(--card-peach); color: var(--ink); }
+/* The main paper is orange in both themes. */
+.paper, .papers article:first-of-type { background: var(--paper); }
 .paper h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 .paper p { margin-top: 10px; font-size: 15px; }
 .lattice figure { position: absolute; inset: 0 0 0 52%; }
