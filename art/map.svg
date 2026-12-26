@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<rect x="0" y="0" width="320" height="260" rx="0" fill="#ffffff" opacity=".35"/>
+<path d="M-10 196Q90 150 160 186T330 150" stroke="var(--art-soft)" stroke-width="30" fill="none"/>
+<path d="M60 -10V270M176 -10L196 270M268 -10V270M-10 70H330M-10 132H330M-10 238H330" stroke="#ffffff" stroke-width="10" fill="none"/>
+<g class="a-drop" style="--i:0">
+<g transform="translate(92 92)">
+<path d="M0 34C-34 2-26-32 0-32S34 2 0 34z" fill="var(--art-ink)"/>
+<path d="M-13-5L0-17 13-5V9H-13z" fill="#ffffff"/>
+</g>
+</g>
+<g class="a-drop" style="--i:1">
+<g transform="translate(222 62)">
+<path d="M0 34C-34 2-26-32 0-32S34 2 0 34z" fill="var(--art-hot)"/>
+<path d="M-13-5L0-17 13-5V9H-13z" fill="#ffffff"/>
+</g>
+</g>
+<g class="a-drop" style="--i:2">
+<g transform="translate(140 172)">
+<path d="M0 34C-34 2-26-32 0-32S34 2 0 34z" fill="var(--art-hot)"/>
+<path d="M-13-5L0-17 13-5V9H-13z" fill="#ffffff"/>
+</g>
+</g>
+<g class="a-drop" style="--i:3">
+<g transform="translate(250 196)">
+<path d="M0 34C-34 2-26-32 0-32S34 2 0 34z" fill="var(--art-ink)"/>
+<path d="M-13-5L0-17 13-5V9H-13z" fill="#ffffff"/>
+</g>
+</g>
+</svg>

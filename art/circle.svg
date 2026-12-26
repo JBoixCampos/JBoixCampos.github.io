@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<circle cx="160" cy="130" r="92" fill="none" stroke="#ffffff" stroke-width="12"/>
+<circle cx="160" cy="130" r="92" fill="none" stroke="var(--art-ink)" stroke-width="12" stroke-linecap="round" pathLength="100" class="a-ring" transform="rotate(-90 160 130)"/>
+<g class="a-pop" style="--i:0">
+<g transform="translate(160 38)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:1">
+<g transform="translate(231.92 72.63)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-soft)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:2">
+<g transform="translate(249.69 150.47)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-grey)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:3">
+<g transform="translate(199.91 212.88)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:4">
+<g transform="translate(120.08 212.88)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-soft)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:5">
+<g transform="translate(70.30 150.47)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-grey)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:6">
+<g transform="translate(88.07 72.63)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<rect x="134" y="104" width="52" height="52" rx="8" fill="#ffffff"/>
+<rect x="140" y="110" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="166" y="110" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="140" y="136" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="168" y="138" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+<rect x="175" y="145" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+<rect x="161" y="145" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+</svg>

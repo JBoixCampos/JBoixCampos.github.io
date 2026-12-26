@@ -1,50 +1,419 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build.py. Edit data/, not this. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Apply a saved theme before first paint to avoid a flash.
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
-    } catch (e) { /* private mode */ }
-  </script>
-  <title>Research · Javier Boix Campos</title>
-  <meta name="description" content="Publications, conference presentations and talks by Javier Boix Campos.">
-  <meta property="og:title" content="Research · Javier Boix Campos">
-  <meta property="og:description" content="Publications, conference presentations and talks by Javier Boix Campos.">
-  <meta property="og:url" content="https://jboixcampos.github.io/research.html">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
-  <meta property="og:site_name" content="Javier Boix Campos">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://jboixcampos.github.io/research.html">
-  <link rel="llms-txt" href="/llms.txt">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="preload" href="/data/site.json" as="fetch" crossorigin>
-  <link rel="preload" href="/data/publications.json" as="fetch" crossorigin>
-  <script src="/site.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Javier Boix Campos</title>
+<meta name="description" content="Publications, conference presentations and talks by Javier Boix Campos.">
+<meta property="og:title" content="Research · Javier Boix Campos">
+<meta property="og:description" content="Publications, conference presentations and talks by Javier Boix Campos.">
+<meta property="og:url" content="https://jboixcampos.github.io/research.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
+<meta property="og:site_name" content="Javier Boix Campos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jboixcampos.github.io/research.html">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="/fonts/jbc-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+font-family: 'JBC Sans';
+src: url('/fonts/jbc-sans.woff2') format('woff2');
+font-weight: 400 900;
+font-stretch: 100% 125%;
+font-display: swap;
+}
+@font-face {
+font-family: 'JBC Fallback';
+src: local('Arial'), local('Liberation Sans');
+size-adjust: 104%;
+ascent-override: 105%;
+descent-override: 31%;
+line-gap-override: 0%;
+}
+:root {
+color-scheme: light dark;
+--bg: light-dark(#ffffff, #14131a);
+--peach: light-dark(#ffd3bf, #3a170c);
+--glow: light-dark(#ffeae0, #5c2613);
+--slate: light-dark(#d2ddf0, #1c263f);
+--line: light-dark(#d8dae2, #3a3945);
+--ink: light-dark(#111827, #f6f0ec);
+--soft: light-dark(#4a5164, #c2bcc0);
+--accent: light-dark(#e8512c, #f5794f);
+--channel: light-dark(#e9ecf4, #25242f);
+--raise: var(--bg);
+--hot: #ec5a33;
+--art-ink: #111827;
+--art-soft: #f3ab90;
+--art-grey: #aab3c4;
+--art-hot: #e8512c;
+--gutter: max(20px, 4vw);
+--round: 28px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+.c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
+.c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
+.c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font: 17px/1.55 'JBC Sans', 'JBC Fallback', sans-serif;
+overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 {
+font-weight: 800;
+font-stretch: 118%;
+line-height: 1.02;
+letter-spacing: -.03em;
+text-wrap: balance;
+}
+h1 { font-size: clamp(46px, 8vw, 112px); line-height: .92; letter-spacing: -.04em; }
+h2 { font-size: clamp(36px, 5vw, 64px); }
+h3 { font-size: 20px; line-height: 1.25; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+canvas, svg, img { display: block; }
+.wrap { width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.band { padding-block: clamp(64px, 8vw, 120px); }
+.text > p { max-width: 34em; margin-top: 18px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 12px; }
+.arrow { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .45em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .25s; }
+a:hover > .arrow { translate: 4px 0; }
+.btn {
+display: inline-block;
+padding: 11px 24px;
+border: 2px solid var(--ink);
+border-radius: 28px;
+background: var(--ink);
+color: var(--bg);
+font-weight: 650;
+text-decoration: none;
+transition: background .2s, color .2s;
+}
+.btn:hover { background: none; color: var(--ink); }
+.btn + .btn { background: none; color: var(--ink); }
+.btn + .btn:hover { background: var(--ink); color: var(--bg); }
+.more { display: inline-block; margin-top: 20px; padding-block: 9px; font-weight: 650; }
+.top { position: absolute; inset: 0 0 auto; z-index: 3; }
+.top .wrap { display: flex; align-items: center; gap: clamp(2px, 2vw, 20px); height: 80px; }
+.home { margin-right: auto; padding-block: 10px; }
+.mark { width: 74px; height: auto; }
+.dots { fill: var(--accent); }
+.top nav { display: flex; }
+.top nav a { padding: 11px clamp(8px, 1.4vw, 16px); font-size: 16px; font-weight: 650; text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] {
+text-decoration: underline;
+text-decoration-color: var(--accent);
+text-decoration-thickness: 3px;
+text-underline-offset: .4em;
+}
+#theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
+.hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent) var(--peach); }
+.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: wake .5s; }
+@keyframes wake { from { opacity: 0; } }
+.hero .wrap {
+position: relative;
+display: grid;
+grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 7fr);
+min-height: min(100svh, 920px);
+padding-block: 112px 28px;
+}
+.hero h1 { grid-area: 1 / 1 / 2 / 3; font-size: min(9.1vw, 122px); white-space: nowrap; }
+.hero .intro { grid-area: 2 / 1; align-self: end; }
+.say { max-width: 19em; font-size: clamp(21px, 2.1vw, 29px); font-weight: 700; line-height: 1.22; letter-spacing: -.015em; }
+.say span, .now span, .role span { display: block; text-wrap: balance; }
+.say span + span { margin-top: .4em; }
+.now { max-width: 30em; margin-top: 20px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; margin: 40px -3vw 0 0; }
+.stage img { --unit: clamp(230px, 95cqmin, 660px); position: relative; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); height: auto; max-width: none; translate: -50% -50%; }
+.awake .stage img { visibility: hidden; }
+.hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
+.lost h1 { font-size: min(13vw, 160px); }
+.lattice { position: relative; overflow: clip; }
+.lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lattice .text { padding-right: 32px; }
+.paper { margin-top: 32px; padding: 24px 28px 26px; border-radius: var(--round); background: var(--peach); }
+.paper h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.paper p { margin-top: 10px; font-size: 15px; }
+.lattice figure { position: absolute; inset: 0 0 0 52%; }
+#lattice { width: 100%; height: 100%; cursor: crosshair; }
+figcaption { font-size: 14px; }
+.lattice figcaption { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
+.shrink { background: var(--slate); }
+.shrink .wrap { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
+.shrink figure { grid-area: 1 / 2 / 3 / 3; }
+.also { color: var(--soft); font-size: 16px; }
+.read { margin-bottom: 26px; font-size: 32px; font-weight: 700; line-height: 1; }
+.read b { font-size: clamp(96px, 15vw, 210px); font-weight: 900; font-stretch: 125%; line-height: .74; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+#blocks { width: 100%; height: clamp(230px, 30vw, 370px); color: var(--ink); outline: 0 solid var(--accent); }
+.shrink figcaption { color: var(--soft); }
+.shrink dl { align-self: end; }
+.shrink dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; padding-block: 12px; border-top: 1px solid var(--ink); font-size: 17px; }
+.shrink dt { grid-column: 2; }
+.shrink dd { grid-area: 1 / 1; font-size: 34px; font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -.03em; }
+input[type='range'] { appearance: none; width: 100%; height: 48px; margin: 10px 0 0; background: none; cursor: grab; touch-action: pan-y; --track: linear-gradient(90deg, var(--accent) calc(var(--k, 0) * 100%), var(--bg) 0); }
+input[type='range']::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--track); }
+input[type='range']::-moz-range-track { height: 10px; border-radius: 5px; background: var(--track); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; margin-top: -13px; border: 6px solid var(--bg); border-radius: 50%; background: var(--accent); }
+input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px solid var(--bg); border-radius: 50%; background: var(--accent); }
+.posters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; width: min(1240px, 100% - 2 * var(--gutter)); margin: 44px auto 0; }
+.poster, .card { overflow: hidden; border-radius: var(--round); background: var(--c); color: var(--art-ink); view-transition-name: var(--name); }
+.poster { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; }
+.poster:nth-child(-n + 2) { grid-column: span 3; }
+.art { display: block; overflow: hidden; background: var(--c); }
+.art svg { width: 100%; aspect-ratio: 320 / 250; transition: scale .6s cubic-bezier(.2, .8, .3, 1); }
+.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); aspect-ratio: 320 / 260; margin-inline: auto; }
+.poster:hover svg, .card summary:hover .art svg { scale: 1.05; }
+.label { display: grid; align-content: start; gap: 5px; padding: 18px 26px 26px; line-height: 1.35; }
+.label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.art :is(g, rect, circle) { transform-box: fill-box; }
+.art [class] { animation-play-state: paused; }
+:is(.playing, summary:hover, summary:focus-visible, [open] > summary) .art [class] { animation-play-state: running; }
+.a-bar { transform-origin: 50% 100%; animation: bar 3.6s ease-in-out calc(var(--i) * -.7s - 1.8s) infinite alternate; }
+.a-bob { animation: bob 4s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
+.a-pop { transform-origin: 50% 50%; animation: pop 3.2s ease-in-out calc(var(--i) * .22s) infinite; }
+.a-wiggle { transform-origin: 50% 100%; animation: wiggle 1.6s ease-in-out infinite alternate; }
+.a-stamp { transform-origin: 50% 50%; animation: stamp 4s cubic-bezier(.3, 1.4, .5, 1) -1s infinite; }
+.a-drop { animation: drop 4s ease-in-out calc(var(--i) * .25s) infinite; }
+.art .a-ring { transform-box: view-box; animation: ring 6s ease-in-out -4s infinite alternate; }
+.a-route { animation: ring 5s ease-in-out -4s infinite alternate; }
+.a-ring, .a-route { stroke-dasharray: 100 200; }
+.a-grow { transform-origin: 0 50%; animation: grow 3.4s ease-in-out calc(var(--i) * -.8s - 2s) infinite alternate; }
+.a-scan { animation: scan 3.6s ease-in-out -1.8s infinite alternate; }
+.art .a-needle { transform-box: view-box; transform-origin: 160px 190px; animation: needle 5s ease-in-out -3s infinite alternate; }
+.a-flame { transform-origin: 50% 100%; animation: flame .9s ease-in-out infinite alternate; }
+.art :is(.a-walk, .a-curve) { transform-box: view-box; transform-origin: 0 0; offset-rotate: 0deg; animation: walk 6s ease-in-out -3.6s infinite alternate; }
+.a-walk { offset-path: path('M34 262C60 214 150 236 150 204S84 180 128 158 196 150 206 126'); offset-distance: 60%; }
+.a-curve { offset-path: path('M94 142C118 142 120 100 144 104S176 148 226 96'); offset-distance: 60%; }
+@keyframes bar { from { transform: scaleY(.45); } }
+@keyframes grow { from { transform: scaleX(.55); } }
+@keyframes scan { from { transform: translateY(-66px); } to { transform: translateY(66px); } }
+@keyframes bob { from { transform: translateY(6px); } to { transform: translateY(-5px); } }
+@keyframes pop { 0%, 30%, 100% { transform: none; } 12% { transform: scale(1.22); } }
+@keyframes wiggle { from { transform: rotate(-3deg); } to { transform: rotate(9deg); } }
+@keyframes stamp { 0% { transform: scale(1.7); opacity: 0; } 10%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes drop { 0%, 24%, 100% { transform: none; } 12% { transform: translateY(-14px); } }
+@keyframes ring { from { stroke-dashoffset: 82; } to { stroke-dashoffset: 0; } }
+@keyframes needle { from { transform: rotate(-38deg); } to { transform: rotate(46deg); } }
+@keyframes flame { from { transform: scale(1.04, .94); } to { transform: scale(.96, 1.06); } }
+@keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.foot { background: var(--hot); color: #111827; }
+.foot p { margin-top: 12px; }
+.mail { display: block; margin-block: 40px 64px; font-size: clamp(18px, 5.9vw, 88px); font-weight: 800; font-stretch: 100%; line-height: 1.05; letter-spacing: -.04em; text-decoration-thickness: .05em; }
+.mail:hover { text-decoration-thickness: .1em; }
+.ends { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; }
+.ends nav { display: flex; gap: 28px; font-weight: 650; }
+.ends a { padding-block: 10px; }
+.ends p { margin: 0; }
+.head { position: relative; overflow: clip; padding-block: clamp(132px, 14vw, 196px) clamp(36px, 4vw, 56px); background: var(--peach); }
+.head .wrap { position: relative; z-index: 1; }
+.head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
+.head + .band { padding-top: clamp(32px, 4vw, 56px); }
+.head.projects { background: var(--slate); }
+.head.research { --channel: var(--glow); --raise: var(--peach); }
+.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px); }
+.head.research .wrap { pointer-events: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filters button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 24px; background: none; font-size: 16px; font-weight: 650; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.filters span { font-weight: 400; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
+.card { scroll-margin-block: 20px; }
+.card summary { position: relative; display: flex; flex-direction: column; height: 100%; outline-offset: -6px; border-radius: var(--round); }
+.card .label { flex: 1; grid-template-rows: auto 1fr auto; padding: 16px 48px 20px 22px; font-size: 16px; }
+.card:not([open]) .label strong { font-size: 23px; }
+.date { font-size: 15px; }
+.card .date { margin-top: 10px; }
+.sign { position: relative; width: 28px; height: 20px; }
+.sign::before, .sign::after { content: ''; position: absolute; left: 4px; top: 8px; width: 20px; height: 3px; border-radius: 2px; background: currentColor; transition: rotate .3s; }
+.sign::after { rotate: 90deg; }
+[open] > summary .sign::after { rotate: 0deg; }
+.card .sign { position: absolute; right: 16px; bottom: 22px; }
+.card[open] { grid-column: 1 / -1; }
+.card[open] summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: auto; }
+.card[open] .label { align-content: center; grid-template-rows: none; padding: 28px 72px 28px 40px; }
+.card[open] .label strong { font-size: clamp(30px, 4.4vw, 56px); }
+.card[open] .label span { font-size: 19px; }
+.body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px 64px; padding: 36px 40px 40px; }
+.body p + p { margin-top: 14px; }
+.body .btn { --ink: var(--art-ink); --bg: #fff; margin-top: 24px; overflow-wrap: anywhere; }
+.body dt { font-weight: 750; }
+.body dd { margin-bottom: 14px; }
+.papers article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 40px; margin-top: 32px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--round); background: var(--peach); }
+.papers article + article { margin-top: 20px; background: var(--slate); }
+.papers h3 { font-size: clamp(25px, 3.1vw, 42px); font-weight: 750; font-stretch: 106%; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.papers h3 a { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.papers article p { margin-top: 16px; font-size: 16px; overflow-wrap: anywhere; }
+.papers .where { display: grid; align-content: start; gap: 4px; margin: 0; }
+.where em { font-size: 21px; font-style: normal; font-weight: 750; line-height: 1.2; }
+.authors { margin-top: 16px; font-size: 16px; }
+.authors summary span { font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.authors[open] summary { display: none; }
+.papers .authors p { margin: 0; }
+.talks { padding-top: 0; }
+.talks section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 40px; margin-top: 40px; border-top: 3px solid var(--ink); }
+.talks h3 { position: sticky; top: 20px; align-self: start; padding-top: 18px; font-size: clamp(40px, 5vw, 64px); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.04em; }
+.talks li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 6px 32px; padding-block: 20px; }
+.talks li + li { border-top: 1px solid var(--line); }
+.talks h4 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.talks li p { margin-top: 4px; font-size: 16px; color: var(--soft); }
+.talks li p strong { color: var(--ink); }
+.talks .at { margin-top: 2px; }
+.at strong { display: block; font-weight: 600; line-height: 1.4; }
+.reach { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.head .btn { margin-top: 28px; }
+.cv .wrap { display: grid; gap: clamp(56px, 7vw, 88px); }
+.cv .wrap > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 40px; }
+.cv h2 { position: sticky; top: 28px; align-self: start; font-size: clamp(27px, 2.7vw, 34px); line-height: 1.08; }
+.cv h3 { text-wrap: balance; }
+.cv .sub { font-weight: 600; }
+.cv .date { color: var(--soft); }
+.cv article p:last-child:not([class]) { margin-top: 8px; }
+.lead p + p { margin-top: 14px; }
+.lead p:first-child { font-size: clamp(24px, 2.8vw, 36px); font-weight: 750; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.axis { position: relative; height: 34px; font-size: 14px; color: var(--soft); }
+.axis span { position: absolute; }
+.axis span::after { content: ''; position: absolute; left: 0; top: 25px; width: 1px; height: 8px; background: var(--soft); }
+.job { position: relative; border-top: 1px solid var(--line); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.track { position: absolute; top: -5px; left: var(--from); width: var(--long); min-width: 9px; height: 9px; border-radius: 5px; background: var(--ink); transition: background .3s; }
+.job[open] .track, .job summary:hover .track { background: var(--accent); }
+.job summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 24px; padding-block: 22px 20px; }
+.what { display: grid; gap: 4px; }
+.what strong { font-size: clamp(20px, 2vw, 25px); font-weight: 750; font-stretch: 110%; line-height: 1.15; letter-spacing: -.02em; }
+.job .date { text-align: right; line-height: 1.45; }
+.place { display: block; }
+.job ul { max-width: 44em; padding: 0 0 28px 1.1em; list-style: disc; }
+.job li + li { margin-top: 8px; }
+.job li::marker { color: var(--accent); }
+.degrees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.degrees article { padding: 28px 30px 32px; border-radius: var(--round); background: var(--slate); }
+.degrees article:first-child { background: var(--peach); }
+.degrees .date { color: inherit; }
+.score { margin-bottom: 20px; font-size: clamp(44px, 5vw, 64px); font-weight: 850; font-stretch: 120%; line-height: 1; letter-spacing: -.05em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.pair .more { grid-column: 1 / -1; justify-self: start; margin-top: 0; }
+.languages .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sheet { display: none; }
+@media (max-width: 1020px) {
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+.hero .wrap { grid-template: auto auto minmax(300px, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, 940px); padding-block: 92px 18px; }
+.hero h1 { grid-area: 1 / 1; font-size: clamp(50px, 16.5vw, 120px); white-space: normal; }
+.hero h1 span { display: block; }
+.hero .intro { grid-area: 2 / 1; align-self: start; margin-top: 20px; }
+.now { margin-top: 14px; text-wrap: pretty; }
+.now span { display: inline; }
+.acts { margin-top: 20px; }
+.stage { grid-area: 3 / 1; margin: 0 -8px; }
+.hint { grid-area: 4 / 1; justify-self: center; }
+.hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent) var(--peach); }
+.lattice { padding-bottom: 0; }
+.lattice .wrap, .shrink .wrap { grid-template: none / minmax(0, 1fr); }
+.lattice .text { padding: 0; }
+.lattice figure { position: relative; inset: auto; height: 400px; margin: 28px calc(50% - 50vw) 0; }
+.shrink figure { grid-area: auto; }
+.posters { display: flex; width: auto; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; scrollbar-width: none; }
+.poster { flex: none; width: min(78vw, 340px); scroll-snap-align: start; }
+.poster:nth-child(-n + 2) svg { width: 100%; height: auto; aspect-ratio: 320 / 250; }
+.body { grid-template-columns: minmax(0, 1fr); }
+.papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
+.cv h2, .talks h3 { position: static; }
+}
+@media (max-width: 600px) {
+.top nav a { font-size: 15px; }
+.mark { width: 62px; }
+.lattice figcaption { left: var(--gutter); right: var(--gutter); }
+.cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
+.cards { gap: 14px; }
+.card:not([open]) summary { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+.card:not([open]) .art svg { height: 100%; min-height: 128px; aspect-ratio: auto; }
+.card:not([open]) .label { padding: 16px 48px 16px 18px; }
+.card:not([open]) .label span { font-size: 15px; }
+.card:not([open]) .date { margin-top: 2px; }
+.card:not([open]) .sign { right: 12px; bottom: auto; top: 18px; }
+.card[open] summary { grid-template-columns: minmax(0, 1fr); }
+.card[open] .label { padding: 24px 60px 0 24px; }
+.card[open] .label span { font-size: 17px; }
+.card[open] .sign { bottom: 4px; right: 20px; }
+.body { padding: 24px; }
+.filters { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.filters button { flex: none; }
+.head.research #lattice { display: none; }
+.pair { gap: 24px; }
+.axis span:nth-child(even) { display: none; }
+.job summary { grid-template-columns: minmax(0, 1fr) 28px; gap: 4px 14px; }
+.job .date { grid-area: 2 / 1; text-align: left; }
+.job .sign { grid-area: 1 / 2 / 3 / 3; }
+.place { display: inline; }
+.place::before { content: ' · '; }
+.languages .pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@page { size: A4; margin: 9mm 13mm; }
+@media print {
+:root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
+.top, .foot, .btn, .filters, .skip, .head #lattice { display: none !important; }
+body { font-size: 10pt; line-height: 1.4; }
+.wrap { width: 100%; }
+.band, .head { padding-block: 0 14pt; background: none; }
+.head h1 { font-size: 26pt; }
+.head p { font-size: 11pt; margin-top: 4pt; }
+h3 { font-size: 11pt; }
+.card[open] summary { grid-template-columns: 40mm 1fr; }
+.card { break-inside: avoid; }
+[data-page='cv'] main > :not(.sheet) { display: none; }
+.sheet { display: block; font-size: 8.6pt; line-height: 1.36; }
+.sheet a { text-decoration: none; }
+.sheet header { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: 6pt; }
+.sheet header h1 { grid-row: 1 / 3; font-size: 22pt; line-height: 1.04; letter-spacing: -.022em; }
+.sheet header p { text-align: right; }
+.sheet section { display: grid; grid-template-columns: 25mm 1fr; gap: 0 4mm; margin-top: 6pt; padding-top: 5pt; border-top: .6pt solid var(--ink); }
+.sheet h2 { font-size: 9.4pt; line-height: 1.2; letter-spacing: -.01em; }
+.sheet h3 { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.8pt; font-weight: 500; }
+.sheet h3 time { flex: none; font-size: 8.6pt; font-weight: 400; color: var(--soft); }
+.sheet article { break-inside: avoid; }
+.sheet article:has(ul) + article { margin-top: 4pt; }
+.sheet li { position: relative; padding-left: 9pt; }
+.sheet li::before { content: '•'; position: absolute; left: 0; color: #c23c1a; }
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="llms-txt" href="/llms.txt">
+<script type="module" src="/js/site.js"></script>
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
 </head>
 <body data-page="research">
-  <!-- site.js draws the page from data/*.json. This text shows without it. -->
-  <div id="app">
-    <main>
-      <h1>Javier Boix Campos</h1>
-      <p>I studied biotechnology to understand how life works. I became an engineer to do
-        something with it.</p>
-      <p>Today I lead ML projects at Multiverse Computing, and I also
-        coordinate the Global Shapers hub in Valencia.</p>
-      <p><a href="/projects.html">Projects</a> <a href="/research.html">Research</a>
-        <a href="/cv.html">CV</a> <a href="/llms.txt">Everything as plain text</a></p>
-    </main>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="home" href="/" aria-label="Javier Boix Campos, home"><svg class="mark" viewBox="2 4 198 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><g class="dots"><circle cx="167" cy="12" r="6"/><circle cx="182" cy="12" r="5"/><circle cx="195" cy="12" r="4"/></g></svg></a><nav aria-label="Main"><a href="/projects.html">Projects</a><a href="/research.html" aria-current="page">Research</a><a href="/cv.html">CV</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="band head research"><div class="wrap"><h1>Research</h1><p>How cells move and decide, read with deep learning.</p></div><canvas id="lattice" aria-hidden="true"></canvas></section>
+<section class="band papers"><div class="wrap"><h2>Journal papers</h2><article><p class="where"><em>Science Advances</em><span>2026 Jan 2</span></p><div><h3><a href="https://doi.org/10.1126/sciadv.ads2734" target="_blank" rel="noopener">Trade-off between branching and polarity controls decision-making during cell migration</a></h3><p>Liu J, <strong>Boix-Campos J</strong>, Ron JE, Kux JM, Oremek MEM, Rossi AG, Gov NS, Sáez PJ</p><p><em>Science Advances</em> 12(1), eads2734. <a href="https://doi.org/10.1126/sciadv.ads2734" target="_blank" rel="noopener">doi:10.1126/sciadv.ads2734</a></p></div></article><article><p class="where"><em>JACC: Basic to Translational Science</em><span>2026 Jan 15</span></p><div><h3><a href="https://doi.org/10.1016/j.jacbts.2025.101452" target="_blank" rel="noopener">Activating PRKG1 Variant Enhances Smooth Muscle Cell Deformability To Cause Aortopathy</a></h3><details class="authors"><summary>Jost ME, Schweizer M, Henning P … <strong>Boix-Campos J</strong> … and others <span>Show all 39</span></summary><p>Jost ME, Schweizer M, Henning P, Gorzelanny C, Lehners M, Ellinger B, <strong>Boix-Campos J</strong>, Kux JM, Singh S, Fachinger A, Martinez Pomier K, VanSchouwen B, Billing AM, Biedenweg D, Schweizer M, Siegel S, Reimer R, Brandt M, Priesmeier L, Fuchs U, Pflaumenbaum J, Nikolaev VO, Newbury-Ecob R, Wilsdon A, Rybczynski M, Gehle P, Zelarayán LC, Stafforst T, Feil R, Rinschen MM, Pless O, Eaton P, Sáez PJ, Otto O, Melacini G, Demal TJ, Eschenhagen T, Herberg FW, Cuello F</p></details><p><em>JACC: Basic to Translational Science</em> 11(2), 101452. <a href="https://doi.org/10.1016/j.jacbts.2025.101452" target="_blank" rel="noopener">doi:10.1016/j.jacbts.2025.101452</a></p></div></article></div></section>
+<section class="band talks"><div class="wrap"><h2>Conferences and talks</h2><section><h3>2026</h3><ul><li><div><h4><a href="https://lnkd.in/p/eWbyDYpR" target="_blank" rel="noopener">The new era of intelligence</a></h4><p><strong>Boix-Campos J</strong></p></div><p class="at"><strong>Akademia programme, Fundación Innovación Bankinter (invited talk)</strong>November</p></li></ul></section><section><h3>2025</h3><ul><li><div><h4>Lysosomal and calcium signaling regulation of leukocyte shape and migration</h4><p>López-López T, <strong>Boix-Campos J</strong>, Kabilka A, Sáez PJ</p></div><p class="at"><strong>EMBO Workshop – From molecules to organisms: An integrative view of cell biology</strong>Radstadt, Austria, March 16–21</p></li><li><div><h4>ER stress disrupts membrane and mitochondria dynamics during cell migration</h4><p>Adler MR, <strong>Boix-Campos J</strong>, Kux JM, Sáez PJ</p></div><p class="at"><strong>EMBO Workshop – From molecules to organisms: An integrative view of cell biology</strong>Radstadt, Austria, March 16–21</p></li><li><div><h4>ATP-Induced Lysosomal Calcium Signaling Regulates Dendritic Cell Shape and Migration</h4><p>López-López T, Kabilka A, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>International Calcium Conference 2025</strong>Hamburg, Germany</p></li><li><div><h4>Mitochondrial dynamics control cancer cell migration</h4><p>Dutta S, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>Annual Congress of the European Association for Cancer Research (EACR 2025)</strong></p></li><li><div><h4>MADAM: Metastasis-Associated Dynamics of Actin Movement</h4><p>Dutta S, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>SFB1348 Meeting 2025</strong>Münster, Germany</p></li></ul></section><section><h3>2024</h3><ul><li><div><h4>Danger signal-specific regulation of leukocyte shape and migration</h4><p>López-López T, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>2nd European Purine Meeting</strong>Ferrara, Italy, September 4–6</p></li><li><div><h4>Decision making during cell migration</h4><p>Kux JM, Palii S, <strong>Boix-Campos J</strong>, Gov NS, Sáez PJ</p></div><p class="at"><strong>90th Harden Conference: European Cytoskeletal Forum – BSCB/Biochemical Society Cell Migration Meeting</strong>Birmingham, United Kingdom, April 15–18</p></li><li><div><h4>ER stress disrupts cytoskeleton and organelle dynamics during cell migration</h4><p>Adler MR, <strong>Boix-Campos J</strong>, Kux JM, Sáez PJ</p></div><p class="at"><strong>90th Harden Conference: European Cytoskeletal Forum – BSCB/Biochemical Society Cell Migration Meeting</strong>Birmingham, United Kingdom, April 15–18</p></li></ul></section><section><h3>2023</h3><ul><li><div><h4>ER stress disrupts actin and organelle dynamics during cell migration</h4><p>Adler MR, López-López T, Kux JM, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>4th Endoplasmic Reticulum International Symposium</strong>Paris, France, October 4–6</p></li><li><div><h4>New Methods for Image Analysis</h4><p><strong>Boix-Campos J</strong></p></div><p class="at"><strong>Kick-off Meeting Voltare Project HFSP (RGP0032/2022)</strong>Hamburg, Germany, September 13–15</p></li><li><div><h4>ER stress disruption of mitochondrial dynamics during cell migration</h4><p>Adler MR, <strong>Boix-Campos J</strong>, Kux JM, Sáez PJ</p></div><p class="at"><strong>Kick-off Meeting Voltare Project HFSP (RGP0032/2022)</strong>Hamburg, Germany, September 13–15</p></li><li><div><h4>Differential danger signals modulation of cellular shape and motility in leukocytes</h4><p>López-López T, <strong>Boix-Campos J</strong>, Sáez PJ</p></div><p class="at"><strong>EMBL Conference</strong>September</p></li></ul></section></div></section>
+</main>
+<footer class="band foot"><div class="wrap"><h2>What should I build next?</h2><p>Write to me. I&#x27;m based in Spain.</p><a class="mail" href="mailto:javierboixcampos@gmail.com">javierboixcampos<wbr>@gmail.com</a><div class="ends"><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a><a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav><p>© 2026 Javier Boix Campos</p></div></div></footer>
 </body>
 </html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<rect x="66" y="22" width="188" height="230" rx="8" fill="#ffffff"/>
+<rect x="86" y="42" width="128" height="12" rx="6" fill="var(--art-ink)"/>
+<rect x="86" y="62" width="84" height="8" rx="4" fill="var(--art-grey)"/>
+<rect x="86" y="84" width="148" height="78" rx="6" fill="var(--art-ink)"/>
+<path d="M94 142C118 142 120 100 144 104S176 148 226 96" fill="none" stroke="var(--art-soft)" stroke-width="5" stroke-linecap="round"/>
+<circle r="8" fill="var(--art-hot)" class="a-curve"/>
+<circle cx="100" cy="190" r="10" fill="var(--art-hot)" class="a-pop" style="--i:0"/>
+<circle cx="130" cy="190" r="10" fill="var(--art-hot)" class="a-pop" style="--i:1"/>
+<circle cx="160" cy="190" r="10" fill="var(--art-hot)" class="a-pop" style="--i:2"/>
+<circle cx="190" cy="190" r="10" fill="var(--art-hot)" class="a-pop" style="--i:3"/>
+<circle cx="220" cy="190" r="10" fill="var(--art-grey)" class="a-pop" style="--i:4"/>
+<rect x="86" y="214" width="148" height="7" rx="3.5" fill="var(--art-grey)"/>
+<rect x="86" y="228" width="110" height="7" rx="3.5" fill="var(--art-grey)"/>
+</svg>

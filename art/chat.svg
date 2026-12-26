@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<path d="M40 38h150q16 0 16 16v44q0 16-16 16H78l-26 22v-22H40q-14 0-14-16V54q0-16 14-16z" fill="#ffffff"/>
+<rect x="46" y="58" width="118" height="10" rx="5" fill="var(--art-grey)"/>
+<rect x="46" y="80" width="80" height="10" rx="5" fill="var(--art-grey)"/>
+<path d="M280 104H124q-16 0-16 16v88q0 16 16 16h118l26 22v-22h12q14 0 14-16v-88q0-16-14-16z" fill="var(--art-ink)"/>
+<rect x="128" y="172" width="16" height="38" rx="3" fill="var(--art-soft)" class="a-bar" style="--i:0"/>
+<rect x="153" y="144" width="16" height="66" rx="3" fill="var(--art-soft)" class="a-bar" style="--i:1"/>
+<rect x="178" y="184" width="16" height="26" rx="3" fill="var(--art-soft)" class="a-bar" style="--i:2"/>
+<rect x="203" y="128" width="16" height="82" rx="3" fill="var(--art-hot)" class="a-bar" style="--i:3"/>
+<rect x="228" y="156" width="16" height="54" rx="3" fill="var(--art-soft)" class="a-bar" style="--i:4"/>
+<rect x="253" y="166" width="16" height="44" rx="3" fill="var(--art-soft)" class="a-bar" style="--i:5"/>
+</svg>

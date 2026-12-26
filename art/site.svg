@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260">
+<rect x="34" y="32" width="252" height="196" rx="12" fill="#ffffff"/>
+<path d="M34 62V44q0-12 12-12h228q12 0 12 12v18z" fill="var(--art-ink)"/>
+<circle cx="52" cy="47" r="5" fill="var(--art-hot)"/>
+<circle cx="68" cy="47" r="5" fill="var(--art-soft)"/>
+<circle cx="84" cy="47" r="5" fill="var(--art-grey)"/>
+<rect x="52" y="78" width="104" height="14" rx="7" fill="var(--art-ink)"/>
+<rect x="52" y="100" width="84" height="7" rx="3.5" fill="var(--art-grey)"/>
+<rect x="52" y="113" width="66" height="7" rx="3.5" fill="var(--art-grey)"/>
+<rect x="52" y="130" width="50" height="18" rx="9" fill="var(--art-hot)" class="a-bob"/>
+<circle cx="224" cy="114" r="34" fill="var(--art-soft)"/>
+<path d="M190 114H258M224 80V148" stroke="#ffffff" stroke-width="4"/>
+<ellipse cx="224" cy="114" rx="15" ry="34" fill="none" stroke="#ffffff" stroke-width="4"/>
+<rect x="52" y="166" width="60" height="44" rx="7" fill="var(--art-grey)" class="a-pop" style="--i:0"/>
+<rect x="130" y="166" width="60" height="44" rx="7" fill="var(--art-ink)" class="a-pop" style="--i:1"/>
+<rect x="208" y="166" width="60" height="44" rx="7" fill="var(--art-soft)" class="a-pop" style="--i:2"/>
+</svg>

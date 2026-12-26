@@ -1,106 +1,580 @@
 <!DOCTYPE html>
+<!-- Written by scripts/build.py. Edit data/, not this. -->
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8LLYJS2P0W"></script>
-  <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-8LLYJS2P0W');
-  </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>
-    // Apply a saved theme before first paint to avoid a flash.
-    try {
-      var t = localStorage.getItem('theme');
-      if (t) document.documentElement.dataset.theme = t;
-    } catch (e) { /* private mode */ }
-  </script>
-  <title>Javier Boix Campos · ML Engineer</title>
-  <meta name="description" content="ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers.">
-  <meta property="og:title" content="Javier Boix Campos · ML Engineer">
-  <meta property="og:description" content="ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers.">
-  <meta property="og:url" content="https://jboixcampos.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
-  <meta property="og:site_name" content="Javier Boix Campos">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://jboixcampos.github.io/">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://jboixcampos.github.io/#person",
-        "name": "Javier Boix Campos",
-        "jobTitle": "ML Engineer",
-        "url": "https://jboixcampos.github.io",
-        "image": "https://jboixcampos.github.io/og-image.png",
-        "email": "mailto:javierboixcampos@gmail.com",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Multiverse Computing",
-          "url": "https://multiversecomputing.com"
-        },
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "Universitat Politècnica de València"
-        },
-        "sameAs": [
-          "https://github.com/JBoixCampos",
-          "https://www.linkedin.com/in/javier-boix-campos",
-          "https://bsky.app/profile/jboixcampos.bsky.social"
-        ]
-      },
-      {
-        "@type": "ScholarlyArticle",
-        "headline": "Trade-off between branching and polarity controls decision-making during cell migration",
-        "datePublished": "2026-01-02",
-        "isPartOf": {
-          "@type": "Periodical",
-          "name": "Science Advances"
-        },
-        "sameAs": "https://doi.org/10.1126/sciadv.ads2734",
-        "url": "https://www.science.org/doi/10.1126/sciadv.ads2734",
-        "author": {
-          "@id": "https://jboixcampos.github.io/#person"
-        }
-      }
-    ]
-  }
-  </script>
-  <link rel="llms-txt" href="/llms.txt">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="preload" href="/data/site.json" as="fetch" crossorigin>
-  <link rel="preload" href="/data/projects.json" as="fetch" crossorigin>
-  <link rel="preload" href="/data/publications.json" as="fetch" crossorigin>
-  <script src="/figures.js" defer></script>
-  <script src="/cell.js" defer></script>
-  <script src="/site.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Javier Boix Campos · ML Engineer</title>
+<meta name="description" content="ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers.">
+<meta property="og:title" content="Javier Boix Campos · ML Engineer">
+<meta property="og:description" content="ML engineer and biotechnologist leading projects at Multiverse Computing. Cell migration research in Science Advances, a vision model compressed from 258 MB to 8 MB, and tools built with Global Shapers.">
+<meta property="og:url" content="https://jboixcampos.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jboixcampos.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Javier Boix Campos, ML engineer and biotechnologist">
+<meta property="og:site_name" content="Javier Boix Campos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jboixcampos.github.io/">
+<script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preload" href="/fonts/jbc-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+font-family: 'JBC Sans';
+src: url('/fonts/jbc-sans.woff2') format('woff2');
+font-weight: 400 900;
+font-stretch: 100% 125%;
+font-display: swap;
+}
+@font-face {
+font-family: 'JBC Fallback';
+src: local('Arial'), local('Liberation Sans');
+size-adjust: 104%;
+ascent-override: 105%;
+descent-override: 31%;
+line-gap-override: 0%;
+}
+:root {
+color-scheme: light dark;
+--bg: light-dark(#ffffff, #14131a);
+--peach: light-dark(#ffd3bf, #3a170c);
+--glow: light-dark(#ffeae0, #5c2613);
+--slate: light-dark(#d2ddf0, #1c263f);
+--line: light-dark(#d8dae2, #3a3945);
+--ink: light-dark(#111827, #f6f0ec);
+--soft: light-dark(#4a5164, #c2bcc0);
+--accent: light-dark(#e8512c, #f5794f);
+--channel: light-dark(#e9ecf4, #25242f);
+--raise: var(--bg);
+--hot: #ec5a33;
+--art-ink: #111827;
+--art-soft: #f3ab90;
+--art-grey: #aab3c4;
+--art-hot: #e8512c;
+--gutter: max(20px, 4vw);
+--round: 28px;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+.c-sand { --c: light-dark(#e6e1d3, #d3cdbd); }
+.c-peach { --c: light-dark(#ffd3bf, #ecbda8); }
+.c-slate { --c: light-dark(#d2ddf0, #b9c6de); }
+@view-transition { navigation: auto; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
+body {
+margin: 0;
+background: var(--bg);
+color: var(--ink);
+font: 17px/1.55 'JBC Sans', 'JBC Fallback', sans-serif;
+overflow-x: clip;
+}
+h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2 {
+font-weight: 800;
+font-stretch: 118%;
+line-height: 1.02;
+letter-spacing: -.03em;
+text-wrap: balance;
+}
+h1 { font-size: clamp(46px, 8vw, 112px); line-height: .92; letter-spacing: -.04em; }
+h2 { font-size: clamp(36px, 5vw, 64px); }
+h3 { font-size: 20px; line-height: 1.25; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+[hidden] { display: none !important; }
+canvas, svg, img { display: block; }
+.wrap { width: min(1240px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.band { padding-block: clamp(64px, 8vw, 120px); }
+.text > p { max-width: 34em; margin-top: 18px; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--bg); }
+.skip:focus { top: 12px; }
+.arrow { display: inline-block; width: 1.05em; height: 1.05em; margin-left: .45em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .25s; }
+a:hover > .arrow { translate: 4px 0; }
+.btn {
+display: inline-block;
+padding: 11px 24px;
+border: 2px solid var(--ink);
+border-radius: 28px;
+background: var(--ink);
+color: var(--bg);
+font-weight: 650;
+text-decoration: none;
+transition: background .2s, color .2s;
+}
+.btn:hover { background: none; color: var(--ink); }
+.btn + .btn { background: none; color: var(--ink); }
+.btn + .btn:hover { background: var(--ink); color: var(--bg); }
+.more { display: inline-block; margin-top: 20px; padding-block: 9px; font-weight: 650; }
+.top { position: absolute; inset: 0 0 auto; z-index: 3; }
+.top .wrap { display: flex; align-items: center; gap: clamp(2px, 2vw, 20px); height: 80px; }
+.home { margin-right: auto; padding-block: 10px; }
+.mark { width: 74px; height: auto; }
+.dots { fill: var(--accent); }
+.top nav { display: flex; }
+.top nav a { padding: 11px clamp(8px, 1.4vw, 16px); font-size: 16px; font-weight: 650; text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] {
+text-decoration: underline;
+text-decoration-color: var(--accent);
+text-decoration-thickness: 3px;
+text-underline-offset: .4em;
+}
+#theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
+.hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent) var(--peach); }
+.cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: wake .5s; }
+@keyframes wake { from { opacity: 0; } }
+.hero .wrap {
+position: relative;
+display: grid;
+grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 7fr);
+min-height: min(100svh, 920px);
+padding-block: 112px 28px;
+}
+.hero h1 { grid-area: 1 / 1 / 2 / 3; font-size: min(9.1vw, 122px); white-space: nowrap; }
+.hero .intro { grid-area: 2 / 1; align-self: end; }
+.say { max-width: 19em; font-size: clamp(21px, 2.1vw, 29px); font-weight: 700; line-height: 1.22; letter-spacing: -.015em; }
+.say span, .now span, .role span { display: block; text-wrap: balance; }
+.say span + span { margin-top: .4em; }
+.now { max-width: 30em; margin-top: 20px; }
+.acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; margin: 40px -3vw 0 0; }
+.stage img { --unit: clamp(230px, 95cqmin, 660px); position: relative; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); height: auto; max-width: none; translate: -50% -50%; }
+.awake .stage img { visibility: hidden; }
+.hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
+.lost h1 { font-size: min(13vw, 160px); }
+.lattice { position: relative; overflow: clip; }
+.lattice .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lattice .text { padding-right: 32px; }
+.paper { margin-top: 32px; padding: 24px 28px 26px; border-radius: var(--round); background: var(--peach); }
+.paper h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.paper p { margin-top: 10px; font-size: 15px; }
+.lattice figure { position: absolute; inset: 0 0 0 52%; }
+#lattice { width: 100%; height: 100%; cursor: crosshair; }
+figcaption { font-size: 14px; }
+.lattice figcaption { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
+.shrink { background: var(--slate); }
+.shrink .wrap { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
+.shrink figure { grid-area: 1 / 2 / 3 / 3; }
+.also { color: var(--soft); font-size: 16px; }
+.read { margin-bottom: 26px; font-size: 32px; font-weight: 700; line-height: 1; }
+.read b { font-size: clamp(96px, 15vw, 210px); font-weight: 900; font-stretch: 125%; line-height: .74; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+#blocks { width: 100%; height: clamp(230px, 30vw, 370px); color: var(--ink); outline: 0 solid var(--accent); }
+.shrink figcaption { color: var(--soft); }
+.shrink dl { align-self: end; }
+.shrink dl div { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: baseline; padding-block: 12px; border-top: 1px solid var(--ink); font-size: 17px; }
+.shrink dt { grid-column: 2; }
+.shrink dd { grid-area: 1 / 1; font-size: 34px; font-weight: 800; font-stretch: 112%; line-height: 1; letter-spacing: -.03em; }
+input[type='range'] { appearance: none; width: 100%; height: 48px; margin: 10px 0 0; background: none; cursor: grab; touch-action: pan-y; --track: linear-gradient(90deg, var(--accent) calc(var(--k, 0) * 100%), var(--bg) 0); }
+input[type='range']::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--track); }
+input[type='range']::-moz-range-track { height: 10px; border-radius: 5px; background: var(--track); }
+input[type='range']::-webkit-slider-thumb { appearance: none; width: 36px; height: 36px; margin-top: -13px; border: 6px solid var(--bg); border-radius: 50%; background: var(--accent); }
+input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px solid var(--bg); border-radius: 50%; background: var(--accent); }
+.posters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; width: min(1240px, 100% - 2 * var(--gutter)); margin: 44px auto 0; }
+.poster, .card { overflow: hidden; border-radius: var(--round); background: var(--c); color: var(--art-ink); view-transition-name: var(--name); }
+.poster { grid-column: span 2; display: flex; flex-direction: column; text-decoration: none; }
+.poster:nth-child(-n + 2) { grid-column: span 3; }
+.art { display: block; overflow: hidden; background: var(--c); }
+.art svg { width: 100%; aspect-ratio: 320 / 250; transition: scale .6s cubic-bezier(.2, .8, .3, 1); }
+.poster:nth-child(-n + 2) svg { width: auto; height: clamp(260px, 25vw, 330px); aspect-ratio: 320 / 260; margin-inline: auto; }
+.poster:hover svg, .card summary:hover .art svg { scale: 1.05; }
+.label { display: grid; align-content: start; gap: 5px; padding: 18px 26px 26px; line-height: 1.35; }
+.label strong { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; font-stretch: 114%; line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+.art :is(g, rect, circle) { transform-box: fill-box; }
+.art [class] { animation-play-state: paused; }
+:is(.playing, summary:hover, summary:focus-visible, [open] > summary) .art [class] { animation-play-state: running; }
+.a-bar { transform-origin: 50% 100%; animation: bar 3.6s ease-in-out calc(var(--i) * -.7s - 1.8s) infinite alternate; }
+.a-bob { animation: bob 4s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
+.a-pop { transform-origin: 50% 50%; animation: pop 3.2s ease-in-out calc(var(--i) * .22s) infinite; }
+.a-wiggle { transform-origin: 50% 100%; animation: wiggle 1.6s ease-in-out infinite alternate; }
+.a-stamp { transform-origin: 50% 50%; animation: stamp 4s cubic-bezier(.3, 1.4, .5, 1) -1s infinite; }
+.a-drop { animation: drop 4s ease-in-out calc(var(--i) * .25s) infinite; }
+.art .a-ring { transform-box: view-box; animation: ring 6s ease-in-out -4s infinite alternate; }
+.a-route { animation: ring 5s ease-in-out -4s infinite alternate; }
+.a-ring, .a-route { stroke-dasharray: 100 200; }
+.a-grow { transform-origin: 0 50%; animation: grow 3.4s ease-in-out calc(var(--i) * -.8s - 2s) infinite alternate; }
+.a-scan { animation: scan 3.6s ease-in-out -1.8s infinite alternate; }
+.art .a-needle { transform-box: view-box; transform-origin: 160px 190px; animation: needle 5s ease-in-out -3s infinite alternate; }
+.a-flame { transform-origin: 50% 100%; animation: flame .9s ease-in-out infinite alternate; }
+.art :is(.a-walk, .a-curve) { transform-box: view-box; transform-origin: 0 0; offset-rotate: 0deg; animation: walk 6s ease-in-out -3.6s infinite alternate; }
+.a-walk { offset-path: path('M34 262C60 214 150 236 150 204S84 180 128 158 196 150 206 126'); offset-distance: 60%; }
+.a-curve { offset-path: path('M94 142C118 142 120 100 144 104S176 148 226 96'); offset-distance: 60%; }
+@keyframes bar { from { transform: scaleY(.45); } }
+@keyframes grow { from { transform: scaleX(.55); } }
+@keyframes scan { from { transform: translateY(-66px); } to { transform: translateY(66px); } }
+@keyframes bob { from { transform: translateY(6px); } to { transform: translateY(-5px); } }
+@keyframes pop { 0%, 30%, 100% { transform: none; } 12% { transform: scale(1.22); } }
+@keyframes wiggle { from { transform: rotate(-3deg); } to { transform: rotate(9deg); } }
+@keyframes stamp { 0% { transform: scale(1.7); opacity: 0; } 10%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes drop { 0%, 24%, 100% { transform: none; } 12% { transform: translateY(-14px); } }
+@keyframes ring { from { stroke-dashoffset: 82; } to { stroke-dashoffset: 0; } }
+@keyframes needle { from { transform: rotate(-38deg); } to { transform: rotate(46deg); } }
+@keyframes flame { from { transform: scale(1.04, .94); } to { transform: scale(.96, 1.06); } }
+@keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.foot { background: var(--hot); color: #111827; }
+.foot p { margin-top: 12px; }
+.mail { display: block; margin-block: 40px 64px; font-size: clamp(18px, 5.9vw, 88px); font-weight: 800; font-stretch: 100%; line-height: 1.05; letter-spacing: -.04em; text-decoration-thickness: .05em; }
+.mail:hover { text-decoration-thickness: .1em; }
+.ends { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; }
+.ends nav { display: flex; gap: 28px; font-weight: 650; }
+.ends a { padding-block: 10px; }
+.ends p { margin: 0; }
+.head { position: relative; overflow: clip; padding-block: clamp(132px, 14vw, 196px) clamp(36px, 4vw, 56px); background: var(--peach); }
+.head .wrap { position: relative; z-index: 1; }
+.head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
+.head + .band { padding-top: clamp(32px, 4vw, 56px); }
+.head.projects { background: var(--slate); }
+.head.research { --channel: var(--glow); --raise: var(--peach); }
+.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px); }
+.head.research .wrap { pointer-events: none; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filters button { min-height: 44px; padding: 8px 18px; border: 2px solid var(--line); border-radius: 24px; background: none; font-size: 16px; font-weight: 650; }
+.filters button:hover { border-color: var(--ink); }
+.filters button[aria-pressed='true'] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.filters span { font-weight: 400; }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
+.card { scroll-margin-block: 20px; }
+.card summary { position: relative; display: flex; flex-direction: column; height: 100%; outline-offset: -6px; border-radius: var(--round); }
+.card .label { flex: 1; grid-template-rows: auto 1fr auto; padding: 16px 48px 20px 22px; font-size: 16px; }
+.card:not([open]) .label strong { font-size: 23px; }
+.date { font-size: 15px; }
+.card .date { margin-top: 10px; }
+.sign { position: relative; width: 28px; height: 20px; }
+.sign::before, .sign::after { content: ''; position: absolute; left: 4px; top: 8px; width: 20px; height: 3px; border-radius: 2px; background: currentColor; transition: rotate .3s; }
+.sign::after { rotate: 90deg; }
+[open] > summary .sign::after { rotate: 0deg; }
+.card .sign { position: absolute; right: 16px; bottom: 22px; }
+.card[open] { grid-column: 1 / -1; }
+.card[open] summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); height: auto; }
+.card[open] .label { align-content: center; grid-template-rows: none; padding: 28px 72px 28px 40px; }
+.card[open] .label strong { font-size: clamp(30px, 4.4vw, 56px); }
+.card[open] .label span { font-size: 19px; }
+.body { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 28px 64px; padding: 36px 40px 40px; }
+.body p + p { margin-top: 14px; }
+.body .btn { --ink: var(--art-ink); --bg: #fff; margin-top: 24px; overflow-wrap: anywhere; }
+.body dt { font-weight: 750; }
+.body dd { margin-bottom: 14px; }
+.papers article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 40px; margin-top: 32px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--round); background: var(--peach); }
+.papers article + article { margin-top: 20px; background: var(--slate); }
+.papers h3 { font-size: clamp(25px, 3.1vw, 42px); font-weight: 750; font-stretch: 106%; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+.papers h3 a { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
+.papers article p { margin-top: 16px; font-size: 16px; overflow-wrap: anywhere; }
+.papers .where { display: grid; align-content: start; gap: 4px; margin: 0; }
+.where em { font-size: 21px; font-style: normal; font-weight: 750; line-height: 1.2; }
+.authors { margin-top: 16px; font-size: 16px; }
+.authors summary span { font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.authors[open] summary { display: none; }
+.papers .authors p { margin: 0; }
+.talks { padding-top: 0; }
+.talks section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 0 40px; margin-top: 40px; border-top: 3px solid var(--ink); }
+.talks h3 { position: sticky; top: 20px; align-self: start; padding-top: 18px; font-size: clamp(40px, 5vw, 64px); font-weight: 800; font-stretch: 118%; line-height: 1; letter-spacing: -.04em; }
+.talks li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 6px 32px; padding-block: 20px; }
+.talks li + li { border-top: 1px solid var(--line); }
+.talks h4 { font-size: 19px; font-weight: 700; line-height: 1.3; }
+.talks li p { margin-top: 4px; font-size: 16px; color: var(--soft); }
+.talks li p strong { color: var(--ink); }
+.talks .at { margin-top: 2px; }
+.at strong { display: block; font-weight: 600; line-height: 1.4; }
+.reach { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.head .btn { margin-top: 28px; }
+.cv .wrap { display: grid; gap: clamp(56px, 7vw, 88px); }
+.cv .wrap > section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px 40px; }
+.cv h2 { position: sticky; top: 28px; align-self: start; font-size: clamp(27px, 2.7vw, 34px); line-height: 1.08; }
+.cv h3 { text-wrap: balance; }
+.cv .sub { font-weight: 600; }
+.cv .date { color: var(--soft); }
+.cv article p:last-child:not([class]) { margin-top: 8px; }
+.lead p + p { margin-top: 14px; }
+.lead p:first-child { font-size: clamp(24px, 2.8vw, 36px); font-weight: 750; line-height: 1.18; letter-spacing: -.02em; text-wrap: balance; }
+.axis { position: relative; height: 34px; font-size: 14px; color: var(--soft); }
+.axis span { position: absolute; }
+.axis span::after { content: ''; position: absolute; left: 0; top: 25px; width: 1px; height: 8px; background: var(--soft); }
+.job { position: relative; border-top: 1px solid var(--line); }
+.job:last-child { border-bottom: 1px solid var(--line); }
+.track { position: absolute; top: -5px; left: var(--from); width: var(--long); min-width: 9px; height: 9px; border-radius: 5px; background: var(--ink); transition: background .3s; }
+.job[open] .track, .job summary:hover .track { background: var(--accent); }
+.job summary { display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: center; gap: 24px; padding-block: 22px 20px; }
+.what { display: grid; gap: 4px; }
+.what strong { font-size: clamp(20px, 2vw, 25px); font-weight: 750; font-stretch: 110%; line-height: 1.15; letter-spacing: -.02em; }
+.job .date { text-align: right; line-height: 1.45; }
+.place { display: block; }
+.job ul { max-width: 44em; padding: 0 0 28px 1.1em; list-style: disc; }
+.job li + li { margin-top: 8px; }
+.job li::marker { color: var(--accent); }
+.degrees { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.degrees article { padding: 28px 30px 32px; border-radius: var(--round); background: var(--slate); }
+.degrees article:first-child { background: var(--peach); }
+.degrees .date { color: inherit; }
+.score { margin-bottom: 20px; font-size: clamp(44px, 5vw, 64px); font-weight: 850; font-stretch: 120%; line-height: 1; letter-spacing: -.05em; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 40px; }
+.pair .more { grid-column: 1 / -1; justify-self: start; margin-top: 0; }
+.languages .pair { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sheet { display: none; }
+@media (max-width: 1020px) {
+.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+.hero .wrap { grid-template: auto auto minmax(300px, 1fr) auto / minmax(0, 1fr); min-height: min(100svh, 940px); padding-block: 92px 18px; }
+.hero h1 { grid-area: 1 / 1; font-size: clamp(50px, 16.5vw, 120px); white-space: normal; }
+.hero h1 span { display: block; }
+.hero .intro { grid-area: 2 / 1; align-self: start; margin-top: 20px; }
+.now { margin-top: 14px; text-wrap: pretty; }
+.now span { display: inline; }
+.acts { margin-top: 20px; }
+.stage { grid-area: 3 / 1; margin: 0 -8px; }
+.hint { grid-area: 4 / 1; justify-self: center; }
+.hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent) var(--peach); }
+.lattice { padding-bottom: 0; }
+.lattice .wrap, .shrink .wrap { grid-template: none / minmax(0, 1fr); }
+.lattice .text { padding: 0; }
+.lattice figure { position: relative; inset: auto; height: 400px; margin: 28px calc(50% - 50vw) 0; }
+.shrink figure { grid-area: auto; }
+.posters { display: flex; width: auto; padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); gap: 14px; scrollbar-width: none; }
+.poster { flex: none; width: min(78vw, 340px); scroll-snap-align: start; }
+.poster:nth-child(-n + 2) svg { width: 100%; height: auto; aspect-ratio: 320 / 250; }
+.body { grid-template-columns: minmax(0, 1fr); }
+.papers article, .talks section, .cv .wrap > section { grid-template-columns: minmax(0, 1fr); }
+.cv h2, .talks h3 { position: static; }
+}
+@media (max-width: 600px) {
+.top nav a { font-size: 15px; }
+.mark { width: 62px; }
+.lattice figcaption { left: var(--gutter); right: var(--gutter); }
+.cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
+.cards { gap: 14px; }
+.card:not([open]) summary { display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+.card:not([open]) .art svg { height: 100%; min-height: 128px; aspect-ratio: auto; }
+.card:not([open]) .label { padding: 16px 48px 16px 18px; }
+.card:not([open]) .label span { font-size: 15px; }
+.card:not([open]) .date { margin-top: 2px; }
+.card:not([open]) .sign { right: 12px; bottom: auto; top: 18px; }
+.card[open] summary { grid-template-columns: minmax(0, 1fr); }
+.card[open] .label { padding: 24px 60px 0 24px; }
+.card[open] .label span { font-size: 17px; }
+.card[open] .sign { bottom: 4px; right: 20px; }
+.body { padding: 24px; }
+.filters { flex-wrap: nowrap; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
+.filters button { flex: none; }
+.head.research #lattice { display: none; }
+.pair { gap: 24px; }
+.axis span:nth-child(even) { display: none; }
+.job summary { grid-template-columns: minmax(0, 1fr) 28px; gap: 4px 14px; }
+.job .date { grid-area: 2 / 1; text-align: left; }
+.job .sign { grid-area: 1 / 2 / 3 / 3; }
+.place { display: inline; }
+.place::before { content: ' · '; }
+.languages .pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@page { size: A4; margin: 9mm 13mm; }
+@media print {
+:root, :root[data-theme] { color-scheme: light; --bg: #fff; --soft: #444; }
+.top, .foot, .btn, .filters, .skip, .head #lattice { display: none !important; }
+body { font-size: 10pt; line-height: 1.4; }
+.wrap { width: 100%; }
+.band, .head { padding-block: 0 14pt; background: none; }
+.head h1 { font-size: 26pt; }
+.head p { font-size: 11pt; margin-top: 4pt; }
+h3 { font-size: 11pt; }
+.card[open] summary { grid-template-columns: 40mm 1fr; }
+.card { break-inside: avoid; }
+[data-page='cv'] main > :not(.sheet) { display: none; }
+.sheet { display: block; font-size: 8.6pt; line-height: 1.36; }
+.sheet a { text-decoration: none; }
+.sheet header { display: grid; grid-template-columns: 1fr auto; align-items: end; margin-bottom: 6pt; }
+.sheet header h1 { grid-row: 1 / 3; font-size: 22pt; line-height: 1.04; letter-spacing: -.022em; }
+.sheet header p { text-align: right; }
+.sheet section { display: grid; grid-template-columns: 25mm 1fr; gap: 0 4mm; margin-top: 6pt; padding-top: 5pt; border-top: .6pt solid var(--ink); }
+.sheet h2 { font-size: 9.4pt; line-height: 1.2; letter-spacing: -.01em; }
+.sheet h3 { display: flex; justify-content: space-between; gap: 8pt; font-size: 8.8pt; font-weight: 500; }
+.sheet h3 time { flex: none; font-size: 8.6pt; font-weight: 400; color: var(--soft); }
+.sheet article { break-inside: avoid; }
+.sheet article:has(ul) + article { margin-top: 4pt; }
+.sheet li { position: relative; padding-left: 9pt; }
+.sheet li::before { content: '•'; position: absolute; left: 0; color: #c23c1a; }
+}
+</style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="llms-txt" href="/llms.txt">
+<script type="module" src="/js/site.js"></script>
+<script type="speculationrules">{"prefetch": [{"where": {"href_matches": "/*.html"}, "eagerness": "moderate"}]}</script>
+<meta name="analytics" content="G-8LLYJS2P0W">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://jboixcampos.github.io/#person", "name": "Javier Boix Campos", "jobTitle": "ML Engineer", "url": "https://jboixcampos.github.io", "image": "https://jboixcampos.github.io/og-image.png", "email": "mailto:javierboixcampos@gmail.com", "worksFor": {"@type": "Organization", "name": "Multiverse Computing", "url": "https://multiversecomputing.com"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universitat Politècnica de València"}, "sameAs": ["https://www.linkedin.com/in/javier-boix-campos", "https://github.com/JBoixCampos", "https://bsky.app/profile/jboixcampos.bsky.social"]}, {"@type": "ScholarlyArticle", "headline": "Trade-off between branching and polarity controls decision-making during cell migration", "datePublished": "2026-01-02", "isPartOf": {"@type": "Periodical", "name": "Science Advances"}, "sameAs": "https://doi.org/10.1126/sciadv.ads2734", "url": "https://www.science.org/doi/10.1126/sciadv.ads2734", "author": {"@id": "https://jboixcampos.github.io/#person"}}]}</script>
 </head>
 <body data-page="index">
-  <!-- site.js draws the page from data/*.json. This text shows without it. -->
-  <div id="app">
-    <main>
-      <h1>Javier Boix Campos</h1>
-      <p>I studied biotechnology to understand how life works. I became an engineer to do
-        something with it.</p>
-      <p>Today I lead ML projects at Multiverse Computing, and I also
-        coordinate the Global Shapers hub in Valencia.</p>
-      <p><a href="/projects.html">Projects</a> <a href="/research.html">Research</a>
-        <a href="/cv.html">CV</a> <a href="/llms.txt">Everything as plain text</a></p>
-    </main>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="home" href="/" aria-label="Javier Boix Campos, home"><svg class="mark" viewBox="2 4 198 96" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M34,10 V70 C34,88 20,96 6,88"/><path d="M54,10 V90 M54,10 H72 C90,10 90,48 72,48 H54 M54,48 H78 C98,48 98,90 78,90 H54"/><path d="M179.1,74.4 A38,38 0 1 1 150,12"/></g><g class="dots"><circle cx="167" cy="12" r="6"/><circle cx="182" cy="12" r="5"/><circle cx="195" cy="12" r="4"/></g></svg></a><nav aria-label="Main"><a href="/projects.html">Projects</a><a href="/research.html">Research</a><a href="/cv.html">CV</a></nav><button id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button></div></header>
+<main id="main">
+<section class="hero" id="hero"><div class="wrap"><h1><span>Javier</span> <span>Boix</span> <span>Campos</span></h1><div class="intro"><p class="say"><span>I studied biotechnology to understand how life works.</span> <span>I became an engineer to do something with it.</span></p><p class="now"><span>Today I lead ML projects at Multiverse Computing,</span> <span>and I also coordinate the Global Shapers hub in Valencia.</span></p><div class="acts"><a href="/projects.html" class="btn">See what I build</a><a href="/cv.html" class="btn">Read my CV</a></div></div><div class="stage" id="stage"><img src="/art/cell.webp" alt="" width="560" height="560"></div><p class="hint">Tap anywhere to feed the cell.</p></div></section>
+<section class="band lattice"><div class="wrap"><div class="text"><h2>Understanding</h2><p>How does a cell choose its way? It stretches an arm into every branch until one wins.</p> <p>At the Sáez Lab, UKE Hamburg, I built the deep learning that reads those choices from microscopy images.</p> <p>It cut manual analysis by more than 95%.</p><article class="paper"><h3><a href="https://doi.org/10.1126/sciadv.ads2734" target="_blank" rel="noopener">Trade-off between branching and polarity controls decision-making during cell migration</a></h3><p>Liu J, <strong>Boix-Campos J</strong>, Ron JE, Kux JM, Oremek MEM, Rossi AG, Gov NS, Sáez PJ</p><p><em>Science Advances</em> 12(1), eads2734, 2026</p></article><a href="/research.html" class="more">All papers and talks<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><canvas id="lattice" role="img" aria-label="Illustration, not experimental data."></canvas><figcaption><strong>Tap to release a signal.</strong> Illustration, not experimental data.</figcaption></figure></div></section>
+<section class="band shrink"><div class="wrap"><div class="text"><h2>Doing</h2><p>At Multiverse Computing, I lead ML projects from proposal to production.</p> <p>In one, a vision model went from 258 MB to 8, a month ahead of schedule.</p><p class="also">Also there: 3D Gaussian Splatting, anomaly detection, RAG systems and harnesses for coding agents.</p><a href="https://multiversecomputing.com/papers/from-258mb-to-8mb-answering-the-95-compression-question" class="more" target="_blank" rel="noopener">Read the paper<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div><figure><p class="read"><b id="size">258</b> MB</p><canvas id="blocks" data-from="258" data-to="8" role="img" aria-label="258 hexagons shrink to 8"></canvas><input type="range" id="press" min="0" max="100" value="0" aria-label="Compression"><figcaption>One hexagon is one megabyte. Drag to compress it yourself.</figcaption></figure><dl><div><dt>the throughput</dt><dd>1.91×</dd></div><div><dt>less energy per inference</dt><dd>49%</dd></div><div><dt>SSIM, validated on 20,780 samples</dt><dd>0.97</dd></div></dl></div></section>
+<section class="band built"><div class="wrap text"><h2>Sharing</h2><p>Spot a fake, find a scholarship, take part in a talk.</p> <p>I designed and built these myself, and all you need is a phone.</p></div><div class="posters live"><a class="poster c-sand" href="/projects.html#tailored" style="--name:tailored"><span class="art c-sand"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="rotate(-5 160 120)">
+<rect x="52" y="26" width="216" height="220" rx="4" fill="#ffffff"/>
+<rect x="70" y="42" width="180" height="18" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="68" width="180" height="3" rx="0" fill="var(--art-ink)"/>
+<rect x="70" y="82" width="180" height="13" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="101" width="132" height="13" rx="3" fill="var(--art-ink)"/>
+<rect x="70" y="126" width="84" height="66" rx="3" fill="var(--art-grey)"/>
+<path d="M70 192l28-34 20 20 14-14 22 28z" fill="var(--art-ink)"/>
+<rect x="164" y="126" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="138" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="150" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="162" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="174" width="86" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="164" y="186" width="50" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="204" width="180" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="216" width="180" height="6" rx="3" fill="var(--art-grey)"/>
+<rect x="70" y="228" width="120" height="6" rx="3" fill="var(--art-grey)"/>
+</g>
+<g class="a-stamp">
+<g transform="rotate(-14 168 150)">
+<rect x="84" y="116" width="168" height="66" rx="8" fill="#ffffff" stroke="var(--art-hot)" stroke-width="8"/>
+<text x="168" y="166" text-anchor="middle" font-size="46" font-weight="900" fill="var(--art-hot)" letter-spacing="3">FAKE</text>
+</g>
+</g>
+</svg></span><span class="label"><strong>TAIlored</strong><span>Fake news written for you, so you learn to spot the seams</span></span></a><a class="poster c-slate" href="/projects.html#quorum" style="--name:quorum"><span class="art c-slate"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect x="38" y="24" width="244" height="150" rx="10" fill="#ffffff"/>
+<rect x="58" y="42" width="120" height="10" rx="5" fill="var(--art-ink)"/>
+<rect x="62" y="96" width="38" height="62" rx="4" fill="var(--art-grey)" class="a-bar" style="--i:0"/>
+<rect x="114" y="62" width="38" height="96" rx="4" fill="var(--art-hot)" class="a-bar" style="--i:1"/>
+<rect x="166" y="118" width="38" height="40" rx="4" fill="var(--art-grey)" class="a-bar" style="--i:2"/>
+<rect x="218" y="84" width="38" height="74" rx="4" fill="var(--art-grey)" class="a-bar" style="--i:3"/>
+<g class="a-bob" style="--i:0">
+<rect x="34" y="142" width="66" height="112" rx="12" fill="var(--art-hot)"/>
+<rect x="40" y="150" width="54" height="96" rx="7" fill="var(--art-ink)"/>
+<rect x="46" y="160" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="46" y="178" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="46" y="196" width="42" height="12" rx="4" fill="var(--art-soft)"/>
+<rect x="46" y="214" width="42" height="12" rx="4" fill="#ffffff"/>
+</g>
+<g class="a-bob" style="--i:1">
+<rect x="126" y="142" width="66" height="112" rx="12" fill="var(--art-hot)"/>
+<rect x="132" y="150" width="54" height="96" rx="7" fill="var(--art-ink)"/>
+<rect x="138" y="160" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="138" y="178" width="42" height="12" rx="4" fill="var(--art-soft)"/>
+<rect x="138" y="196" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="138" y="214" width="42" height="12" rx="4" fill="#ffffff"/>
+</g>
+<g class="a-bob" style="--i:2">
+<rect x="218" y="142" width="66" height="112" rx="12" fill="var(--art-hot)"/>
+<rect x="224" y="150" width="54" height="96" rx="7" fill="var(--art-ink)"/>
+<rect x="230" y="160" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="230" y="178" width="42" height="12" rx="4" fill="var(--art-soft)"/>
+<rect x="230" y="196" width="42" height="12" rx="4" fill="#ffffff"/>
+<rect x="230" y="214" width="42" height="12" rx="4" fill="#ffffff"/>
+</g>
+</svg></span><span class="label"><strong>Quorum</strong><span>Presentations the audience takes part in, made with your coding agent</span></span></a><a class="poster c-sand" href="/projects.html#aiwareness" style="--name:aiwareness"><span class="art c-sand"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<g transform="translate(26 0)">
+<rect x="0" y="34" width="126" height="172" rx="10" fill="#ffffff"/>
+<rect x="9" y="43" width="108" height="138" rx="4" fill="var(--art-ink)"/>
+<rect x="34" y="88" width="14" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="50.5" y="70" width="14" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="67" y="68" width="14" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="83.5" y="84" width="14" height="76" rx="6" fill="var(--art-soft)"/>
+<path d="M34 122h63.5v30q0 29-31 29t-32-29z" fill="var(--art-soft)"/>
+<path d="M40 150L20 124" stroke="var(--art-soft)" stroke-width="14" stroke-linecap="round"/>
+<rect x="9" y="189" width="62" height="7" rx="3.5" fill="var(--art-grey)"/>
+</g>
+<g transform="translate(168 0)">
+<rect x="0" y="34" width="126" height="172" rx="10" fill="#ffffff"/>
+<rect x="9" y="43" width="108" height="138" rx="4" fill="var(--art-hot)"/>
+<rect x="34" y="92" width="10.7" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="47.2" y="74" width="10.7" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="60.4" y="66" width="10.7" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="73.6" y="72" width="10.7" height="76" rx="6" fill="var(--art-soft)"/>
+<rect x="86.8" y="90" width="10.7" height="76" rx="6" fill="var(--art-soft)" class="a-wiggle"/>
+<path d="M34 122h63.5v30q0 29-31 29t-32-29z" fill="var(--art-soft)"/>
+<path d="M40 150L20 124" stroke="var(--art-soft)" stroke-width="14" stroke-linecap="round"/>
+<rect x="9" y="189" width="62" height="7" rx="3.5" fill="var(--art-grey)"/>
+</g>
+</svg></span><span class="label"><strong>AIwareness</strong><span>Real or AI-generated? A quiz and a short training</span></span></a><a class="poster c-slate" href="/projects.html#cami" style="--name:cami"><span class="art c-slate"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="250" cy="66" r="30" fill="var(--art-hot)"/>
+<path d="M0 150Q70 88 150 132T320 104V260H0z" fill="var(--art-grey)"/>
+<path d="M0 186Q90 140 180 176T320 158V260H0z" fill="var(--art-ink)"/>
+<path d="M34 262C60 214 150 236 150 204S84 180 128 158 196 150 206 126" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+<circle r="9" fill="var(--art-hot)" class="a-walk"/>
+<path d="M160 86l46-28 46 28z" fill="var(--art-ink)"/>
+<rect x="164" y="112" width="84" height="10" rx="0" fill="var(--art-ink)"/>
+<rect x="170" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
+<rect x="191" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
+<rect x="212" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
+<rect x="233" y="88" width="9" height="25" rx="0" fill="var(--art-ink)"/>
+</svg></span><span class="label"><strong>Camí</strong><span>University admission programmes and scholarships for Palestinian students</span></span></a><a class="poster c-peach" href="/projects.html#corrillo" style="--name:corrillo"><span class="art c-peach"><svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<circle cx="160" cy="130" r="92" fill="none" stroke="#ffffff" stroke-width="12"/>
+<circle cx="160" cy="130" r="92" fill="none" stroke="var(--art-ink)" stroke-width="12" stroke-linecap="round" pathLength="100" class="a-ring" transform="rotate(-90 160 130)"/>
+<g class="a-pop" style="--i:0">
+<g transform="translate(160 38)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:1">
+<g transform="translate(231.92 72.63)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-soft)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:2">
+<g transform="translate(249.69 150.47)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-grey)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:3">
+<g transform="translate(199.91 212.88)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:4">
+<g transform="translate(120.08 212.88)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-soft)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:5">
+<g transform="translate(70.30 150.47)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="var(--art-grey)"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<g class="a-pop" style="--i:6">
+<g transform="translate(88.07 72.63)">
+<circle cx="0" cy="0" r="25" fill="var(--art-ink)"/>
+<circle cx="0" cy="0" r="21" fill="#ffffff"/>
+<circle cx="0" cy="-5" r="7" fill="var(--art-ink)"/>
+<path d="M-12 14Q0-4 12 14z" fill="var(--art-ink)"/>
+</g>
+</g>
+<rect x="134" y="104" width="52" height="52" rx="8" fill="#ffffff"/>
+<rect x="140" y="110" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="166" y="110" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="140" y="136" width="14" height="14" rx="2" fill="var(--art-ink)"/>
+<rect x="168" y="138" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+<rect x="175" y="145" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+<rect x="161" y="145" width="5" height="5" rx="0" fill="var(--art-ink)"/>
+</svg></span><span class="label"><strong>Corrillo</strong><span>Everyone&#x27;s socials. One circle.</span></span></a></div><div class="wrap"><a href="/projects.html" class="more">See all projects<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4.5 16.5 10 11 15.5"/></svg></a></div></section>
+</main>
+<footer class="band foot"><div class="wrap"><h2>What should I build next?</h2><p>Write to me. I&#x27;m based in Spain.</p><a class="mail" href="mailto:javierboixcampos@gmail.com">javierboixcampos<wbr>@gmail.com</a><div class="ends"><nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/javier-boix-campos" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/JBoixCampos" target="_blank" rel="noopener">GitHub</a><a href="https://bsky.app/profile/jboixcampos.bsky.social" target="_blank" rel="noopener">Bluesky</a></nav><p>© 2026 Javier Boix Campos</p></div></div></footer>
 </body>
 </html>
