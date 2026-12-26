@@ -449,7 +449,7 @@ export async function startCell(hero, stage) {
     if (canvas.width !== wide) canvas.width = wide;
     if (canvas.height !== high) canvas.height = high;
     gl.viewport(0, 0, canvas.width, canvas.height);
-    unit = Math.max(230, Math.min(660, Math.min(s.width, s.height) * 0.95)); // as in style.css
+    unit = Math.max(230, Math.min(720, Math.min(s.width, s.height) * 0.95)); // as in style.css
     org = [s.left - h.left + s.width / 2, s.top - h.top + s.height / 2];
     half = [s.width / 2 / unit, s.height / 2 / unit];
     draw();                 // a new size empties the canvas

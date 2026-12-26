@@ -155,20 +155,20 @@ text-underline-offset: .4em;
 position: relative;
 display: grid;
 grid-template: auto 1fr auto / minmax(0, 5fr) minmax(0, 7fr);
-min-height: min(100svh, 920px);
+min-height: min(100svh, 800px);
 padding-block: 112px 28px;
 }
 .hero h1 { grid-area: 1 / 1 / 2 / 3; font-size: min(9.1vw, 122px); white-space: nowrap; }
 .hero .intro { grid-area: 2 / 1; }
 .hero .intro { display: flex; flex-direction: column; align-items: start; }
-.title { margin-bottom: auto; padding: 14px 0 24px; font-size: clamp(20px, 2.1vw, 29px); font-weight: 800; font-stretch: 112%; line-height: 1.15; letter-spacing: -.02em; }
-.say { max-width: 19em; font-size: clamp(21px, 2.1vw, 29px); font-weight: 700; line-height: 1.22; letter-spacing: -.015em; }
+.title { padding: 14px 0 clamp(28px, 5svh, 48px); font-size: clamp(20px, 2.1vw, 29px); font-weight: 800; font-stretch: 112%; line-height: 1.15; letter-spacing: -.02em; }
+.say { font-size: clamp(21px, 2.55vw, 36px); font-weight: 700; line-height: 1.16; letter-spacing: -.015em; }
 .say span, .now span, .role span { display: block; text-wrap: balance; }
 .say span + span { margin-top: .4em; }
 .now { max-width: 30em; margin-top: 20px; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: 40px -3vw 0 0; }
-.stage::before { --unit: clamp(230px, 95cqmin, 660px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
+.stage { grid-area: 1 / 2 / 3 / 3; container-type: size; position: relative; margin: -24px -5vw -88px 1vw; }
+.stage::before { --unit: clamp(230px, 95cqmin, 720px); content: ''; position: absolute; left: 50%; top: 50%; width: calc(1.6 * var(--unit)); aspect-ratio: 1; translate: -50% -50%; background: var(--cell) 0 0 / 100%; }
 .awake .stage::before { visibility: hidden; }
 .hint { grid-area: 3 / 2; justify-self: end; margin-top: 12px; font-size: 15px; }
 .lost h1 { font-size: min(13vw, 160px); }
@@ -314,7 +314,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .card[open] summary { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .card[open] .label { align-content: center; grid-template-rows: none; padding: 28px 72px 28px 40px; }
 .card[open] .label strong { font-size: clamp(30px, 4.4vw, 56px); }
-.card[open] .label span { font-size: 19px; }
+.card[open] .label > span { font-size: 19px; }
 }
 .papers article { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 16px 40px; margin-top: 32px; padding: clamp(24px, 3.4vw, 48px); border-radius: var(--round); background: var(--peach); }
 .papers article + article { margin-top: 20px; background: var(--slate); }
@@ -409,7 +409,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 .card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
 .card .art { align-self: start; margin: 14px 0 14px 14px; border-radius: 16px; }
 .card .label { padding: 16px 44px 16px 16px; }
-.card .label span { font-size: 15px; }
+.card .label > span { font-size: 15px; }
 .card .date { margin-top: 2px; }
 .card .sign { right: 12px; bottom: auto; top: 18px; }
 .body { padding: 20px 20px 24px; }
