@@ -24,21 +24,21 @@
    browsers that do not know it, such as Safari on iOS 16. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(#ffffff, #14131a);
-  --peach: light-dark(#ffd3bf, #3a170c);
-  --glow: light-dark(#fff3ec, #7a3318);
-  --ember: light-dark(#ffb596, #260d05);
-  --slate: light-dark(#d2ddf0, #1c263f);
-  --shine: light-dark(#f4f7fd, #364a7c);
-  --deep: light-dark(#b4c7ea, #111930);
-  --line: light-dark(#d8dae2, #3a3945);
-  --ink: light-dark(#111827, #f6f0ec);
-  --soft: light-dark(#4a5164, #c2bcc0);
-  --accent: light-dark(#e8512c, #f5794f);
-  --channel: light-dark(#e9ecf4, #25242f);
-  --press: light-dark(#cc3d18, #f5794f);
-  --mark: light-dark(#b3300c, #f5794f);
-  --rings: light-dark(#f2ab8d, #74371f);
+  --bg: light-dark(#ffffff, #0d1220);
+  --peach: light-dark(#ffd3bf, #1a2139);
+  --glow: light-dark(#fff3ec, #653353);
+  --ember: light-dark(#ffb596, #0b101d);
+  --slate: light-dark(#d2ddf0, #17223d);
+  --shine: light-dark(#f4f7fd, #2f4a86);
+  --deep: light-dark(#b4c7ea, #0c1222);
+  --line: light-dark(#d8dae2, #2b3550);
+  --ink: light-dark(#111827, #f7f3f0);
+  --soft: light-dark(#4a5164, #b4bccf);
+  --accent: light-dark(#e8512c, #ff7d52);
+  --channel: light-dark(#e9ecf4, #1c2540);
+  --press: light-dark(#cc3d18, #ff7d52);
+  --mark: light-dark(#b3300c, #ff8d66);
+  --rings: light-dark(#f2ab8d, #5d4a78);
   --raise: var(--bg);
   /* Behind the posters, dealt at random by scripts/colours.js. */
   --card-peach: light-dark(#ffd3bf, #ecbda8);
@@ -54,6 +54,11 @@
   --cell: url('/art/cell.webp');
   --gutter: max(20px, 4vw);
   --round: 28px;
+  /* Coloured areas melt into the page instead of ending at a line. Two layers
+     make the start of the fade as soft as its end. */
+  --melt: clamp(90px, 13vw, 190px);
+  --melt-top: linear-gradient(var(--bg), transparent) top / 100% var(--melt) no-repeat, linear-gradient(var(--bg), transparent) top / 100% calc(var(--melt) * .55) no-repeat;
+  --melt-bottom: linear-gradient(transparent, var(--bg)) bottom / 100% var(--melt) no-repeat, linear-gradient(transparent, var(--bg)) bottom / 100% calc(var(--melt) * .55) no-repeat;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --cell: url('/art/cell-dark.webp'); } }
 :root[data-theme='light'] { color-scheme: light; }
@@ -162,7 +167,7 @@ a:hover > .arrow { translate: 4px 0; }
 #theme { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -11px; border: 0; background: none; }
 
 /* Hero: the name across the top, the cell reaching up behind it. */
-.hero { position: relative; overflow: clip; cursor: crosshair; background: radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
+.hero { position: relative; overflow: clip; cursor: crosshair; background: var(--melt-bottom), radial-gradient(60vmax 60vmax at 74% 58%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .cell-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .wrap {
   position: relative;
@@ -197,10 +202,10 @@ a:hover > .arrow { translate: 4px 0; }
 .lattice figure { position: absolute; inset: 0 0 0 52%; }
 #lattice { width: 100%; height: 100%; cursor: crosshair; }
 figcaption { font-size: 14px; }
-.lattice figcaption { position: absolute; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
+.lattice figcaption { position: absolute; z-index: 1; left: 20px; bottom: 20px; padding: 8px 16px; border-radius: 20px; background: var(--bg); }
 
 /* Compression */
-.shrink { background: radial-gradient(70vmax 60vmax at 80% 45%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
+.shrink { background: var(--melt-top), var(--melt-bottom), radial-gradient(70vmax 60vmax at 80% 45%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
 .shrink .wrap { display: grid; grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 88px); }
 .shrink figure { grid-area: 1 / 2 / 3 / 3; }
 .also { color: var(--soft); font-size: 16px; }
@@ -271,7 +276,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 
 /* Footer: the same field as the hero, so the page closes as it opened */
 .foot { position: relative; overflow: clip; background: radial-gradient(70vmax 60vmax at 82% 20%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
-.foot .wrap { position: relative; }
+.foot .wrap { position: relative; z-index: 1; }
 /* The rings lean towards the mouse, the inner ones further: js/site.js gives
    --x and --y, from -1 to 1. */
 .contours { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--rings); stroke-width: 2; -webkit-mask-image: radial-gradient(62% 100% at 82% 12%, #000 25%, #0000); mask-image: radial-gradient(62% 100% at 82% 12%, #000 25%, #0000); }
@@ -312,12 +317,17 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 /* Inner pages */
 .head { position: relative; overflow: clip; padding-block: clamp(132px, 14vw, 196px) clamp(36px, 4vw, 56px); background: var(--peach); }
 .head .wrap { position: relative; z-index: 1; }
+/* Here the fade goes over the drawings too. */
+.head::after, .foot::after, .lattice figure::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+.head::after { background: var(--melt-bottom); }
+.foot::after { background: var(--melt-top); }
+.lattice figure::after { background: var(--melt-top), var(--melt-bottom), linear-gradient(90deg, var(--bg), transparent) left / 90px 100% no-repeat; }
 .head p { max-width: 38em; margin-top: 20px; font-size: 20px; text-wrap: balance; }
 .head + .band { padding-top: clamp(32px, 4vw, 56px); }
 .head.projects { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--shine), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--deep), transparent) var(--slate); }
 .cv-head { background: radial-gradient(60vmax 50vmax at 85% 10%, var(--glow), transparent), radial-gradient(75vmax 65vmax at 0% 100%, var(--ember), transparent) var(--peach); }
 .head.research { --channel: var(--glow); --raise: var(--peach); }
-.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px); }
+.head.research #lattice { position: absolute; inset: 0 0 0 auto; width: 50%; mask-image: linear-gradient(transparent 70px, #000 130px), linear-gradient(90deg, transparent, #000 140px); mask-composite: intersect; }
 .head.research .wrap { pointer-events: none; }
 
 /* Projects */
@@ -428,7 +438,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   .acts { margin-top: 20px; }
   .stage { grid-area: 3 / 1; margin: -28px -8px 0; }
   .hint { grid-area: 4 / 1; justify-self: center; }
-  .hero { background: radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent), radial-gradient(130vw 110vw at 0% 0%, var(--ember), transparent) var(--peach); }
+  .hero { background: var(--melt-bottom), radial-gradient(90vw 90vw at 50% 78%, var(--glow), transparent), radial-gradient(130vw 110vw at 0% 0%, var(--ember), transparent) var(--peach); }
   .lattice { padding-bottom: 0; }
   .lattice .wrap, .shrink .wrap { grid-template: none / minmax(0, 1fr); }
   .lattice .text { padding: 0; }
@@ -445,7 +455,8 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
 @media (max-width: 600px) {
   .top nav a { font-size: 15px; }
   .mark { width: 62px; }
-  .lattice figcaption { left: var(--gutter); right: var(--gutter); }
+  .lattice figcaption { left: var(--gutter); right: var(--gutter); padding-inline: 0; background: none; }
+  .lattice figure { --melt-bottom: linear-gradient(transparent, var(--bg) 60%) bottom / 100% 150px no-repeat; }
   .cards, .pair, .degrees, .talks li { grid-template-columns: minmax(0, 1fr); }
   .cards { gap: 14px; }
   .card summary { display: grid; grid-template-columns: 128px minmax(0, 1fr); }
@@ -484,6 +495,7 @@ input[type='range']::-moz-range-thumb { width: 24px; height: 24px; border: 6px s
   body { font-size: 10pt; line-height: 1.4; }
   .wrap { width: 100%; }
   .band, .head { padding-block: 0 14pt; background: none; }
+  .head::after { content: none; }
   .head h1 { font-size: 26pt; }
   .head p { font-size: 11pt; margin-top: 4pt; }
   h3 { font-size: 11pt; }

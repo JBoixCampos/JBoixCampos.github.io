@@ -203,9 +203,9 @@ const PALETTE = {
     cEdge: '#ffe6da', cRim: '#ffe6da', cWet: '#ffffff',
   },
   dark: {
-    cBase: '#e07b50', cDeep: '#8c3216', cLight: '#ffd6c3', cNuc: '#223052',
-    cGlow: '#8199cb', cMito: '#ffbf9f', cShade: '#000000', cFood: '#e8e7e3', shade: 0.55,
-    cEdge: '#6e2c18', cRim: '#c4633e', cWet: '#ffb08c',
+    cBase: '#ee7d52', cDeep: '#a0391c', cLight: '#ffd6c3', cNuc: '#223052',
+    cGlow: '#8199cb', cMito: '#ffbf9f', cShade: '#03060f', cFood: '#f7f3f0', shade: 0.5,
+    cEdge: '#6a2f45', cRim: '#f0906c', cWet: '#ffc4a8',
   },
 };
 
